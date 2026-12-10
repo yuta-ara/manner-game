@@ -98,3 +98,20 @@ html.reduced #stage .xt .xt-pulse{animation:none}
 #catalog .mode-grid .mode strong{font-size:17px}
 #catalog .mode-grid .mode:active,#menu .home-grid button:active{transform:translateY(2px);box-shadow:none}
 #stage .arcade-hit,#stage .arcade-spark{pointer-events:none!important}
+
+/* Legacy direct-manipulation stages. */
+#stage .mg [data-cue]{font-size:0;line-height:1.2}
+#stage .mg [data-cue]:after{content:attr(data-cue);font-size:clamp(18px,6vw,25px);font-weight:900}
+#stage .mg .mg-dept [data-cue]:after{font-size:22px}
+#stage .mg .mg-status{font-size:21px;text-align:center;min-height:32px;margin:4px 0}
+#stage .mg .mg-stock.mg-restock,#stage .mg .arcade-bow-cue{outline:3px solid #ffe18a;outline-offset:2px;animation:arcade-cue .65s alternate infinite}
+@keyframes arcade-cue{to{filter:brightness(1.25)}}
+.stamp-gesture,.stamp-gesture-rule{display:flex;justify-content:center;font-size:23px;font-weight:800;margin:6px 0}
+#stage .presence-pad{background:radial-gradient(ellipse at 50% 40%,#5e7581,#30434f);font-size:clamp(35px,14vw,65px);border:3px solid #9eafb3;border-radius:20px;box-shadow:inset 0 0 18px #162a35}
+#stage .presence-pad:active{filter:brightness(1.2)}
+#stage .presence-alert{border-color:#f2a575;color:#ffe4a0}
+#stage .mg .mg-namecard{font-size:24px;display:grid;place-items:center}
+#stage .mg .mg-room{background-color:#a2a8a1}
+#stage .taxi-scene{background:radial-gradient(ellipse at 50% 40%,#708086,#42545c);border-radius:15px}
+html.reduced #stage .mg .mg-restock,html.reduced #stage .mg .arcade-bow-cue{animation:none}
+@media(prefers-reduced-motion:reduce){#stage .mg .mg-restock,#stage .mg .arcade-bow-cue{animation:none}}
