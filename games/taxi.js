@@ -1,4 +1,4 @@
-import {portrait} from "../effects.js";
+import {portrait} from "../effects.js?v=0.4";
 const ranks=["代表取締役社長","代表取締役常務","常務執行役員","執行役員","部長","課長","主任","新入社員"];
 const seats=["運転席の後ろ","助手席の後ろ","後部中央","助手席"];
 const spots=[{x:204,y:207,w:38,h:58},{x:116,y:207,w:38,h:58},{x:160,y:207,w:38,h:58},{x:126,y:112,w:51,h:66}];
