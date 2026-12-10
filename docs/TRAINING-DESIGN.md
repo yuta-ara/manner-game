@@ -1,16 +1,5 @@
-# 優先企画 実装記録
+# ブラック社員研修 新規82本
 
-独立ESモジュール、シード生成、DOM非依存 step/solve、制限時間10秒以下。操作モデル未校正。ゲームごとの視覚演出は初期版。
+既存36本を保持。優先20本＋追加62本を独立モジュールとして登録。新規100企画から既存の同コンセプトを除き、優先指定に沿って再構成。100本を追加するのではなく合計118本を目標とした。
 
-- morning-orders.js
-- efficient-worker.js
-- golf.js
-- excel-grid.js
-- stamp-rally.js
-- meeting-meeting.js
-- resignation-route.js
-- infinite-kpi.js
-- budget-burn.js
-- ceo-project.js
-
-既存企画と同コンセプトのゲームは追加しない。朝令暮改は書類分類の指示が毎回変化、ハンコラリーは承認経路、Excel方眼紙は範囲操作、退職届突破は迷路、無限KPIは固定資源配分、予算は部分和。残りの企画は別の設計・実装・検証が必要。
+各モジュールの id, category, operation, description, init, view, step, solve, observe（優先20本は別途ポリシー）, comments が実装仕様。各ゲームに3音の割当、10固有コメント、時間上限、シード状態。共通DOM部品を再利用。なお固有アニメーション・グラフィック・難易度の品質基準は検証結果をもとに引き続き改善が必要。
