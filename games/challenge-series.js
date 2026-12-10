@@ -5,7 +5,7 @@ export function challengeSeries(spec){
  if(!ids.has(spec.id))return spec;
  const single=spec;
  return {...spec,
- init(level,rng){const count=level<4?1:level<8?2:3;if(count===1)return single.init(level,rng);
+ init(level,rng){const count=level<4?1:level<8?2:3;if(count===1){const first=single.init(level,rng);return {...first,seconds:9.5};}
  const stages=Array.from({length:count},()=>single.init(level,rng));return {series:true,seconds:9.5,stages,index:0,started:0};},
  view(s,t){if(!s.series)return single.view(s,t);const v=single.view(s.stages[s.index],Math.max(0,t-s.started));return {...v,series:{done:s.index,total:s.stages.length},hint:v.hint};},
  step(s,t,a){if(!s.series){single.step(s,t,a);return;}if(s.result)return;const part=s.stages[s.index];if(t>=s.seconds){s.result={ok:false,why:"全件の処理が間に合わなかった。"};return;}single.step(part,Math.max(0,t-s.started),a);if(!part.result)return;
