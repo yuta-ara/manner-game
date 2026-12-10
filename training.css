@@ -78,3 +78,16 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 .xt-tile[data-input-cue="置き先"].hover{outline:3px solid #ffe28a;outline-offset:-3px;}
 .xt-tile[data-input-cue="タップ"]:active,.xt-tile[data-input-cue="長押し"]:active{filter:brightness(1.2);}
 .xt-tile:focus-visible{outline:3px solid #ffe28a;outline-offset:-3px;}
+
+/* First-look audit: read the action before the controls, not after them. Keep small screens compact. */
+#stage .xt-hint{order:0;text-align:left;font-size:clamp(14px,3.8vw,16px);line-height:1.35;margin:0;padding:5px 8px;border-left:3px solid #f6c747;background:#172732;color:#fff;}
+#stage .xt-tile[data-input-cue="タップ"]::after{content:none;}
+#stage .xt-tile[data-input-cue="長押し"]::after{content:none;}
+#stage .xt-tile[data-input-cue="動かす"]::after{content:"↕";right:4px;top:3px;bottom:auto;padding:0 3px;background:#142536;color:white;}
+#stage .xt-tile[data-input-cue="置き先"]::after{content:none;}
+#stage .xt-tile[data-input-cue="置き先"].active::after{content:none;}
+#stage .xt-tile.xt-pulse{animation:xtPulse .18s ease-out;}
+@keyframes xtPulse{0%{filter:brightness(1.45);transform:scale(.97)}100%{filter:brightness(1);transform:scale(1)}}
+@media(min-height:700px){#stage .xt[data-density="sparse"] .xt-tile{min-height:78px;}#stage .xt[data-density="medium"] .xt-tile{min-height:58px;}#stage .xt[data-density="sparse"] .xt-status{font-size:20px;}#stage .xt[data-density="sparse"] .xt-hint{font-size:16px;}}
+@media(max-height:670px){#stage .xt-hint{padding:3px 5px;font-size:14px;line-height:1.25;}}
+.reduced #stage .xt-tile.xt-pulse{animation:none;}
