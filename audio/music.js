@@ -24,7 +24,7 @@ export const tracks={
  retire:song(126,[67,72,74,76,79,81,79,76,74,77,81,84,83,81,79,72],[48,53,55,48],"pluck")
 };
 export const hz=n=>440*2**((n-69)/12);
-export function arrange(track,step){const i=step%16,bar=Math.floor(step/16)%4,root=track.roots[Math.floor(i/4)],lead=track.lead[i],out=[],beat=60/track.bpm/2,minor=track.mode==="minor",style=track.style;
+export function arrange(track,step){const i=step%16,bar=Math.floor(step/16)%4,root=track.roots[Math.floor(i/4)],raw=track.lead[i],lead=bar===3&&i>=12?[root+19,root+16,root+14,root+12][i-12]:raw,out=[],beat=60/track.bpm/2,minor=track.mode==="minor",style=track.style;
  const voice=style==="chip"?"square":style==="brass"?"sawtooth":style==="pluck"?"triangle":"sine";
  if(lead)out.push({hz:hz(lead+(bar===1&&i%4===2?12:bar===2&&i%4===0?-12:0)),len:beat*.83,gain:.055,wave:voice,cutoff:style==="brass"?1800:3200});
  if(i%2===0)out.push({hz:hz(root-12+(i%4===2?7:0)),len:beat*1.65,gain:.065,wave:"triangle",cutoff:900});
@@ -39,4 +39,4 @@ export function arrange(track,step){const i=step%16,bar=Math.floor(step/16)%4,ro
  if(style==="pluck"&&i%4===1)out.push({hz:hz(root+19),len:beat*.4,gain:.029,wave:"triangle",cutoff:2400});
  if(style==="suspense"&&i%8===5)out.push({hz:hz(root+minor*3+12),len:beat*1.2,gain:.027,wave:"sine",cutoff:1000});
  if(style==="chip"&&i%4===3&&lead)out.push({hz:hz(lead-12),len:beat*.45,gain:.024,wave:"triangle",cutoff:2100});
- if(bar===3&&i===14)out.push({hz:hz(root+19),len:beat*1.5,gain:.035,wave:"triangle",cutoff:2400});return out;}
+ if(bar===2&&i%4===3&&lead)out.push({hz:hz(root+19),len:beat*.5,gain:.018,wave:"sine",cutoff:1800});if(bar===3&&i===14)out.push({hz:hz(root+19),len:beat*1.5,gain:.035,wave:"triangle",cutoff:2400});return out;}
