@@ -30,11 +30,18 @@ const assets={
  card:svg(rect(8,8,56,36,paper,3)+circle(22,24,7,blue)+p('M34 18H55M34 25H52M34 32H48','none','#627d92',2)),
  warning:svg(p('M36 5L66 46H6Z',gold)+p('M36 18V32','none',stroke,5)+circle(36,39,2,stroke))
 };
+// The tool shelf must distinguish shapes, not reuse a wrench for every tool.
+const toolShapes={
+ "レンチ":assets.tool,
+ "ドライバー":svg(p('M35 3H39V25H35Z',metal)+rect(31,22,12,25,blue,5)),
+ "ハンマー":svg(rect(31,19,10,29,'#a7774c',2)+rect(13,7,47,15,metal,2)),
+ "ペンチ":svg(p('M26 5L35 24L25 46M46 5L37 24L47 46','none',stroke,7)+circle(36,24,4,metal))
+};
 const idArt={box:'box',coat:'person',cup:'cup',lemon:'food',chicken:'food',bento:'food',bottle:'bottle',fax:'printer',printer:'printer',pc:'monitor',share:'monitor',mic:'microphone',camera:'monitor',boss:'person',me:'person',hall:'person',paper:'paper',doc:'paper',card:'card',ledger:'paper',deadline:'clock',ticket:'paper',receipt:'paper',problem:'paper',gift:'box',door:'door',line:'factory',frame:'paper',menu:'paper',note:'microphone',fairway:'golf',shape:'grid',pass:'lock',roulette:'card'};
 const artByGame={
  "tea-service":"cup","yakiniku":"food","staff-cut":"person","production-crash":"factory","five-s":"tool","near-miss":"warning","audit":"warning","inventory":"box","quality-inspection":"factory","line-stop":"factory","kaizen-budget":"tool","safety-call":"warning","excel-grid":"grid","excel-a1":"grid","copier":"printer","latest-file":"folder","folder":"folder","excel-lock":"monitor","share-window":"monitor","notify-all":"person","inbox-priority":"paper","evidence":"paper","report-chain":"person","stamp-rally":"seal","leave-calendar":"grid","wage-gap":"clock","budget-burn":"coin","target-goal":"chart","infinite-kpi":"chart","promotion-balance":"chart","sake-pour":"bottle","gift-share":"box","drink-police":"bottle","group-photo":"person","founder-order":"person","circulation":"paper","staple":"paper","radio-exercise":"person","last-chicken":"food","karaoke":"microphone","golf":"golf","resignation-route":"person","black-escape":"door"
 };
-export function objectArt(game,item){if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;
+export function objectArt(game,item){if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;if(game==="five-s"){const name=Object.keys(toolShapes).find(n=>String(item.label).includes(n));if(name)return {type:"tool-"+name,svg:toolShapes[name]};}
  if(kind==="tap"&&!artByGame[game]&&!idArt[id])return null;
  if(game==="staple"&&id!=="paper")return null;
  if(kind==="meter"&&!["bento","line","printer","fairway","cup","paper","value"].includes(id))return null;

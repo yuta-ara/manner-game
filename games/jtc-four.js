@@ -1,4 +1,4 @@
-export function toastHeights(t,level,phase){const period=Math.max(1.85,3.1/(1+0.065*(level-1))),a=t*2*Math.PI/period+phase;return [50+30*Math.sin(a),50+25*Math.sin(a+0.8),50+30*Math.sin(a+1.6)];}
+export function toastHeights(t,level,phase){const period=Math.max(2.5,3.4/(1+0.04*(level-1))),a=t*2*Math.PI/period+phase;return [50+30*Math.sin(a),50+25*Math.sin(a+0.8),50+30*Math.sin(a+1.6)];}
 export function toastVerdict(h){return h[1]>=h[0]?"お前、いつから俺より偉くなったんだ？":h[1]<=h[2]?"お前、それでも課長か？":null;}
 export function escapeConfig(level){return {period:Math.max(4.5,6-0.12*(level-1)),half:Math.min(.52,.28+.018*(level-1)),speed:160};}
 export function inCover(x){return (x>=82&&x<=112)||(x>=208&&x<=238);}

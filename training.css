@@ -66,3 +66,37 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 #stage .xt[data-game="black-escape"] .xt-scene .xt-tile.active{outline:2px solid #b4e8b8;outline-offset:-3px}
 #stage .xt[data-game="kaizen-budget"] .xt-scene .xt-tile{min-height:68px;white-space:pre-line;font-size:15px}
 @media(max-height:640px){#stage .xt[data-game="ippon"] [data-xid="clap"]{min-height:65px}#stage .xt[data-game="black-escape"] .xt-scene .xt-tile{min-height:95px}#stage .xt[data-game="kaizen-budget"] .xt-scene .xt-tile{min-height:59px}}
+
+/* QA: explicit affordances, independent of colour; no additional reading step. */
+.xt-tile[data-input-cue]:not([data-input-cue=""]){position:relative;}
+.xt-tile[data-input-cue="タップ"],.xt-tile[data-input-cue="長押し"],.xt-tile[data-input-cue="動かす"]{cursor:pointer;touch-action:none;}
+.xt-tile[data-input-cue="動かす"]{cursor:grab;}
+.xt-tile[data-input-cue="動かす"].grab{cursor:grabbing;}
+.xt-tile[data-input-cue="置き先"]{outline:2px dashed currentColor;outline-offset:-4px;}
+.xt-tile[data-input-cue]:not([data-input-cue=""])::after{content:attr(data-input-cue);position:absolute;right:3px;bottom:2px;font-size:12px;line-height:1.2;font-weight:800;padding:2px 3px;border-radius:3px;background:#142536;color:#fff;pointer-events:none;z-index:2;}
+.xt-tile[data-input-cue="置き先"].active::after{content:"完了";}
+.xt-tile[data-input-cue="置き先"].hover{outline:3px solid #ffe28a;outline-offset:-3px;}
+.xt-tile[data-input-cue="タップ"]:active,.xt-tile[data-input-cue="長押し"]:active{filter:brightness(1.2);}
+.xt-tile:focus-visible{outline:3px solid #ffe28a;outline-offset:-3px;}
+
+/* First-look audit: read the action before the controls, not after them. Keep small screens compact. */
+#stage .xt-hint{order:0;text-align:left;font-size:clamp(14px,3.8vw,16px);line-height:1.35;margin:0;padding:5px 8px;border-left:3px solid #f6c747;background:#172732;color:#fff;}
+#stage .xt-tile[data-input-cue="タップ"]::after{content:none;}
+#stage .xt-tile[data-input-cue="長押し"]::after{content:none;}
+#stage .xt-tile[data-input-cue="動かす"]::after{content:"↕";right:4px;top:3px;bottom:auto;padding:0 3px;background:#142536;color:white;}
+#stage .xt-tile[data-input-cue="置き先"]::after{content:none;}
+#stage .xt-tile[data-input-cue="置き先"].active::after{content:none;}
+#stage .xt-tile.xt-pulse{animation:xtPulse .18s ease-out;}
+@keyframes xtPulse{0%{filter:brightness(1.45);transform:scale(.97)}100%{filter:brightness(1);transform:scale(1)}}
+@media(min-height:700px){#stage .xt[data-density="sparse"] .xt-tile{min-height:78px;}#stage .xt[data-density="medium"] .xt-tile{min-height:58px;}#stage .xt[data-density="sparse"] .xt-status{font-size:20px;}#stage .xt[data-density="sparse"] .xt-hint{font-size:16px;}}
+@media(max-height:670px){#stage .xt-hint{padding:3px 5px;font-size:14px;line-height:1.25;}}
+.reduced #stage .xt-tile.xt-pulse{animation:none;}
+
+/* Distinct, readable portraits; never decorate over the rank label or the shoot button. */
+#stage .xt[data-game="group-photo"] .xt-scene .xt-tile:before{top:5px;width:25px;height:25px;left:calc(50% - 12.5px);box-shadow:0 21px 0 5px #263b51;z-index:-1;}
+#stage .xt[data-game="group-photo"] .xt-actions .xt-tile:before{content:none;}
+#stage .xt[data-game="group-photo"] .xt-scene .xt-label{z-index:1;position:relative;color:white;background:#172732;padding:3px 5px;border-radius:4px;}
+#stage .xt[data-game="golf"] [data-xid="fairway"]{background:linear-gradient(90deg,#466f42,#8cba75);color:white;}
+#stage .xt[data-game="golf"] [data-xid="power"]{background:#173f35;}
+#stage .xt[data-game="five-s"] .xt-scene .xt-object{opacity:.55;filter:grayscale(1);}
+#stage .xt[data-game="five-s"] .xt-actions .xt-object{opacity:1;filter:none;}

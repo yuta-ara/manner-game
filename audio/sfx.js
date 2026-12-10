@@ -26,6 +26,7 @@ export const effects={
 };
 // Additional shared UI/state cues with distinct envelopes and instruments.
 Object.assign(effects,{
+ noteLow:seq(tone(262,.17,.10,"triangle"),tone(524,.12,.025,"sine")),noteMid:seq(tone(330,.17,.10,"triangle"),tone(660,.12,.025,"sine")),noteHigh:seq(tone(392,.17,.10,"triangle"),tone(784,.12,.025,"sine")),
  focus:seq(tone(420,.04,.05,"sine")),back:seq(tone(660,.06),tone(440,.08)),
  open:seq(noise(.06,1600,.06),tone(700,.08,.07)),close:seq(tone(300,.07,.06,"triangle",160),noise(.035,800,.05)),
  confirm:seq(tone(620,.075),tone(930,.13)),select:seq(tone(830,.04,.055,"sine"),tone(415,.04,.04)),
