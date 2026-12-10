@@ -3,7 +3,7 @@ export function priorityObserve(id,v,m,t){const a=v.actions,z=v.tiles,find=x=>a.
 switch(id){
 case "morning-orders":return swipe("doc",v.status.includes("左")?-80:80);
 case "efficient-worker":return txt("work").includes("作業中")?null:parseFloat(txt("deadline").match(/[\d.]+/)?.[0])<100/parseFloat(v.hint.match(/[\d.]+/)?.[0])+.8?hold("work",true):null;
-case "golf":{const p=number(txt("power")),lo=ints(v.status)[1],hi=ints(v.status)[2],prev=m.p;m.p=p;if(m.hit)return null;const pred=p+(p-(prev??p))*4;if(pred>=lo&&pred<=hi){m.hit=true;return tap("swing");}return null;}
+case "golf":{const p=number(txt("power")),[boss,lo,hi]=ints(v.status),speed=parseFloat(v.hint.match(/上昇 ([\d.]+)/)?.[1]||12);if(m.hit)return null;const pred=p+speed*.65;if(pred>=lo+1&&pred<=hi-1){m.hit=true;return tap("swing");}return null;}
 case "excel-grid":{const cells=v.status.match(/[A-C][1-3]/g)||[],p=z.find(x=>x.label===cells[0]),q=z.find(x=>x.label===cells[1]);return p?.active&&q?.active?tap("merge"):p&&q?move(p.id,q.id):null;}
 case "stamp-rally":{const names=v.status.split("：")[1].split(" → "),i=number(txt("doc")),p=z.find(x=>x.label===names[i]);return p?tap(p.id):null;}
 case "meeting-meeting":{const rows=z.map(x=>x.label.match(/[○×]/g));const p=a.find((x,i)=>rows.every(r=>r[i]==="○"));return p?tap(p.id):null;}
@@ -14,8 +14,8 @@ case "ceo-project":return a[0]?move(a[0].id,a[0].label.includes("試作")?"d0":"
 case "staff-cut":{const p=a.find(x=>x.id==="c")||a.find(x=>x.id==="a")||a[0];return p?move(p.id,{c:"d0",a:"d1",b:"d2"}[p.id]):null;}
 case "production-crash":{const p=a.find(x=>x.label.includes("鋼板"))||a.find(x=>x.label.includes("棒鋼"))||a[0];return p?move(p.id,p.label.includes("棒鋼")?"d1":"d0"):null;}
 case "powerpoint":return Math.abs(by(v,"shape").offset)>6?swipe("shape",-by(v,"shape").offset):tap("save");
-case "copier":{const map={"紙詰まり":"紙を取り除く","用紙切れ":"用紙補充","トナー切れ":"トナー交換"};const p=a.find(x=>x.label===map[v.status.split("：")[1]]);return p?tap(p.id):null;}
-case "audit":{const p=z.find(x=>!x.active&&/放置|漏れ|未記入|未装着|開放|未点検|なし|破損|異常|はみ出し/.test(x.label));return p?tap(p.id):null;}
+case "copier":{const map={"紙詰まり":"除去","用紙切れ":"補給","トナー切れ":"交換"};const p=a.find(x=>x.label===map[v.status.split("：")[1]]);return p?tap(p.id):null;}
+case "audit":{const p=z.find(x=>!x.active&&/床に放置|荷物あり|前に荷物|未記入|不足|破損/.test(x.label));return p?tap(p.id):null;}
 case "lunch":{const remaining=parseFloat(v.status.match(/[\d.]+/)?.[0]),on=txt("eat").includes("もぐもぐ");return on?(!v.ready||remaining<.65?hold("eat",false):null):v.ready&&remaining>1?hold("eat",true):null;}
 case "credit-theft":{const p=z.find(x=>x.label==="自分の実績");return v.ready&&p?tap(p.id):null;}
 case "improvement-work":{const p=z.find(x=>!x.active);return v.ready&&p?tap(p.id):null;}
