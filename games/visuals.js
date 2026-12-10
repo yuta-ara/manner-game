@@ -30,6 +30,7 @@ const assets={
  card:svg(rect(8,8,56,36,paper,3)+circle(22,24,7,blue)+p('M34 18H55M34 25H52M34 32H48','none','#627d92',2)),
  warning:svg(p('M36 5L66 46H6Z',gold)+p('M36 18V32','none',stroke,5)+circle(36,39,2,stroke))
 };
+Object.assign(assets,{chair:svg(rect(16,6,34,24,"#8ca5b6",4)+rect(16,31,38,8,"#a4bdc9",2)+p("M19 40V49M50 40V49","none",stroke,4)),lock:svg(rect(17,23,38,24,gold,4)+p("M25 23V15Q25 4 36 4Q47 4 47 15V23","none",metal,5)+circle(36,34,3,stroke)),toner:svg(rect(9,15,54,25,"#4c5566",4)+rect(22,10,28,7,metal,2)+circle(19,28,4,"#a7bbc9")+circle(53,28,4,"#a7bbc9")),bin:svg(p("M18 14H54L50 48H22Z",metal)+p("M13 13H59M27 7H45","none",stroke,3)+p("M29 22V41M42 22V41","none","#647c8c",2))});
 const toolArt={
  "レンチ":assets.tool,
  "ドライバー":svg(p("M34 2H38V29H34Z",metal)+rect(28,25,16,24,"#bd6548",5)),
@@ -40,10 +41,10 @@ const idArt={box:'box',coat:'person',cup:'cup',lemon:'food',chicken:'food',bento
 const artByGame={
  "tea-service":"cup","yakiniku":"food","staff-cut":"person","production-crash":"factory","five-s":"tool","near-miss":"warning","audit":"warning","inventory":"box","quality-inspection":"factory","line-stop":"factory","kaizen-budget":"tool","safety-call":"warning","excel-grid":"grid","excel-a1":"grid","copier":"printer","latest-file":"folder","folder":"folder","excel-lock":"monitor","share-window":"monitor","notify-all":"person","inbox-priority":"paper","evidence":"paper","report-chain":"person","stamp-rally":"seal","leave-calendar":"grid","wage-gap":"clock","budget-burn":"coin","target-goal":"chart","infinite-kpi":"chart","promotion-balance":"chart","sake-pour":"bottle","gift-share":"box","drink-police":"bottle","group-photo":"person","founder-order":"person","circulation":"paper","staple":"paper","radio-exercise":"person","last-chicken":"food","karaoke":"microphone","golf":"golf","resignation-route":"person","black-escape":"door"
 };
-export function objectArt(game,item){if(item.tool&&toolArt[item.tool])return {type:"tool-"+item.tool,svg:toolArt[item.tool]};if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;
+export function objectArt(game,item){if(item.art&&assets[item.art]&&item.art!=="person")return {type:item.art,svg:assets[item.art]};if(item.tool&&toolArt[item.tool])return {type:"tool-"+item.tool,svg:toolArt[item.tool]};if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;
  if(kind==="tap"&&!artByGame[game]&&!idArt[id])return null;
  if(game==="staple"&&id!=="paper")return null;
  if(kind==="meter"&&!["bento","line","printer","fairway","cup","paper","value"].includes(id))return null;
- const type=idArt[id]||artByGame[game]||(kind.includes("drag")?"paper":null);
+ const type=item.art||idArt[id]||artByGame[game]||(kind.includes("drag")?"paper":null);
  if(!type||!assets[type])return null;if(type==="person"){const mood=moodFor(item.label||"",item.active),senior=/上司|部長|役員|社長/.test(item.label);return {type:"person-"+mood+(senior?"-senior":""),svg:characterArt(mood,senior)};}return {type,svg:assets[type]};}
 export function applyObjectState(el,item){el.classList.toggle("has-art",!!el.dataset.art);el.dataset.selected=String(!!item.active);const label=item.label||"";el.dataset.mood=/異常|警報|詰まり|破損|不足|監視|不機嫌|焦げ/.test(label)?"alert":/完了|正常|合意|収納済|✓/.test(label)||item.active?"good":"neutral";el.style.setProperty("--object-angle",(item.angle||0)+"deg");}
