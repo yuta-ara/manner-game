@@ -1,0 +1,49 @@
+// Shared DOM-free round state helpers and one pointer adapter for all expansion games.
+export const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+export const mix=(a,b,l)=>a+(b-a)*clamp((l-1)/9,0,1);
+export const pick=(r,a)=>a[Math.floor(r()*a.length)];
+export const int=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+export const shuffle=(r,a)=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=int(r,0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
+export const ok=(s,why="さすが、空気が読める社員だ。")=>{if(!s.result)s.result={ok:true,why};};
+export const fail=(s,why)=>{if(!s.result)s.result={ok:false,why};};
+export const tile=(id,label,kind="",extra={})=>({id,label,kind,...extra});
+export const view=(title,status,tiles=[],actions=[],extra={})=>({title,status,tiles,actions,...extra});
+export const press=(a,id)=>a?.type==="tap"&&a.id===id;
+export const drag=(a,from,to)=>a?.type==="drag"&&a.id===from&&(to===undefined||a.to===to);
+export const direction=(a)=>Math.abs(a.dx)>Math.abs(a.dy)?(a.dx>0?"right":"left"):(a.dy>0?"down":"up");
+export const round=(s,t,a,step)=>{if(!s.result)step(s,t,a);return s;};
+export function makeGame(spec){
+ return {...spec,bossEnabled:false,roundSeconds:()=>10,mount(ctx){
+  const s=spec.init(ctx.level,ctx.rng);ctx.setRoundSeconds(s.seconds);let raf=0,dead=false,p=null,ghost=null,last="",preview=null;
+  const root=ctx.root,signal=ctx.signal;
+  root.innerHTML='<section class="xt"><h2></h2><div class="xt-status" aria-live="polite"></div><div class="xt-scene"></div><div class="xt-actions"></div><p class="xt-hint"></p></section>';
+  const shell=root.querySelector(".xt"),scene=shell.querySelector(".xt-scene"),actions=shell.querySelector(".xt-actions"),status=shell.querySelector(".xt-status");
+  function render(t){const v=spec.view(s,t);const key=JSON.stringify(v);if(key===last)return;last=key;
+   shell.querySelector("h2").textContent=v.title;status.textContent=v.status;status.classList.toggle("ready",!!v.ready);shell.querySelector(".xt-hint").textContent=v.hint||"架空の社内ルール";
+   for(const [parent,items] of [[scene,v.tiles],[actions,v.actions]]){
+    const ids=new Set(items.map(x=>x.id));for(const el of [...parent.children])if(!ids.has(el.dataset.xid))el.remove();
+    for(const [i,item] of items.entries()){let el=[...parent.children].find(e=>e.dataset.xid===item.id);
+     if(!el){el=document.createElement(item.kind==="tap"||item.kind==="hold"?"button":"div");el.dataset.xid=item.id;parent.append(el);}
+     if(parent.children[i]!==el)parent.insertBefore(el,parent.children[i]||null);
+     el.className="xt-tile "+(item.kind||"")+(item.active?" active":"");if(p?.id===item.id)el.classList.add("grab");
+     el.textContent=item.label;el.style.setProperty("--angle",(item.angle||0)+"deg");el.style.setProperty("--progress",clamp(item.progress||0,0,100)+"%");el.style.setProperty("--pos",clamp(item.pos||0,0,100)+"%");
+     if(item.kind==="drag")el.setAttribute("aria-label",item.label+"、ドラッグ");else el.removeAttribute("aria-label");
+    }
+   }
+  }
+  function submit(a){if(dead||signal.aborted)return;const t=ctx.elapsed();if(t>=s.seconds)return;spec.step(s,t,a);render(t);if(s.result){const outcome=s.result;ctx.finish(outcome.ok,outcome.ok?outcome.why:outcome.why+" 「"+pick(ctx.rng,spec.comments)+"」");}}
+  function clear(){ghost?.remove();ghost=null;preview=null;if(p){shell.querySelectorAll(".grab,.hover").forEach(e=>e.classList.remove("grab","hover"));p=null;}}
+  shell.addEventListener("pointerdown",e=>{if(dead||p||e.button!==0)return;const el=e.target.closest("[data-xid]");if(!el||!el.matches(".drag,.hold"))return;p={id:el.dataset.xid,pointer:e.pointerId,x:e.clientX,y:e.clientY,hold:el.classList.contains("hold"),el};shell.setPointerCapture?.(e.pointerId);e.preventDefault();if(p.hold){submit({type:"hold",id:p.id,on:true});return;}ghost=document.createElement("div");ghost.className="xt-ghost";ghost.textContent=el.textContent;document.body.append(ghost);ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";el.classList.add("grab");},{signal});
+  shell.addEventListener("pointermove",e=>{if(!p||p.pointer!==e.pointerId||p.hold)return;ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";shell.querySelectorAll(".hover").forEach(el=>el.classList.remove("hover"));const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(".xt .target");hit?.classList.add("hover");if(spec.preview){preview=spec.preview(s,{id:p.id,dx:e.clientX-p.x,dy:e.clientY-p.y});if(preview!=null)ghost.textContent=preview;}},{signal});
+  shell.addEventListener("pointerup",e=>{if(!p||p.pointer!==e.pointerId)return;const a=p;const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-xid]");clear();if(a.hold){submit({type:"hold",id:a.id,on:false});return;}const dx=e.clientX-a.x,dy=e.clientY-a.y;if(Math.hypot(dx,dy)>=10)submit({type:"drag",id:a.id,to:hit&&shell.contains(hit)?hit.dataset.xid:"",dx,dy});},{signal});
+  for(const type of ["pointercancel","lostpointercapture"])shell.addEventListener(type,e=>{if(p?.pointer!==e.pointerId)return;const a=p;clear();if(a.hold)submit({type:"hold",id:a.id,on:false});},{signal});
+  shell.addEventListener("click",e=>{const el=e.target.closest("button.tap");if(el)submit({type:"tap",id:el.dataset.xid});},{signal});
+  ctx.setExplanation("制限時間内に操作を完了する。");
+  ctx.onTimeout(()=>{spec.step(s,s.seconds);return s.result||{ok:false,why:"間に合わなかった。 「"+pick(ctx.rng,spec.comments)+"」"};});
+  function frame(){if(dead||signal.aborted)return;submit();if(!dead&&!signal.aborted)raf=requestAnimationFrame(frame);}
+  render(0);raf=requestAnimationFrame(frame);return()=>{dead=true;cancelAnimationFrame(raf);clear();};
+ }};
+}
+export function followInit(l,r,labels,initial=false){const grace=mix(2.1,.95,l),events=[];let state=!initial;let t=.65+r()*.25;for(let i=0;i<(l<5?3:4);i++){events.push({at:t,want:state,label:labels[state?1:0]});state=!state;t+=grace+.55+r()*.2;}return {seconds:Math.max(10,events.at(-1).at+grace+.3),grace,events,index:0,want:initial,actual:initial,label:labels[initial?1:0],since:0};}
+export function followStep(s,t,a,read,reason){if(s.result)return;while(s.index<s.events.length&&s.events[s.index].at<=t){const e=s.events[s.index++];if(s.actual!==s.want){fail(s,reason);return;}s.want=e.want;s.label=e.label;s.since=e.at;}if(s.actual!==s.want&&t-s.since>=s.grace){fail(s,reason);return;}if(a){const value=read(a,s);if(value!==undefined){s.actual=value;if(s.actual!==s.want){fail(s,reason);return;}}}if(t>=s.seconds){if(s.actual===s.want&&s.index===s.events.length)ok(s);else fail(s,reason);}}
+export const comments=(s)=>s.split("|");
