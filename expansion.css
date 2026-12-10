@@ -20,3 +20,5 @@
 .xt[data-game="split-bill"] .xt-scene{background:#eee8d8;padding:8px;border-radius:10px}
 .xt[data-game="split-bill"] .xt-scene .xt-tile{background:#fff9eb;color:#343d40;border:none}
 @media(max-height:670px){.xt[data-game="bow-angle"] .xt-scene .xt-tile{min-height:100px}.xt[data-game="lemon-politics"] .xt-actions [data-xid="plate"],.xt[data-game="lemon-politics"] .xt-actions [data-xid="out"]{min-height:70px}.xt[data-game="lemon-politics"] .xt-actions [data-xid="lemon"]{min-height:50px}}
+
+.xt-bow-art{width:80px;height:80px;pointer-events:none}.xt-body{transform-origin:50px 64px;transform:rotate(var(--bend,0deg))}.xt-label{display:block;pointer-events:none}.xt[data-game="bow-angle"] .xt-tile{gap:1px}.xt[data-game="bow-angle"] .xt-tile.drag{opacity:1}.xt[data-game="bow-angle"] .xt-tile.grab{opacity:1}.xt[data-game="bow-angle"] .xt-ghost{font-variant-numeric:tabular-nums}

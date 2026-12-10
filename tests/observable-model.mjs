@@ -13,7 +13,7 @@ export function observe(g,v){
  case "bow-angle":{const n=Number(status.match(/\d+/)?.[0]);return drag("me",undefined,(scene[0].id==="me"?1:-1)*n*2,0);}
  case "farewell":{const want=status.includes("振り返った"),actual=txt("me").includes("お辞儀");return want===actual?null:drag("me",undefined,0,want?70:-70);}
  case "tea-service":{const p=scene.filter(x=>!x.active).sort((a,b)=>Number(b.label.includes("来客"))-Number(a.label.includes("来客"))||rank(b.label)-rank(a.label))[0];return p?drag(p.label.includes("コーヒー")?"d1":"d0",p.id):null;}
- case "gift-direction":{const box=by("box"),target=status.includes("相手は上")?0:180,d=((target-box.angle+540)%360)-180;if(Math.abs(d)>12)return drag("box",undefined,Math.sign(d)*Math.max(10,Math.abs(d)/2),0);if(status.includes("事務担当")&&!txt("box").includes("個包装"))return tap("open");return tap("send");}
+ case "gift-direction":{const box=by("box"),target=status.includes("相手は上")?0:180,d=((target-box.angle+540)%360)-180;if(Math.abs(d)>10)return drag("box",undefined,Math.sign(d)*Math.max(10,Math.abs(d)/2),0);if(status.includes("事務担当")&&!txt("box").includes("個包装"))return tap("open");return tap("send");}
  case "coat-timing":return v.ready&&!txt("coat").includes("手に持った")?drag("coat",undefined,0,-70):null;
  case "boss-pace":{const d=Number(txt("gap").match(/[\d.]+/)?.[0]),on=txt("walk").includes("加速中"),desired=!status.includes("停止")&&(d>1.6||on&&d>1.0);return on===desired?null:hold("walk",desired);}
  case "lemon-politics":return v.ready?drag("lemon",txt("役員").includes("かけよう")?"plate":"out"):null;
@@ -36,7 +36,7 @@ export function observe(g,v){
  }
 }
 export function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
-export const profiles={beginner:{recognition:.45,decision:.20,movement:.18,drag:.42,noise:9,slip:.035},general:{recognition:.28,decision:.12,movement:.125,drag:.30,noise:5,slip:.015},expert:{recognition:.18,decision:.075,movement:.08,drag:.21,noise:2.5,slip:.005}};
+export const profiles={beginner:{recognition:.45,decision:.20,movement:.18,drag:.42,noise:15,slip:.035},general:{recognition:.28,decision:.12,movement:.125,drag:.30,noise:9,slip:.015},expert:{recognition:.18,decision:.075,movement:.08,drag:.21,noise:4.5,slip:.005}};
 export function runHuman(g,level,seed,width,profile){
  const r=seeded(seed),noise=seeded(seed^0x61f8a3),s=g.init(level,r),p=profiles[profile];let pending=null,actions=0,t=0;
  const jitter=()=>.70+noise()*.60;
@@ -46,11 +46,11 @@ export function runHuman(g,level,seed,width,profile){
   if(!pending&&!s.result){const v=g.view(s,t),a=observe(g,v);if(a){
    const n=v.actions.length+v.tiles.filter(x=>x.kind==="target").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
    const hick=p.decision*Math.log2(n+1),fitts=p.movement*Math.log2(1+dist/W),movement=a.type==="hold"?p.movement:fitts,action=a.type==="drag"?p.drag:.12;
-   let delay=(p.recognition+hick+movement+action+.04)*jitter();
+   let read=0;if(g.id==="split-bill")read=.7+level*.08;if(g.id==="order-under-boss"||g.id==="share-window")read=.28+level*.035;if(g.id==="tea-service"||g.id==="newyear-sort")read=.13;let delay=(p.recognition+hick+movement+action+read+.04)*jitter();
    if(a.type==="hold")delay=(p.recognition+.11)*jitter();
    if(g.id==="faction-nod"&&a.type==="drag")delay=(p.recognition+p.drag+.06)*jitter();
-   if(a.type==="drag"&&!a.to&&["bow-angle","gift-direction"].includes(g.id))a.dx+=(noise()-.5)*2*p.noise;
-   if(noise()<p.slip){if(a.type==="drag"&&a.to){const targets=v.tiles.filter(x=>x.kind==="target"&&x.id!==a.to);if(targets.length)a.to=targets[Math.floor(noise()*targets.length)].id;}else if(a.type==="tap"){const choices=[...v.actions,...v.tiles].filter(x=>x.kind==="tap"&&x.id!==a.id);if(choices.length)a.id=choices[Math.floor(noise()*choices.length)].id;}}
+   if(a.type==="drag"&&!a.to&&["bow-angle","gift-direction"].includes(g.id))a.dx+=Math.sqrt(-2*Math.log(Math.max(1e-8,noise())))*Math.cos(2*Math.PI*noise())*p.noise;
+   if(noise()<p.slip){if(a.type==="drag"&&a.to){const targets=[...v.tiles,...v.actions].filter(x=>x.kind==="target"&&x.id!==a.to);if(targets.length)a.to=targets[Math.floor(noise()*targets.length)].id;}else if(a.type==="tap"){const choices=[...v.actions,...v.tiles].filter(x=>x.kind==="tap"&&x.id!==a.id);if(choices.length)a.id=choices[Math.floor(noise()*choices.length)].id;}}
    pending={at:t+delay,a};
   }}t+=.1;
  }
