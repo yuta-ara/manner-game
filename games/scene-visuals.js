@@ -1,5 +1,5 @@
 // Scene-specific view adapters. Keep the game model and all input IDs unchanged.
-export const sceneIds=Object.freeze(["bow-angle","farewell","tea-service","gift-direction","coat-timing","boss-pace","lemon-politics","yakiniku","order-under-boss","split-bill","newyear-sort","faction-nod","leave-request","opinion-flip","self-mute","camera-follow","share-window","exit-chicken","ceo-project","production-crash","copier","audit","system-opposition","black-escape","weekend-call","minutes","receipt","groundwork","appraisal","responsibility","party-morning","root-cause","near-miss","radio-exercise","motto","drink-police","gift-share","brand-choice","group-photo","founder-order","circulation","staple","target-goal","handover","latest-file"]);
+export const sceneIds=Object.freeze(["bow-angle","farewell","tea-service","gift-direction","coat-timing","boss-pace","lemon-politics","yakiniku","order-under-boss","split-bill","newyear-sort","faction-nod","leave-request","opinion-flip","self-mute","camera-follow","share-window","exit-chicken","ceo-project","production-crash","copier","audit","system-opposition","black-escape","weekend-call","minutes","receipt","groundwork","appraisal","responsibility","party-morning","root-cause","near-miss","radio-exercise","motto","drink-police","gift-share","brand-choice","group-photo","founder-order","circulation","staple","target-goal","handover","latest-file","excel-grid"]);
 const art={
  "社長":"👑","代表取締役社長":"👑","役員":"👔★★★","部長":"👔★★","課長":"👔★","主任":"👔","平社員":"🧑","一般社員":"🧑","新人":"🧑","自分":"🧑",
  "営業":"💼","製造":"🏭","技術":"🛠️","新製品":"📦","海外進出":"🌐","新店舗":"🏬",
@@ -7,7 +7,7 @@ const art={
  "電車":"🚆","タクシー":"🚕","取引先との食事":"🤝🍽️","会議用お茶":"👥🍵","商談会食":"🤝🍽️","会議室":"👥",
  "安全":"🛡️","誠実":"🤝","挑戦":"🚀","協力":"👥","信頼":"🏅",
  "佐藤":"🧑🏻‍💼","鈴木":"👨🏻‍🦱","田中":"👨🏻‍🦳","山本":"👨🏻‍🦲","高橋":"👨🏻‍🦰",
- "お茶":"🍵","コーヒー":"☕","茶":"🍵","紅茶":"🫖","水":"💧","ビール":"🍺"
+ "お茶":"🍵","コーヒー":"☕","🍵 お茶":"🍵","☕ コーヒー":"☕","茶":"🍵","紅茶":"🫖","水":"💧","ビール":"🍺"
 };
 const n=s=>String(s).match(/\d[\d,]*(?:\.\d+)?/g)||[];
 const role=s=>art[s]||"👤";
@@ -56,6 +56,7 @@ export function applyScene(id,v,out){
  case "staple":{const k=v.status.split(" ")[1];set("指定の角を留めろ！",{"左上":"↖","右上":"↗","右下":"↘","左下":"↙"}[k]||"📄");icon(at("paper"),"paper",at("paper").label.replace("書類の上 ",""));out.actions.forEach(x=>pict(x,{"左上":"↖","右上":"↗","右下":"↘","左下":"↙"}[x.label]||"📄"));break;}
  case "target-goal":set("目標を範囲内に合わせろ！","🎯",n(v.status).join("–"));pict(at("value"),"🎯",n(at("value").label)[0]);pict(at("minus"),at("minus").label);pict(at("plus"),at("plus").label);pict(at("set"),"✓");break;
  case "handover":set("重要度が高い順に選べ！","📚",n(v.status)[0]);out.tiles.forEach(x=>{const k=n(x.label).at(-1);pict(x,"📄","★ "+k);});pict(at("done"),"📥✓");break;
+ case "excel-grid":{const coords=v.status.replace("見本：","").split(" 〜 ");set("見本どおり結合しろ！","▦",coords.join(" → "));out.tiles.forEach(x=>pict(x,"",x.label));pict(at("merge"),"▦↔");break;}
  case "latest-file":{set("承認済の最新版を送れ！","📁✓",v.status.replace("の承認済み・最新日付",""));out.tiles.forEach(x=>{const [name,a,d]=x.label.split("\n");const [author,approved]=a.split("・");pict(x,approved==="承認済"?"📁✓":"📁×",author+" "+d);});pict(at("send"),"📎➡");break;}
 
  case "system-opposition":{const features={"印刷":"🖨️","CSV":"▦","自動化":"⚙️"},people={"紙派":"📄","Excel派":"▦","システム派":"💻"};set("要望に合う機能を配れ！","👥💬");out.tiles.forEach(x=>{const [name,want]=x.label.split("\n");pict(x,people[name],x.active?"✓":features[want.replace("が欲しい","")]);});out.actions.forEach(x=>pict(x,features[x.label]));break;}
