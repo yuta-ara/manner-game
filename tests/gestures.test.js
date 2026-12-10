@@ -1,0 +1,3 @@
+import test from "node:test";import assert from "node:assert/strict";import {norm,angleError} from "../games/stamp.js";import {rotatePoint,seatAt} from "../games/taxi.js";
+test("stamp angles wrap and preserve 180-degree rejection",()=>{assert.equal(angleError(-180,180),0);assert.equal(angleError(-15,-15),0);assert.equal(angleError(15,-15),30);assert.equal(norm(345),-15);});
+test("taxi hit areas preserve seat identity at all four orientations",()=>{for(const a of [0,90,180,270])for(const [i,x,y] of [[0,204,207],[1,116,207],[2,160,207],[3,126,112]]){const rotated=rotatePoint(x,y,a),local=rotatePoint(rotated.x,rotated.y,-a);assert.equal(seatAt(local.x,local.y),i);}assert.equal(seatAt(10,10),-1);assert.equal(seatAt(189,111),-1);});
