@@ -5,7 +5,7 @@ export function normalizeProgress(raw){
  const out=emptyProgress();if(!raw||typeof raw!=="object")return out;
  out.bestCombo=num(raw.bestCombo);
  if(raw.games&&typeof raw.games==="object")for(const [id,value] of Object.entries(raw.games)){
-  if(!/^[a-z0-9-]+$/.test(id)||!value||typeof value!=="object")continue;
+  if(id==="constructor"||id==="prototype"||! /^[a-z0-9-]+$/.test(id)||!value||typeof value!=="object")continue;
   const attempts=num(value.attempts);
   out.games[id]={attempts,wins:Math.min(attempts,num(value.wins)),bestLevel:Math.min(10,num(value.bestLevel))};
  }
