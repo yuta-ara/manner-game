@@ -66,3 +66,15 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 #stage .xt[data-game="black-escape"] .xt-scene .xt-tile.active{outline:2px solid #b4e8b8;outline-offset:-3px}
 #stage .xt[data-game="kaizen-budget"] .xt-scene .xt-tile{min-height:68px;white-space:pre-line;font-size:15px}
 @media(max-height:640px){#stage .xt[data-game="ippon"] [data-xid="clap"]{min-height:65px}#stage .xt[data-game="black-escape"] .xt-scene .xt-tile{min-height:95px}#stage .xt[data-game="kaizen-budget"] .xt-scene .xt-tile{min-height:59px}}
+
+/* QA: explicit affordances, independent of colour; no additional reading step. */
+.xt-tile[data-input-cue]:not([data-input-cue=""]){position:relative;}
+.xt-tile[data-input-cue="タップ"],.xt-tile[data-input-cue="長押し"],.xt-tile[data-input-cue="動かす"]{cursor:pointer;touch-action:none;}
+.xt-tile[data-input-cue="動かす"]{cursor:grab;}
+.xt-tile[data-input-cue="動かす"].grab{cursor:grabbing;}
+.xt-tile[data-input-cue="置き先"]{outline:2px dashed currentColor;outline-offset:-4px;}
+.xt-tile[data-input-cue]:not([data-input-cue=""])::after{content:attr(data-input-cue);position:absolute;right:3px;bottom:2px;font-size:10px;line-height:1.2;font-weight:800;padding:2px 3px;border-radius:3px;background:#142536;color:#fff;pointer-events:none;z-index:2;}
+.xt-tile[data-input-cue="置き先"].active::after{content:"完了";}
+.xt-tile[data-input-cue="置き先"].hover{outline:3px solid #ffe28a;outline-offset:-3px;}
+.xt-tile[data-input-cue="タップ"]:active,.xt-tile[data-input-cue="長押し"]:active{filter:brightness(1.2);}
+.xt-tile:focus-visible{outline:3px solid #ffe28a;outline-offset:-3px;}
