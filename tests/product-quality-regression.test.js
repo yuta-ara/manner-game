@@ -6,7 +6,7 @@ import {emptyProgress,normalizeProgress,updateProgress,progressSummary} from "..
 import {tracks,arrange} from "../audio/music.js";
 import {effects} from "../audio/sfx.js";
 import {objectArt} from "../games/visuals.js";
-import {createEngine} from "../engine.js";
+import {createEngine,chooseNext} from "../engine.js";
 
 test("all 105 state-model games: 100 independent seeds per level, no input cannot pass, initial information exists",()=>{
  const pool=games.filter(g=>g.init);assert.equal(pool.length,105);
@@ -56,4 +56,10 @@ test("retry keeps the selected starting difficulty",()=>{
  const ui={root:{},show(){},menu(){},reset(){},time(){},hud(){},feedback(){},result(){}};
  const e=createEngine({games:[g],ui,now:()=>0,frame:()=>1,cancel(){}});
  e.start(g,8);assert.equal(ctx.level,8);e.retry();assert.equal(ctx.level,8);e.home();
+});
+
+test("training uses unseen games before repeating a game",()=>{
+ const pool=Array.from({length:118},(_,i)=>({id:"g"+i,operation:i%3})),history=[];
+ for(let i=0;i<118;i++){const next=chooseNext(pool,history,()=>0);assert.ok(!history.some(x=>x.id===next.id));history.push(next);}
+ assert.equal(new Set(history.map(x=>x.id)).size,118);
 });
