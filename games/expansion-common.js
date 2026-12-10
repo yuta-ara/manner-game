@@ -13,7 +13,8 @@ export const drag=(a,from,to)=>a?.type==="drag"&&a.id===from&&(to===undefined||a
 export const direction=(a)=>Math.abs(a.dx)>Math.abs(a.dy)?(a.dx>0?"right":"left"):(a.dy>0?"down":"up");
 export const round=(s,t,a,step)=>{if(!s.result)step(s,t,a);return s;};
 export function makeGame(spec){
- return {...spec,bossEnabled:false,roundSeconds:()=>10,mount(ctx){
+ const safeStep=(s,t,a)=>{if(!s.result)spec.step(s,t,a);return s;};
+ return {...spec,step:safeStep,bossEnabled:false,roundSeconds:()=>10,mount(ctx){
   const s=spec.init(ctx.level,ctx.rng);ctx.setRoundSeconds(s.seconds);let raf=0,dead=false,p=null,ghost=null,last="",preview=null;
   const root=ctx.root,signal=ctx.signal;
   root.innerHTML='<section class="xt" data-game="'+spec.id+'"><h2></h2><div class="xt-status" aria-live="polite"></div><div class="xt-scene"></div><div class="xt-actions"></div><p class="xt-hint"></p></section>';
@@ -31,7 +32,7 @@ export function makeGame(spec){
     }
    }
   }
-  function submit(a){if(dead||signal.aborted)return;const t=ctx.elapsed();if(t>=s.seconds)return;spec.step(s,t,a);if(a)ctx.sound?.(a.type);render(t);if(s.result){const outcome=s.result;ctx.finish(outcome.ok,outcome.ok?outcome.why:outcome.why+" 「"+pick(ctx.rng,spec.comments)+"」");}}
+  function submit(a){if(dead||signal.aborted)return;const t=ctx.elapsed();if(t>=s.seconds)return;safeStep(s,t,a);if(a)ctx.sound?.(a.type);if(s.result){const outcome=s.result;ctx.finish(outcome.ok,outcome.ok?outcome.why:outcome.why+" 「"+pick(ctx.rng,spec.comments)+"」");return;}render(t);if(a){shell.classList.remove("xt-input");void shell.offsetWidth;shell.classList.add("xt-input");}}
   function clear(){ghost?.remove();ghost=null;preview=null;if(p){const pointer=p.pointer;p.el.style.removeProperty("--bend");p=null;shell.querySelectorAll(".grab,.hover").forEach(e=>e.classList.remove("grab","hover"));try{if(shell.hasPointerCapture?.(pointer))shell.releasePointerCapture(pointer);}catch{}}}
   shell.addEventListener("pointerdown",e=>{if(dead||p||e.button!==0)return;const el=e.target.closest("[data-xid]");if(!el||!el.matches(".drag,.hold"))return;p={id:el.dataset.xid,pointer:e.pointerId,x:e.clientX,y:e.clientY,hold:el.classList.contains("hold"),el};shell.setPointerCapture?.(e.pointerId);e.preventDefault();if(p.hold){submit({type:"hold",id:p.id,on:true});return;}ghost=document.createElement("div");ghost.className="xt-ghost";ghost.textContent=el.textContent;document.body.append(ghost);ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";el.classList.add("grab");},{signal});
   shell.addEventListener("pointermove",e=>{if(!p||p.pointer!==e.pointerId||p.hold)return;ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";shell.querySelectorAll(".hover").forEach(el=>el.classList.remove("hover"));const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(".xt .target");hit?.classList.add("hover");if(spec.id==="bow-angle")p.el.style.setProperty("--bend",clamp((e.clientX-p.x)*.5,-80,80)+"deg");if(spec.preview){preview=spec.preview(s,{id:p.id,dx:e.clientX-p.x,dy:e.clientY-p.y});if(preview!=null)ghost.textContent=preview;}},{signal});
@@ -39,7 +40,7 @@ export function makeGame(spec){
   for(const type of ["pointercancel","lostpointercapture"])shell.addEventListener(type,e=>{if(p?.pointer!==e.pointerId)return;const a=p;clear();if(a.hold)submit({type:"hold",id:a.id,on:false});},{signal});
   shell.addEventListener("click",e=>{const el=e.target.closest("button.tap");if(el)submit({type:"tap",id:el.dataset.xid});},{signal});
   ctx.setExplanation("制限時間内に操作を完了する。");
-  ctx.onTimeout(()=>{spec.step(s,s.seconds);return s.result||{ok:false,why:"間に合わなかった。 「"+pick(ctx.rng,spec.comments)+"」"};});
+  ctx.onTimeout(()=>{safeStep(s,s.seconds);return s.result||{ok:false,why:"間に合わなかった。 「"+pick(ctx.rng,spec.comments)+"」"};});
   function frame(){if(dead||signal.aborted)return;submit();if(!dead&&!signal.aborted)raf=requestAnimationFrame(frame);}
   render(0);raf=requestAnimationFrame(frame);return()=>{dead=true;cancelAnimationFrame(raf);clear();};
  }};
