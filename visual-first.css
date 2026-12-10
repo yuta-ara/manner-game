@@ -52,3 +52,10 @@ body[data-screen=play] .feedback.rapid .verdict-panel p{display:none}
  .vf-mail .vf-mail-option{min-height:56px}
 }
 @media(prefers-reduced-motion:reduce){.vf-glyph,.vf-mail-scene{animation:none!important}}
+
+#stage .xt .vf-art-only{grid-template-columns:1fr;justify-items:center;text-align:center}
+#stage .xt .vf-art-only .xt-object{width:58px;height:43px}
+.vf-preview{display:block;text-align:center;font-size:14px}
+body[data-screen=play] .feedback.rapid .verdict-panel strong{font-size:0}
+body[data-screen=play] .feedback.rapid .verdict-panel strong:before{content:"✓";font-size:48px}
+body[data-screen=play] .feedback.rapid.bad .verdict-panel strong:before{content:"×"}
