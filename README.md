@@ -1,4 +1,4 @@
-# マナーの虎 🐯 — β0.10
+# マナーの虎 🐯 — β0.11
 スマホ縦画面向け、社会人マナーの瞬間判断ゲーム。HTML/CSS/JavaScript、外部依存なし。
 ## 起動
 `python -m http.server 8000` を実行し http://localhost:8000/ を開く。ES Modulesを使うためfile://で直接開かない。GitHub Pagesは main / (root) を指定。
@@ -18,7 +18,7 @@
 - 忖度拍手：スピーチ終了直後に拍手を開始し、指定時間内に目標回数ぴったり。
 - 部長のギャグ：オチで一度だけ笑う。判定は話が終わってから。
 - 上記4ゲームはボス戦なし。追加の数値検証は tests/jtc-four.test.js。
-- デジタルマナー6本追加：在席表示、CC順、全員返信、ミュート、Excel A1、最新版探し。合計18本。
+- デジタルマナー6本追加：在席表示、CC順、全員返信、ミュート、Excel A1、最新版探し。既存18本。さらに新規18本を登録し、合計36本。詳細は docs/NEW_GAMES.md。
 ## 設計
 engine.js は共通タイマー、ライフ、スコア、レベル、終了処理を担当。main.js はUIと登録。games/*.js は個別処理。games/template.js をコピーし、main.js で登録。docs/GAME_API.md に契約を記載。npm test でエンジンと操作判定の単体テスト。
 ## 注意
@@ -26,4 +26,6 @@ engine.js は共通タイマー、ライフ、スコア、レベル、終了処�
 ## 公開・権利
 オープンソースライセンスは付与していない。パブリックリポジトリは閲覧・Fork可能。認証や秘密情報は扱わない。ローカルスコアは改変可能で、オンラインランキングに使用しない。
 ## 品質テスト
-`npm test` で新規5ゲーム×7難易度×1,000シードの自動攻略と既存回帰テストを実行。モバイル実描画・タッチ操作テストは `npm install --no-save --package-lock=false playwright@1.56.1`、`npx playwright install chromium`、`node tests/browser-smoke.mjs`。320/360/375/390/414/430pxで成功・放置失敗・キャンセル・再開を検査する。GitHub Actionsでも実行する。
+`npm test` で新規5ゲーム×7難易度×100シード、新規18ゲーム×10難易度×100シードの自動攻略と既存回帰テストを実行。モバイル実描画・タッチ操作テストは `npm install --no-save --package-lock=false playwright@1.56.1`、`npx playwright install chromium`、`node tests/browser-smoke.mjs`。320/360/375/390/414/430pxで成功・放置失敗・キャンセル・再開を検査する。GitHub Actionsでも実行する。
+
+β0.11: 全36本をカテゴリ別に表示。エレベーターをボタン操作中心に変更。人間操作モデルの推定値と実測値は区別する。

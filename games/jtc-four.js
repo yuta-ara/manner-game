@@ -8,7 +8,7 @@ export function speechPlan(level,rng){const messages=[
 [["皆さん、日々の業務ご苦労さまです。","最後に一つだけ。","来期も全社一丸となって頑張りましょう。","以上、私からでした。"],8],
 [["今期の目標については、既に説明した通りです。","これで終わり……と言いたいところですが。","もう一点、変化を恐れず挑戦してください。","私からは以上です。"],10],
 [["長時間お付き合いいただき、ありがとうございます。","さて、最後の最後に。","と言っても、数字はまだ確定していません。","引き続きよろしくお願いします。","以上です。"],12]];
-const max=Math.min(messages.length,Math.max(1,Math.ceil(level/2))),[lines,count]=messages[Math.floor(rng()*max)];return {lines,count,step:2.05,reaction:Math.max(.36,1.12-.055*(level-1)),window:Math.max(2.2,count/4.5)};}
+const max=Math.min(messages.length,Math.max(1,Math.ceil(level/2))),[lines,count]=messages[Math.floor(rng()*max)];return {lines,count,step:1.95,reaction:Math.max(.85,1.8-.085*(level-1)),window:Math.max(2.4,count/4)};}
 export function jokePlan(level,rng){const bank=[
 {lines:["最近、うちの部署も忙しくてな。","布団が吹っ飛んだ、なんてな。","ところで来週の会議だが。","資料は金曜までに頼むよ。"],punch:1},
 {lines:["昨日、妻にゴルフばかり行くなと言われてな。","家庭では俺も平社員だからな。","それで昨日の会議の話なんだが。","次回は全員参加で頼む。"],punch:1},
@@ -39,7 +39,7 @@ const escape={id:"jtc-escape",name:"定時退社",icon:"🚪",description:"部�
 }};
 const applause={id:"jtc-applause",name:"忖度拍手",icon:"👏",description:"社長より早すぎず、社員より遅すぎず",bossEnabled:false,roundSeconds:()=>18,mount(ctx){
  const {root,level,rng,signal,finish,setExplanation}=ctx,p=speechPlan(level,rng),end=p.lines.length*p.step,stopAt=end+p.window;let count=0,t=0,first=false;
- setup(root,"社長の話を聞け！","話が終わったら誰よりも先に拍手。指定回数ぴったり。",speaker("代表取締役社長")+'<div class="jtc-read" aria-live="polite"></div><div class="jtc-counter"><span>目標 '+p.count+'回</span><span>制限 '+p.window.toFixed(1)+'秒</span></div><div class="jtc-counter"><span class="jtc-count">0 / '+p.count+'回</span><span class="jtc-remaining">—</span></div><p class="jtc-status"></p><button class="primary jtc-action">👏 拍手！</button>');
+ setup(root,"社長の話を聞け！","話が終わったら拍手！ 指定回数ぴったり。",speaker("代表取締役社長")+'<div class="jtc-read" aria-live="polite"></div><div class="jtc-counter"><span>目標 '+p.count+'回</span><span>制限 '+p.window.toFixed(1)+'秒</span></div><div class="jtc-counter"><span class="jtc-count">0 / '+p.count+'回</span><span class="jtc-remaining">—</span></div><p class="jtc-status"></p><button class="primary jtc-action">👏 拍手！</button>');
  const read=root.querySelector(".jtc-read"),status=root.querySelector(".jtc-status"),remaining=root.querySelector(".jtc-remaining"),counter=root.querySelector(".jtc-count"),b=root.querySelector("button");setExplanation("社長の話が終わってから他の社員より早く、指定回数だけ拍手する。");
  const stop=loop(signal,elapsed=>{t=elapsed;const line=t<end?p.lines[Math.min(p.lines.length-1,Math.floor(t/p.step))]:"（スピーチ終了）";if(read.textContent!==line)read.textContent=line;if(t>=end){remaining.textContent=Math.max(0,stopAt-t).toFixed(1)+"秒";status.textContent=t>=end+p.reaction?"周囲の社員：👏 👏 👏":"周囲の社員：静かに待機";if(!first&&t>=end+p.reaction){finish(false,"私の話は響かなかったようだね。");return;}if(t>=stopAt)finish(count===p.count,count===p.count?"素晴らしい熱意だ！": "熱意が感じられないな。 "+count+"回／"+p.count+"回");}else{status.textContent="社長が話しています。";}});
  b.addEventListener("click",()=>{if(t<end){finish(false,"まだ話は終わっていないが？");return;}if(!first&&t>=end+p.reaction){finish(false,"私の話は響かなかったようだね。");return;}if(t>=stopAt)return;first=true;count++;counter.textContent=count+" / "+p.count+"回";if(count>p.count)finish(false,"君、私を馬鹿にしているのか？");},{signal});return stop;

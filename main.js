@@ -1,11 +1,11 @@
-import {unlock,setMuted,playSound,verdictArt} from "./effects.js?v=0.7";import {createEngine,validateGame} from "./engine.js?v=0.8";import stamp from "./games/stamp.js?v=0.7";import taxi from "./games/taxi.js?v=0.7";import mail from "./games/mail.js?v=0.7";
-import micro0 from "./games/beer.js?v=0.8";
-import micro1 from "./games/business-card.js?v=0.8";
-import micro2 from "./games/meeting-seat.js?v=0.8";
-import micro3 from "./games/elevator.js?v=0.8";
-import micro4 from "./games/telephone.js?v=0.8";
-import jtcFour from "./games/jtc-four.js?v=0.9";
-import presence from "./games/presence.js";import ccOrder,{replyAll} from "./games/cc-order.js";import {mute,excel,latest} from "./games/digital-extra.js";
+import {unlock,setMuted,playSound,verdictArt} from "./effects.js?v=0.11";import {createEngine,validateGame} from "./engine.js?v=0.11";import stamp from "./games/stamp.js?v=0.11";import taxi from "./games/taxi.js?v=0.11";import mail from "./games/mail.js?v=0.11";
+import micro0 from "./games/beer.js?v=0.11";
+import micro1 from "./games/business-card.js?v=0.11";
+import micro2 from "./games/meeting-seat.js?v=0.11";
+import micro3 from "./games/elevator.js?v=0.11";
+import micro4 from "./games/telephone.js?v=0.11";
+import jtcFour from "./games/jtc-four.js?v=0.11";
+import presence from "./games/presence.js?v=0.11";import ccOrder,{replyAll} from "./games/cc-order.js?v=0.11";import {mute,excel,latest} from "./games/digital-extra.js?v=0.11";
 import expansion from "./games/expansion-index.js?v=0.11";
 const games=[presence,ccOrder,replyAll,mute,excel,latest,stamp,taxi,mail,micro0,micro1,micro2,micro3,micro4,...jtcFour,...expansion].map(validateGame);if(new Set(games.map(g=>g.id)).size!==games.length)throw Error("Duplicate game ID");const $=id=>document.getElementById(id),root=$("stage");function show(id){["menu","play","result"].forEach(k=>$(k).hidden=k!==id);$("home").hidden=id==="menu";$("feedback").hidden=true;}
 function button(text,fn,cls=""){const b=document.createElement("button");b.textContent=text;b.className=cls;b.onclick=fn;return b;}
