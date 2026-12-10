@@ -27,7 +27,7 @@ export function makeGame(spec){
      if(parent.children[i]!==el)parent.insertBefore(el,parent.children[i]||null);
      el.className="xt-tile "+(item.kind||"")+(item.active?" active":"");if(p?.id===item.id)el.classList.add("grab");
      if(spec.id==="bow-angle"){let label=el.querySelector(".xt-label");if(!label){el.innerHTML='<svg class="xt-bow-art" viewBox="0 0 100 100" aria-hidden="true"><path d="M41 62L36 92M59 62L64 92" stroke="#9eb3be" stroke-width="9" stroke-linecap="round"/><g class="xt-body"><path d="M36 64V38Q50 31 64 38V64Z" fill="#2d4051" stroke="#a9c5d1" stroke-width="2"/><path d="M45 38L50 49L55 38L50 57Z" fill="#f1c755"/><circle cx="50" cy="23" r="13" fill="#eac7a1" stroke="#263744" stroke-width="2"/><path d="M37 22Q35 8 50 8Q65 8 63 22L56 16L43 17Z" fill="#1a242b"/></g></svg><span class="xt-label"></span>';label=el.querySelector(".xt-label");}label.textContent=item.label;}else el.textContent=item.label;el.style.setProperty("--angle",(item.angle||0)+"deg");el.style.setProperty("--progress",clamp(item.progress||0,0,100)+"%");el.style.setProperty("--pos",clamp(item.pos||0,0,100)+"%");
-     if(item.kind==="drag")el.setAttribute("aria-label",item.label+"、ドラッグ");else el.removeAttribute("aria-label");
+     if(item.kind?.includes("drag"))el.setAttribute("aria-label",item.label+"、ドラッグ");else el.removeAttribute("aria-label");
     }
    }
   }

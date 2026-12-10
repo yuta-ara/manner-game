@@ -1,0 +1,11 @@
+import g0 from "./morning-orders.js?v=0.12";
+import g1 from "./efficient-worker.js?v=0.12";
+import g2 from "./golf.js?v=0.12";
+import g3 from "./excel-grid.js?v=0.12";
+import g4 from "./stamp-rally.js?v=0.12";
+import g5 from "./meeting-meeting.js?v=0.12";
+import g6 from "./resignation-route.js?v=0.12";
+import g7 from "./infinite-kpi.js?v=0.12";
+import g8 from "./budget-burn.js?v=0.12";
+import g9 from "./ceo-project.js?v=0.12";
+export default [g0,g1,g2,g3,g4,g5,g6,g7,g8,g9];

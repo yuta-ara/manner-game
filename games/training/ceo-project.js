@@ -1,0 +1,7 @@
+import {makeGame,mix,int,pick,shuffle,clamp,ok,fail,tile,view,press,drag,direction,comments} from "../expansion-common.js?v=0.12";
+export default makeGame({id:"ceo-project",name:"社長の思いつき",category:"management",operation:"allocation",icon:"▰",description:"本業を残して新事業を割り当てる",sounds:["paper","machine","submit"],comments:comments("今日から新事業を始める。|本業も当然そのままね。|予算は今のままで頼む。|人が足りない？ 工夫して。|社長案件は最優先です。|企画書は明日までに。|事業計画は後から作ろう。|既存顧客もおろそかにするな。|もう一つ思いついたんだけど。|やっぱりこの事業、やめよう。"),
+init(l,r){const cap=[int(r,3,5),int(r,3,5)],base=cap.map(c=>c-2),jobs=shuffle(r,[{id:"j0",size:2,dep:0},{id:"j1",size:2,dep:1}]);return {seconds:mix(9,6.8,l),cap,used:base,jobs,done:[]};},
+view(s){return view("本業を止めるな！","社長：新規案件も今日中に",[tile("d0","技術　"+s.used[0]+"/"+s.cap[0],"target",{progress:s.used[0]/s.cap[0]*100}),tile("d1","営業　"+s.used[1]+"/"+s.cap[1],"target",{progress:s.used[1]/s.cap[1]*100})],s.jobs.filter(j=>!s.done.includes(j.id)).map(j=>tile(j.id,(j.dep===0?"試作":"商談")+" "+j.size+"人分","drag")),{hint:"案件を担当部門へ。空き人員だけ使用"});},
+step(s,t,a){if(a?.type!=="drag")return;const j=s.jobs.find(j=>j.id===a.id),d=Number(a.to?.slice(1));if(!j||![0,1].includes(d)||s.done.includes(j.id))return;if(j.dep!==d||s.used[d]+j.size>s.cap[d])return fail(s,"担当または人員が不適切。");s.used[d]+=j.size;s.done.push(j.id);if(s.done.length===s.jobs.length)ok(s,"本業を維持したまま社長案件完了。");},
+solve(s){return s.jobs.map((j,i)=>({t:1.1+i*1.5,a:{type:"drag",id:j.id,to:"d"+j.dep,dx:0,dy:-80}}));}
+});
