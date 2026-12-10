@@ -1,0 +1,7 @@
+import {makeGame,mix,int,pick,shuffle,clamp,ok,fail,tile,view,press,drag,direction,comments} from "../expansion-common.js?v=0.12";
+export default makeGame({id:"system-opposition",name:"システム導入反対派",category:"it",operation:"matching",icon:"▤",description:"3派閥の要望を機能で両立",sounds:["keyboard","merge","save"],comments:comments("紙の方が早いんだよ。|Excelでできるでしょ。|今の運用を変えないで。|システム化して印刷したい。|全員が同意するまで導入不可。|前例がないからね。|デジタル化の説明資料を紙で。|入力項目は増やさないで。|でも承認はハンコで。|結局二重入力になりました。"),
+init(l,r){const factions=shuffle(r,[{id:"paper",name:"紙派",need:"印刷"},{id:"excel",name:"Excel派",need:"CSV"},{id:"app",name:"システム派",need:"自動化"}]);const options=shuffle(r,[{id:"f0",name:"印刷"},{id:"f1",name:"CSV"},{id:"f2",name:"自動化"}]);return {seconds:mix(9.3,7,l),factions,options,done:[]};},
+view(s){return view("全派閥を満足させろ！","要望に合う機能を配る",s.factions.map(f=>tile(f.id,f.name+"\n"+(s.done.includes(f.id)?"✓ 合意":f.need+"が欲しい"),"target",{active:s.done.includes(f.id)})),s.options.filter(x=>!s.done.some(id=>s.factions.find(f=>f.id===id).need===x.name)).map(x=>tile(x.id,x.name,"drag")),{hint:"3派閥全員の要望を満たす"});},
+step(s,t,a){if(a?.type!=="drag")return;const f=s.factions.find(f=>f.id===a.to),x=s.options.find(x=>x.id===a.id);if(!f||!x||s.done.includes(f.id))return;if(f.need!==x.name)return fail(s,"要望と機能が合っていない。");s.done.push(f.id);if(s.done.length===3)ok(s,"三重運用にならずに済んだ。");},
+solve(s){return s.factions.map((f,i)=>({t:.8+i*1.4,a:{type:"drag",id:s.options.find(x=>x.name===f.need).id,to:f.id,dx:0,dy:-70}}));}
+});
