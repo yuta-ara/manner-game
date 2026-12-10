@@ -24,6 +24,21 @@ export const effects={
  keyboard:seq(noise(.025,3100,.065),tone(130,.04,.045)),switch:seq(tone(240,.04,.07),noise(.025,5000,.06)),scan:seq(tone(460,.12,.08,"triangle",1150)),zip:seq(noise(.15,3600,.06),tone(180,.13,.03,"triangle",500)),
  cancel:seq(tone(550,.06,.06,"triangle",200)),tick:seq(tone(1100,.025,.05)),lock:seq(noise(.035,900,.08),tone(280,.09,.08)),unlock:seq(tone(480,.08),noise(.035,2400,.06))
 };
+// Additional shared UI/state cues with distinct envelopes and instruments.
+Object.assign(effects,{
+ focus:seq(tone(420,.04,.05,"sine")),back:seq(tone(660,.06),tone(440,.08)),
+ open:seq(noise(.06,1600,.06),tone(700,.08,.07)),close:seq(tone(300,.07,.06,"triangle",160),noise(.035,800,.05)),
+ confirm:seq(tone(620,.075),tone(930,.13)),select:seq(tone(830,.04,.055,"sine"),tone(415,.04,.04)),
+ deselect:seq(tone(620,.05,.06,"triangle",380)),pause:seq(tone(470,.075),tone(350,.1)),
+ resume:seq(tone(350,.075),tone(470,.1)),next:seq(noise(.06,2600,.035),tone(700,.08,.055)),
+ streak:seq(tone(660,.065),tone(880,.065),tone(1320,.11)),unlockLevel:seq(tone(240,.06,.055),tone(480,.08,.08),tone(960,.12,.08)),
+ meterFull:seq(tone(440,.07),tone(550,.07),tone(660,.08)),meterEmpty:seq(tone(330,.15,.07,"triangle",80)),
+ invalid:seq(tone(200,.07,.06,"square"),noise(.035,700,.07)),ready:seq(tone(540,.06,.06),tone(740,.08,.05)),
+ reveal:seq(noise(.09,4500,.045),tone(880,.12,.06,"sine")),celebrate:seq(tone(523,.12),tone(659,.12),tone(784,.12),tone(1046,.18),noise(.08,4200,.04)),
+ hint:seq(tone(740,.07,.055),tone(590,.08,.05)),setting:seq(noise(.035,2500,.045),tone(580,.06,.05)),
+ clockStop:seq(tone(1050,.035,.06),tone(150,.16,.06,"triangle",65)),switchGame:seq(tone(330,.045,.05),noise(.055,3300,.045),tone(620,.08,.06))
+});
+export const commonSoundIds=["tap","menu","start","drag","drop","place","error","success","failure","combo","record","warning","final","timeout","life","level","promotion","demotion","pass","fail","retire","focus","back","open","close","confirm","select","deselect","pause","resume","next","streak","unlockLevel","meterFull","meterEmpty","invalid","ready","reveal","celebrate","hint","setting","clockStop","switchGame"];
 export const gameSounds={
  stamp:["paper","stamp","seal"],taxi:["door","foot","lock"],mail:["keyboard","submit","paper"],beer:["bottle","pour","bubble"],"business-card":["paper","card","seal"],"meeting-seat":["foot","cloth","drop"],elevator:["switch","ding","door"],telephone:["ring","receiver","hold"],"jtc-toast":["glass","bottle","bubble"],"jtc-escape":["foot","door","lock"],"jtc-applause":["clap","tick","seal"],"jtc-joke":["laugh","clap","cancel"],presence:["keyboard","tick","switch"],"cc-order":["keyboard","paper","submit"],"reply-all":["paper","keyboard","submit"],"mute-boss":["ring","switch","cancel"],"excel-a1":["cell","merge","save"],"latest-file":["scan","paper","save"],"bow-angle":["cloth","foot","seal"],farewell:["foot","cloth","door"],"tea-service":["glass","pour","place"],"gift-direction":["paper","zip","submit"],"coat-timing":["cloth","zip","door"],"boss-pace":["foot","cloth","tick"],"lemon-politics":["sizzle","tongs","drop"],yakiniku:["sizzle","tongs","burn"],"order-under-boss":["paper","coin","cash"],"split-bill":["coin","cash","submit"],"newyear-sort":["paper","card","submit"],"faction-nod":["cloth","tick","seal"],"leave-request":["paper","submit","stamp"],"opinion-flip":["paper","switch","clap"],"self-mute":["ring","switch","cancel"],"camera-follow":["scan","switch","lock"],"share-window":["keyboard","scan","submit"],"exit-chicken":["switch","door","unlock"]
 };
