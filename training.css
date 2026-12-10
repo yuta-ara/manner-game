@@ -100,3 +100,12 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 #stage .xt[data-game="golf"] [data-xid="power"]{background:#173f35;}
 #stage .xt[data-game="five-s"] .xt-scene .xt-object{opacity:.55;filter:grayscale(1);}
 #stage .xt[data-game="five-s"] .xt-actions .xt-object{opacity:1;filter:none;}
+
+#stage .xt[data-game="target-goal"] [data-range=true]{min-height:110px;background:linear-gradient(to right,#703e40 0 var(--range-start),#2d7655 var(--range-start) var(--range-end),#703e40 var(--range-end) 100%);position:relative;isolation:isolate}
+#stage .xt[data-game="target-goal"] [data-range=true]:after{content:"";position:absolute;left:var(--progress);top:4px;bottom:4px;width:5px;border-radius:3px;background:#ffe28a;box-shadow:0 0 0 2px #252d38;z-index:2}
+#stage .xt[data-game="target-goal"] [data-xid=slider]{min-height:84px;font-size:19px}
+#stage .xt[data-game="copier"] .xt-scene,#stage .xt[data-game="ppap"] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#stage .xt[data-game="copier"] .xt-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#stage .xt[data-game="copier"] .xt-tile,#stage .xt[data-game="ppap"] .xt-scene .xt-tile{grid-template-columns:1fr;justify-items:center;text-align:center;min-height:72px;padding:4px;font-size:14px}
+#stage .xt[data-game="credit-theft"] .xt-tile{min-height:105px;white-space:pre-line}
+.xt-ghost{display:grid;justify-items:center;gap:3px}.xt-ghost .xt-object{width:48px;height:36px}
