@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: game-quality-${{ github.ref }}
+  group: game-quality-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   unit:
@@ -18,10 +18,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - run: git archive --format=zip --output=source-snapshot.zip HEAD
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-snapshot
+          path: source-snapshot.zip
       - run: npm test
   simulation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -29,12 +35,13 @@ jobs:
           node-version: '22'
       - run: node tests/simulate-all.mjs
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: simulation-results
           path: test-artifacts/
   browser:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -49,10 +56,52 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
-      - run: node tests/expansion-browser.mjs
       - run: node tests/legacy-browser.mjs
+      - run: node tests/training-browser.mjs
+        if: matrix.width == 390
+      - run: node tests/audio-browser.mjs
+        if: matrix.width == 390
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: mobile-quality-${{ matrix.width }}
           path: test-artifacts/
+  expansion-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 360, 375, 390, 414, 430]
+        shard: [0, 1, 2]
+    env:
+      WIDTHS: ${{ matrix.width }}
+      SHARDS: 3
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/expansion-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expansion-${{ matrix.width }}-${{ matrix.shard }}
+          path: test-artifacts/
+
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      ENGINE: webkit
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --package-lock=false playwright@1.56.1
+      - run: npx playwright install --with-deps webkit
+      - run: node tests/audio-browser.mjs

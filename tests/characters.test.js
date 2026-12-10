@@ -1,0 +1,2 @@
+import test from "node:test";import assert from "node:assert/strict";import {characterArt,characterStates,moodFor,verdictMood} from "../effects/characters.js";
+test("original characters support fifteen distinct expressions or poses",()=>{assert.equal(characterStates.length,15);assert.equal(new Set(characterStates.map(s=>characterArt(s))).size,15);assert.equal(moodFor("上司：激怒"),"angry");assert.equal(verdictMood(false,"間に合わなかった"),"exasperated");});

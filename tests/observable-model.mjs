@@ -6,7 +6,12 @@ const hold=(id,on)=>({type:"hold",id,on});
 const roleNames=["一般社員","主任","課長","部長","役員","社長"];
 const rank=label=>roleNames.reduce((n,r,i)=>label.includes(r)?Math.max(n,i):n,-1);
 const amount=x=>Number((x.match(/[\d,]+(?=円)/)||["0"])[0].replaceAll(",",""));
-export function observe(g,v){
+import {initialReading,decisionCost} from "./decision-cost.mjs";
+import {priorityObserve} from "./priority-model.mjs";
+const priorityIds=new Set(["morning-orders","efficient-worker","golf","excel-grid","stamp-rally","meeting-meeting","resignation-route","infinite-kpi","budget-burn","ceo-project","staff-cut","production-crash","powerpoint","copier","audit","lunch","credit-theft","improvement-work","system-opposition","black-escape"]);
+export function observe(g,v,m,t){
+ if(g.observe)return g.observe(v,m,t);
+ if(priorityIds.has(g.id))return priorityObserve(g.id,v,m,t);
  const all=[...v.tiles,...v.actions],by=id=>all.find(x=>x.id===id),txt=id=>by(id)?.label||"",actions=v.actions,scene=v.tiles;
  const find=(list,p)=>list.find(p),status=v.status;
  switch(g.id){
@@ -30,26 +35,26 @@ export function observe(g,v){
  case "exit-chicken":return v.ready?tap("exit"):null;
  case "cc-order":case "reply-all":{if(by("all"))return tap("all");const p=[...actions].sort((a,b)=>rank(b.label)-rank(a.label))[0];return p?tap(p.id):null;}
  case "mute-boss":return status.includes("テレビ")?tap("mute"):status.includes("くしゃみ")?tap("pass"):null;
- case "excel-a1":{const current=scene.find(x=>x.active),todo=scene.find(x=>!x.label.includes("✓"));if(current&&!current.label.includes("✓"))return tap("home");if(todo)return tap(todo.id);return current?.id==="tab0"?tap("save"):tap("tab0");}
- case "latest-file":{const p=scene.find(x=>x.label.includes("佐藤／承認済"));return p?(p.active?tap("send"):tap(p.id)):null;}
+ case "excel-a1":{const todo=scene.find(x=>!x.label.includes("✓"));return todo?tap(todo.id):tap("save");}
+ case "latest-file":{const author=status.split("の")[0],p=scene.filter(x=>x.label.includes(author+"・承認済")).sort((a,b)=>Number(b.label.split("/").at(-1))-Number(a.label.split("/").at(-1)))[0];return p?(p.active?tap("send"):tap(p.id)):null;}
  default:return null;
  }
 }
 export function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 export const profiles={beginner:{recognition:.45,decision:.20,movement:.18,drag:.42,noise:15,slip:.035},general:{recognition:.28,decision:.12,movement:.125,drag:.30,noise:9,slip:.015},expert:{recognition:.18,decision:.075,movement:.08,drag:.21,noise:4.5,slip:.005}};
 export function runHuman(g,level,seed,width,profile){
- const r=seeded(seed),noise=seeded(seed^0x61f8a3),s=g.init(level,r),p=profiles[profile];let pending=null,actions=0,t=0;
+ const r=seeded(seed),noise=seeded(seed^0x61f8a3),s=g.init(level,r),p=profiles[profile];let pending=null,actions=0,t=0;const memory={},perception={};const initial=initialReading(g.view(s,0),profile);
  const jitter=()=>.70+noise()*.60;
  while(t<s.seconds&&!s.result){
   g.step(s,t);if(s.result)break;
   if(pending&&t>=pending.at){g.step(s,t,pending.a);actions++;pending=null;}
-  if(!pending&&!s.result){const v=g.view(s,t),a=observe(g,v);if(a){
-   const n=v.actions.length+v.tiles.filter(x=>x.kind==="target").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
+  if(!pending&&!s.result){const v=g.view(s,t),a=t>=initial?observe(g,v,memory,t):g.operation==="memory"?(observe(g,v,memory,t),null):null;if(a){
+   const n=v.actions.length+v.tiles.filter(x=>x.kind==="target"||x.kind==="tap").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
    const hick=p.decision*Math.log2(n+1),fitts=p.movement*Math.log2(1+dist/W),movement=a.type==="hold"?p.movement:fitts,action=a.type==="drag"?p.drag:.12;
-   let read=0;if(g.id==="split-bill")read=.7+level*.08;if(g.id==="order-under-boss"||g.id==="share-window")read=.28+level*.035;if(g.id==="tea-service"||g.id==="newyear-sort")read=.13;let delay=(p.recognition+hick+movement+action+read+.04)*jitter();
+   let read=0;if(g.id==="split-bill")read=.7+level*.08;if(g.id==="order-under-boss"||g.id==="share-window")read=.28+level*.035;if(g.id==="tea-service"||g.id==="newyear-sort")read=.13;let delay=(p.recognition+hick+movement+action+read+decisionCost(g,v,a,profile,perception)+.04)*jitter();
    if(a.type==="hold")delay=(p.recognition+.11)*jitter();
    if(g.id==="faction-nod"&&a.type==="drag")delay=(p.recognition+p.drag+.06)*jitter();
-   if(a.type==="drag"&&!a.to&&["bow-angle","gift-direction"].includes(g.id))a.dx+=Math.sqrt(-2*Math.log(Math.max(1e-8,noise())))*Math.cos(2*Math.PI*noise())*p.noise;
+   if(a.type==="drag"&&!a.to&&["bow-angle","gift-direction","golf","powerpoint","sake-pour"].includes(g.id))a.dx+=Math.sqrt(-2*Math.log(Math.max(1e-8,noise())))*Math.cos(2*Math.PI*noise())*p.noise;
    if(noise()<p.slip){if(a.type==="drag"&&a.to){const targets=[...v.tiles,...v.actions].filter(x=>x.kind==="target"&&x.id!==a.to);if(targets.length)a.to=targets[Math.floor(noise()*targets.length)].id;}else if(a.type==="tap"){const choices=[...v.actions,...v.tiles].filter(x=>x.kind==="tap"&&x.id!==a.id);if(choices.length)a.id=choices[Math.floor(noise()*choices.length)].id;}}
    pending={at:t+delay,a};
   }}t+=.1;
