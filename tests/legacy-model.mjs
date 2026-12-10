@@ -40,5 +40,5 @@ export function legacy(id,l,seed,width,profile){
  if(pending&&t>=pending.at){const a=pending.a;pending=null;step(s,t,a);actions++;if(s.error)return answer(false,t,actions,s.error);if(s.done)return answer(true,t,actions);}
  if(!pending){const a=observe(t);if(a){if(slip()&&id==="meeting-seat")a.to="seat"+Math.floor(n()*s.current.length);if(slip()&&id==="telephone")a.to="dep"+Math.floor(n()*5);pending={a,at:t+delay(a.kind,a.n,width*.3)};}}
  }
- return answer(id==="meeting-seat"||id==="elevator"?!!s.done:!s.error,seconds,actions,s.error);
+ return answer(id==="meeting-seat"||id==="elevator"||id==="telephone"?!!s.done:!s.error,seconds,actions,s.error);
 }

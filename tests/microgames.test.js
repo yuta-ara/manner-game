@@ -14,3 +14,5 @@ test("telephone: president priority and wrong transfer",()=>{const s=phoneState(
 test("elevator: wrong floor and early closing",()=>{const s=liftState(1,seeded(1));liftStep(s,.4);const wrong=[2,3,4,5].find(f=>!s.passengers.some(p=>p.floor===f));liftStep(s,.5,{from:"self",to:"f"+wrong});assert.ok(s.error);const b=liftState(1,seeded(1));b.stage="exit";b.since=0;liftStep(b,.1,{from:"self",to:"close"});assert.ok(b.error);});
 
 test("elevator: a skipped frame cannot bypass the first deadline",()=>{const s=liftState(1,seeded(1));liftStep(s,10);assert.ok(s.error);});
+
+ test("telephone: return during hold gesture is recoverable, completion requires every call",()=>{const s=phoneState(1,seeded(1));s.plans=[];s.calls=[{dep:0,at:0,awayUntil:.8,due:3,held:false},null,null];phoneStep(s,1.2,{from:"call0",to:"hold"});assert.ok(!s.error);assert.equal(s.calls[0].held,true);phoneStep(s,1.6,{from:"call0",to:"dep0"});assert.equal(s.done,true);});
