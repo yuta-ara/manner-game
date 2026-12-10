@@ -7,4 +7,4 @@ mountNormal(ctx) と mountBoss(ctx) を個別に作成。アニメーション�
 将来のランダムモードは同じゲーム登録リストから選ぶ。オンラインランキングはサーバー側での検証が必要。
 ゲーム固有の時間計算が必要な場合、roundSeconds(level) を指定する。共通エンジンがその時間を使用する。
 ## v0.8 拡張
-ctx.elapsed() は共通ラウンド開始からの経過秒。ctx.setRoundSeconds(seconds) は mount 中のみ有効。ctx.onTimeout(() => ({ok,why})) は期限時の結果を明示するオプトイン契約。未登録の場合は従来どおり時間切れ失敗。耐久型は期限までの状態を進めてから判定する。通常の ctx.finish は期限後の成功を許可しない。独自 RAF は cleanup で停止する。新規モードは games/micro-common.js のスワイプを使用する。
+ctx.elapsed() は共通ラウンド開始からの経過秒。ctx.roundSeconds() は現在の設定時間を返す。ctx.setRoundSeconds(seconds) は mount 中のみ有効。ctx.onTimeout(() => ({ok,why})) は期限時の結果を明示するオプトイン契約。未登録の場合は従来どおり時間切れ失敗。耐久型は期限までの状態を進めてから判定する。通常の ctx.finish は期限後の成功を許可しない。独自 RAF は cleanup で停止する。新規モードは games/micro-common.js のスワイプを使用する。
