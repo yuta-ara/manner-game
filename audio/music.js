@@ -30,4 +30,13 @@ export function arrange(track,step){const i=step%16,bar=Math.floor(step/16)%4,ro
  if(i%2===0)out.push({hz:hz(root-12+(i%4===2?7:0)),len:beat*1.65,gain:.065,wave:"triangle",cutoff:900});
  if(i%4===0||i%4===2&&style!=="minimal"){for(const interval of [0,minor?3:4,7])out.push({hz:hz(root+12+interval),len:beat*(style==="waltz"?1.5:.8),gain:.025,wave:"sine",cutoff:1600});}
  if(i%4===0)out.push({hz:95,endHz:38,len:.12,gain:.08,wave:"sine"});if(i%4===2)out.push({noise:true,len:.07,gain:.035,cutoff:style==="machine"?1100:4200});if(i%2===1)out.push({noise:true,len:.025,gain:.012,cutoff:6500});
+ // Original accompaniment variants: different rhythmic roles, not pitch-shifted copies.
+ if(style==="jazz"&&i%4===3)out.push({hz:hz(root+22),len:beat*.55,gain:.025,wave:"sine",cutoff:2200});
+ if(style==="march"&&i%4===2)out.push({hz:hz(root+7),len:beat*.65,gain:.035,wave:"triangle",cutoff:1700});
+ if(style==="waltz"&&[2,5,8,11,14].includes(i))out.push({hz:hz(root+12+(i%2?7:4)),len:beat*.75,gain:.027,wave:"sine",cutoff:1600});
+ if(style==="machine"&&i%4===1)out.push({hz:hz(root-12),len:beat*.32,gain:.025,wave:"triangle",cutoff:650});
+ if(style==="brass"&&i%4===3&&lead)out.push({hz:hz(lead-5),len:beat*.55,gain:.025,wave:"triangle",cutoff:1700});
+ if(style==="pluck"&&i%4===1)out.push({hz:hz(root+19),len:beat*.4,gain:.029,wave:"triangle",cutoff:2400});
+ if(style==="suspense"&&i%8===5)out.push({hz:hz(root+minor*3+12),len:beat*1.2,gain:.027,wave:"sine",cutoff:1000});
+ if(style==="chip"&&i%4===3&&lead)out.push({hz:hz(lead-12),len:beat*.45,gain:.024,wave:"triangle",cutoff:2100});
  if(bar===3&&i===14)out.push({hz:hz(root+19),len:beat*1.5,gain:.035,wave:"triangle",cutoff:2400});return out;}
