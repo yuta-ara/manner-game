@@ -36,7 +36,7 @@ export function observe(g,v,m,t){
  case "cc-order":case "reply-all":{if(by("all"))return tap("all");const p=[...actions].sort((a,b)=>rank(b.label)-rank(a.label))[0];return p?tap(p.id):null;}
  case "mute-boss":return status.includes("テレビ")?tap("mute"):status.includes("くしゃみ")?tap("pass"):null;
  case "excel-a1":{const todo=scene.find(x=>!x.label.includes("✓"));return todo?tap(todo.id):tap("save");}
- case "latest-file":{const p=scene.find(x=>x.label.includes("佐藤／承認済"));return p?(p.active?tap("send"):tap(p.id)):null;}
+ case "latest-file":{const author=status.split("の")[0],p=scene.filter(x=>x.label.includes(author+"・承認済")).sort((a,b)=>Number(b.label.split("/").at(-1))-Number(a.label.split("/").at(-1)))[0];return p?(p.active?tap("send"):tap(p.id)):null;}
  default:return null;
  }
 }

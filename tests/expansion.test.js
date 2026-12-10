@@ -13,3 +13,6 @@ test("advanced one-decision games require multiple independently generated tasks
 
 test("Excel A1 batch returns each sheet and saves in exactly four actions",()=>{const s=excel.init(10,rng(2)),p=excel.solve(s);assert.equal(p.length,4);for(const x of p)excel.step(s,x.t,x.a);assert.equal(s.result.ok,true);assert.equal(s.index,0);});
 test("CEO directives require one deliberate allocation each, with no hidden confirmation",()=>{const g=games.find(x=>x.id==="ceo-project"),s=g.init(10,rng(1)),p=g.solve(s);assert.equal(p.length,3);for(const x of p)g.step(s,x.t,x.a);assert.equal(s.result.ok,true);});
+
+test("advanced group photos use real swaps and require every position to match",()=>{const g=games.find(x=>x.id==="group-photo"),s=g.init(10,rng(4));assert.equal(s.pos.length,5);assert.ok(s.pos.some((x,i)=>x!==s.goal[i]));const p=g.solve(s);assert.ok(p.some(x=>x.a.type==="drag"));for(const x of p)g.step(s,x.t,x.a);assert.deepEqual(s.pos,s.goal);assert.equal(s.result?.ok,true);});
+test("latest file approval alone is insufficient when a newer approved file exists",()=>{const s=latest.init(10,rng(21)),stale=s.files.find(x=>x.author===s.author&&x.approved&&x.id!==s.correct);assert.ok(stale);latest.step(s,1,{type:"tap",id:stale.id});latest.step(s,2,{type:"tap",id:"send"});assert.equal(s.result?.ok,false);});

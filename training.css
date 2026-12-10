@@ -46,3 +46,13 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 #stage .xt[data-game="powerpoint"] .xt-scene [data-xid="guide"]{pointer-events:none;min-height:0;height:auto;width:0;padding:0;border:0;border-left:2px dashed #4a8cb7;box-shadow:none}
 #stage .xt[data-game="powerpoint"] .xt-scene [data-xid="shape"]{min-height:68px}
 @media(max-height:640px){#stage .xt[data-game="wage-gap"] .xt-scene .xt-tile{min-height:60px;font-size:15px}#stage .xt[data-game="faction-support"] .xt-scene .xt-tile,#stage .xt[data-game="rumor-source"] .xt-scene .xt-tile,#stage .xt[data-game="meeting-meeting"] .xt-scene .xt-tile{min-height:44px}}
+
+#stage .xt[data-game="group-photo"] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game="group-photo"] .xt-scene .xt-tile{min-height:92px;display:grid;place-items:end center;padding:8px 4px;font-size:16px;touch-action:none}
+#stage .xt[data-game="group-photo"] .xt-scene .xt-tile.active{border:2px solid #9bd6a8;background:#355a4b;color:#fff}
+#stage .xt[data-game="group-photo"] .xt-scene .xt-tile:before{top:7px;width:30px;height:30px;left:calc(50% - 15px);box-shadow:0 32px 0 7px #263b51}
+#stage .xt[data-game="latest-file"] .xt-scene{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage .xt[data-game="latest-file"] .xt-scene .xt-tile{min-height:72px;font-size:14px;white-space:pre-line}
+#stage .xt[data-game="root-cause"] .xt-scene .xt-tile{min-height:58px}
+#stage .xt[data-game="groundwork"] .xt-tile{min-height:48px}
+@media(max-height:640px){#stage .xt[data-game="group-photo"] .xt-scene .xt-tile{min-height:79px}#stage .xt[data-game="latest-file"] .xt-scene .xt-tile{min-height:64px}#stage .xt[data-game="groundwork"] .xt-tile{min-height:44px}}
