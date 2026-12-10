@@ -45,7 +45,7 @@ export function visualView(id,v){
  case "meeting-meeting":{
  visual();out.title="全員○の時刻を選べ！";status("○　×");out.tiles.forEach(x=>{const parts=x.label.split("\n");convert(x,emoji(parts[0])||"🧑",parts[1]);});out.actions.forEach(x=>convert(x,"🕘",x.label));break;}
  case "resignation-route":{
- visual();out.title="上司を避けて人事へ！";status("🧑　➜　🏢");out.tiles.forEach(x=>convert(x,emoji(x.label)||"·"));break;}
+ visual();out.title="上司を避けて人事へ！";status("🧑　➜　🏢");out.tiles.forEach(x=>convert(x,x.label==="人事"?"🏢":emoji(x.label)||"·"));break;}
  case "infinite-kpi":{
  visual();out.title="2つの目標に人員配分！";status("👥",matchNumber(v.status).at(-1));for(const [k,g] of [["q","🔍"],["d","🚚"],["left","👥"]])convert(at(k),g,matchNumber(at(k).label).join("/"));convert(at("plusq"),"🔍＋");convert(at("plusd"),"🚚＋");break;}
  case "budget-burn":{
@@ -110,7 +110,7 @@ export function visualView(id,v){
  visual();out.title="空いている担当へ！";status("📄　➜　👤");out.tiles.forEach((x,i)=>convert(x,emoji(names[i]),x.active?"✓":"○"));out.actions.forEach(x=>convert(x,emoji(x.label.split(" ")[0])+"📄"));break;}
 
  case "karaoke":{
- visual();out.title="目標点で止めろ！";status("🎤",matchNumber(v.hint)[0]+"点");const note=at("note");const symbols={"低音 ↓":"↓","中音 ─":"─","高音 ↑":"↑","間奏":"♪"};convert(note,symbols[note.label]||"♪",matchNumber(v.status).join(" / "));out.actions.forEach(x=>convert(x,symbols[x.label]||"♪"));break;}
+ visual();out.title="目標点で止めろ！";status("🎯",matchNumber(v.hint)[0]+" / 🎤 "+matchNumber(v.status)[1]);const note=at("note");const symbols={"低音 ↓":"↓","中音 ─":"─","高音 ↑":"↑","間奏":"♪"};convert(note,symbols[note.label]||"♪");out.actions.forEach(x=>convert(x,symbols[x.label]||"♪"));break;}
  case "sake-pour":{
  visual();out.title="徳利を傾けて注げ！";status(v.status.includes("左")?"↶":"↷",matchNumber(v.status)[0]+"°"); // Keep actual SVG rotation, not a static replacement.
  const b=at("bottle");b.caption=matchNumber(b.label)[0]+"°";convert(at("cup"),"🍶");convert(at("pour"),"💧");break;}
