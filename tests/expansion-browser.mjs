@@ -4,7 +4,7 @@ import expansion from "../games/expansion-index.js";import cc,{replyAll} from ".
 const games=[...expansion,cc,replyAll,mute,excel,latest];const server=spawn("python3",["-m","http.server","8766","--bind","127.0.0.1"],{stdio:"ignore"});const url="http://127.0.0.1:8766/";const browser=await chromium.launch({headless:true});
 function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));const dir="test-artifacts/expansion";await mkdir(dir,{recursive:true});
-async function touch(cdp,type,points){await cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points});}
+const activeTouches=new WeakMap();async function touch(cdp,type,points){if((type==="touchEnd"||type==="touchCancel")&&!activeTouches.get(cdp))return;await cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points});if(type==="touchStart")activeTouches.set(cdp,true);if(type==="touchEnd"||type==="touchCancel")activeTouches.set(cdp,false);}
 async function box(page,id){const b=await page.locator('.xt [data-xid="'+id+'"]').boundingBox();assert.ok(b,"missing "+id);return b;}
 const center=b=>({x:b.x+b.width/2,y:b.y+b.height/2});
 async function act(page,cdp,a,width,height){const b=await box(page,a.id);let from=center(b);if(a.type==="tap"){await touch(cdp,"touchStart",[from]);await touch(cdp,"touchEnd",[]);return;}if(a.type==="hold"){await touch(cdp,a.on?"touchStart":"touchEnd",a.on?[from]:[]);return;}
