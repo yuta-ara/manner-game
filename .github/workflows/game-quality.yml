@@ -19,6 +19,19 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/simulate-all.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-results
+          path: test-artifacts/
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
@@ -37,6 +50,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
       - run: node tests/expansion-browser.mjs
+      - run: node tests/legacy-browser.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
