@@ -16,7 +16,7 @@ export function makeGame(spec){
  return {...spec,bossEnabled:false,roundSeconds:()=>10,mount(ctx){
   const s=spec.init(ctx.level,ctx.rng);ctx.setRoundSeconds(s.seconds);let raf=0,dead=false,p=null,ghost=null,last="",preview=null;
   const root=ctx.root,signal=ctx.signal;
-  root.innerHTML='<section class="xt"><h2></h2><div class="xt-status" aria-live="polite"></div><div class="xt-scene"></div><div class="xt-actions"></div><p class="xt-hint"></p></section>';
+  root.innerHTML='<section class="xt" data-game="'+spec.id+'"><h2></h2><div class="xt-status" aria-live="polite"></div><div class="xt-scene"></div><div class="xt-actions"></div><p class="xt-hint"></p></section>';
   const shell=root.querySelector(".xt"),scene=shell.querySelector(".xt-scene"),actions=shell.querySelector(".xt-actions"),status=shell.querySelector(".xt-status");
   function render(t){const v=spec.view(s,t);const key=JSON.stringify(v);if(key===last)return;last=key;
    shell.querySelector("h2").textContent=v.title;status.textContent=v.status;status.classList.toggle("ready",!!v.ready);shell.querySelector(".xt-hint").textContent=v.hint||"架空の社内ルール";
@@ -32,10 +32,10 @@ export function makeGame(spec){
    }
   }
   function submit(a){if(dead||signal.aborted)return;const t=ctx.elapsed();if(t>=s.seconds)return;spec.step(s,t,a);render(t);if(s.result){const outcome=s.result;ctx.finish(outcome.ok,outcome.ok?outcome.why:outcome.why+" 「"+pick(ctx.rng,spec.comments)+"」");}}
-  function clear(){ghost?.remove();ghost=null;preview=null;if(p){shell.querySelectorAll(".grab,.hover").forEach(e=>e.classList.remove("grab","hover"));p=null;}}
+  function clear(){ghost?.remove();ghost=null;preview=null;if(p){const pointer=p.pointer;p=null;shell.querySelectorAll(".grab,.hover").forEach(e=>e.classList.remove("grab","hover"));try{if(shell.hasPointerCapture?.(pointer))shell.releasePointerCapture(pointer);}catch{}}}
   shell.addEventListener("pointerdown",e=>{if(dead||p||e.button!==0)return;const el=e.target.closest("[data-xid]");if(!el||!el.matches(".drag,.hold"))return;p={id:el.dataset.xid,pointer:e.pointerId,x:e.clientX,y:e.clientY,hold:el.classList.contains("hold"),el};shell.setPointerCapture?.(e.pointerId);e.preventDefault();if(p.hold){submit({type:"hold",id:p.id,on:true});return;}ghost=document.createElement("div");ghost.className="xt-ghost";ghost.textContent=el.textContent;document.body.append(ghost);ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";el.classList.add("grab");},{signal});
   shell.addEventListener("pointermove",e=>{if(!p||p.pointer!==e.pointerId||p.hold)return;ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";shell.querySelectorAll(".hover").forEach(el=>el.classList.remove("hover"));const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(".xt .target");hit?.classList.add("hover");if(spec.preview){preview=spec.preview(s,{id:p.id,dx:e.clientX-p.x,dy:e.clientY-p.y});if(preview!=null)ghost.textContent=preview;}},{signal});
-  shell.addEventListener("pointerup",e=>{if(!p||p.pointer!==e.pointerId)return;const a=p;const hit=document.elementFromPoint(e.clientX,e.clientY)?.closest("[data-xid]");clear();if(a.hold){submit({type:"hold",id:a.id,on:false});return;}const dx=e.clientX-a.x,dy=e.clientY-a.y;if(Math.hypot(dx,dy)>=10)submit({type:"drag",id:a.id,to:hit&&shell.contains(hit)?hit.dataset.xid:"",dx,dy});},{signal});
+  shell.addEventListener("pointerup",e=>{if(!p||p.pointer!==e.pointerId)return;const a=p;let hit=document.elementFromPoint(e.clientX,e.clientY)?.closest(".xt .target");if(!hit||!shell.contains(hit)){hit=[...shell.querySelectorAll(".target")].find(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left-6&&e.clientX<=r.right+6&&e.clientY>=r.top-6&&e.clientY<=r.bottom+6;});}clear();if(a.hold){submit({type:"hold",id:a.id,on:false});return;}const dx=e.clientX-a.x,dy=e.clientY-a.y;if(Math.hypot(dx,dy)>=10)submit({type:"drag",id:a.id,to:hit&&shell.contains(hit)?hit.dataset.xid:"",dx,dy});},{signal});
   for(const type of ["pointercancel","lostpointercapture"])shell.addEventListener(type,e=>{if(p?.pointer!==e.pointerId)return;const a=p;clear();if(a.hold)submit({type:"hold",id:a.id,on:false});},{signal});
   shell.addEventListener("click",e=>{const el=e.target.closest("button.tap");if(el)submit({type:"tap",id:el.dataset.xid});},{signal});
   ctx.setExplanation("制限時間内に操作を完了する。");

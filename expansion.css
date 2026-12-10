@@ -4,3 +4,19 @@
 .mode-group h2{font-size:19px;color:#e8e9dc;margin:18px 0 7px}.mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mode-grid .mode{margin:0;padding:11px 9px;min-height:108px}.mode-grid .mode strong{font-size:17px;line-height:1.3;overflow-wrap:anywhere}.mode-grid .mode small{font-size:13px;line-height:1.35}.mode-group:first-child{margin-top:10px}
 @media(max-height:670px){.xt{gap:5px}.xt-tile{min-height:50px;padding:5px}.xt-tile.drag{min-height:54px}.xt-status{min-height:44px;padding:5px}.xt-hint{font-size:15px}.xt-tile.hold{min-height:64px}.xt h2{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.xt-tile[data-xid="box"]:before{transition:none}}
+
+.xt[data-game="lemon-politics"] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr))}
+.xt[data-game="lemon-politics"] .xt-scene .xt-tile{font-size:15px;padding:5px;min-height:56px}
+.xt[data-game="lemon-politics"] .xt-actions [data-xid="lemon"]{grid-column:1/-1;min-height:62px}
+.xt[data-game="lemon-politics"] .xt-actions [data-xid="plate"],.xt[data-game="lemon-politics"] .xt-actions [data-xid="out"]{min-height:88px}
+.xt[data-game="bow-angle"] .xt-scene .xt-tile{min-height:120px;font-size:20px}
+.xt[data-game="farewell"] .xt-scene .xt-tile{min-height:96px}
+.xt[data-game="coat-timing"] .xt-scene [data-xid="weather"]{grid-column:1/-1}
+.xt[data-game="yakiniku"] .xt-actions{background:repeating-linear-gradient(90deg,#24343a,#24343a 13px,#6a7776 14px,#6a7776 15px);padding:6px;border-radius:12px}
+.xt[data-game="yakiniku"] .xt-actions .active{box-shadow:0 0 0 2px #e9c65f;background:#65472e}
+.xt[data-game="share-window"] .xt-tile.drag{border:2px solid #a8bbc3;border-top:12px solid #637e8c;background:#f1f2ed;color:#20313b}
+.xt[data-game="camera-follow"] .xt-scene,.xt[data-game="self-mute"] .xt-scene{background:#171d24;padding:6px;border-radius:12px}
+.xt[data-game="camera-follow"] .xt-scene .xt-tile,.xt[data-game="self-mute"] .xt-scene .xt-tile{background:#253642;min-height:74px}
+.xt[data-game="split-bill"] .xt-scene{background:#eee8d8;padding:8px;border-radius:10px}
+.xt[data-game="split-bill"] .xt-scene .xt-tile{background:#fff9eb;color:#343d40;border:none}
+@media(max-height:670px){.xt[data-game="bow-angle"] .xt-scene .xt-tile{min-height:100px}.xt[data-game="lemon-politics"] .xt-actions [data-xid="plate"],.xt[data-game="lemon-politics"] .xt-actions [data-xid="out"]{min-height:70px}.xt[data-game="lemon-politics"] .xt-actions [data-xid="lemon"]{min-height:50px}}
