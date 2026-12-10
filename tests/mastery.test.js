@@ -1,0 +1,4 @@
+import test from "node:test";import assert from "node:assert/strict";import {recordRound,loadMastery,masterySummary,key} from "../mastery.js";
+function mem(){const m=new Map;return {getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)}}
+test("mastery records per-game level and time, not total session score",()=>{const s=mem();assert.equal(recordRound(s,"a",2,true,6000).newLevel,true);assert.equal(recordRound(s,"a",2,true,5000).newTime,true);recordRound(s,"a",1,true,100);recordRound(s,"a",3,false,100);recordRound(s,"b",10,true,8000);const a=loadMastery(s);assert.deepEqual(a.a,{attempts:4,wins:3,maxLevel:2,bestMs:5000,streak:0,bestStreak:3});assert.deepEqual(masterySummary(a,[{id:"a"},{id:"b"},{id:"c"}]),{cleared:2,mastered:1,total:3});});
+test("corrupt save is recoverable",()=>{const s=mem();s.setItem(key,"bad JSON");assert.deepEqual(loadMastery(s),{});recordRound(s,"a",1,true,500);assert.equal(loadMastery(s).a.wins,1);});
