@@ -18,7 +18,7 @@ export const columns=[2,1,0];
 export const bowAngle=(role,target,degrees)=>Math.sign(columns.indexOf(target)-columns.indexOf(role))*Math.abs(degrees);
 export const chooseCase=(rng=Math.random)=>{const role=Math.min(2,Math.floor(rng()*3));const options=actions.filter(a=>a.role===role);return options[Math.min(options.length-1,Math.floor(rng()*options.length))];};
 export const targetAngle=c=>c.target===undefined?c.angle:bowAngle(c.role,c.target,c.angle);
-export const stampTolerance=level=>Math.max(8.5,22-1.5*(level-1));
+export const stampTolerance=level=>Math.max(12,24-1.3*(level-1));
 export const correct=(a,c)=>angleError(a,targetAngle(c))<=7.5;
 export default {id:"stamp",name:"忖度ハンコ",icon:"🔴",description:"役職に合う押印をしろ",timeScale:1,bossEnabled:false,mount:mountNormal};
 const seal=(label,angle)=>'<svg class="approval-seal" viewBox="0 0 100 100" aria-hidden="true" style="transform:rotate('+angle+'deg)"><circle cx="50" cy="50" r="45" fill="#fff6e7" stroke="#a62e33" stroke-width="4"/><circle cx="50" cy="50" r="39" fill="none" stroke="#a62e33" stroke-width="1.5"/><path d="M50 10l-4 6h8z" fill="#a62e33"/><text x="50" y="45" text-anchor="middle" font-size="24" font-weight="900" fill="#a62e33">'+label.slice(0,1)+'</text><text x="50" y="72" text-anchor="middle" font-size="24" font-weight="900" fill="#a62e33">'+label.slice(1)+'</text></svg>';
