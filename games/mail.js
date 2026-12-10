@@ -1,4 +1,4 @@
-import {playSound,portrait} from "../effects.js?v=0.5";
+import {playSound,portrait} from "../effects.js?v=0.6";
 const bank=[
 ["取引先","初めてのご連絡","最初の挨拶は？","お世話になります。〇〇の田中です。","どうも、田中です。","お疲れ様です。田中です。","社外への初回連絡では所属と氏名を明示。"],
 ["営業部長","一斉案内を送って","顧客の宛先は？","BCC","CC","TO","顧客同士のアドレスを開示しない。"],
