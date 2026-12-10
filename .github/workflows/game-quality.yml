@@ -1,14 +1,15 @@
 name: Game quality checks
 on:
   push:
-    branches: [main, feature/microgames-v08]
+    branches: [main, 'feature/**']
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   test:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -18,3 +19,9 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
+      - run: node tests/expansion-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-quality-screenshots
+          path: test-artifacts/
