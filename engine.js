@@ -1,7 +1,7 @@
 // Shared game lifecycle. Games own their DOM and optional boss mechanics only.
 export function shuffle(items,rng=Math.random){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 export const difficulty=(level,game)=>({level,boss:game?.bossEnabled!==false&&level%5===0,seconds:Math.max(2.5,10*Math.pow(.89,level-1))});
-export function duration(game,level){const d=difficulty(level,game);return d.boss?Math.max(5,(game.bossSeconds??12)*Math.pow(.9,Math.floor(level/5)-1)):d.seconds*(game.timeScale??1);}
+export function duration(game,level){if(typeof game.roundSeconds==="function"){const seconds=game.roundSeconds(level);if(!Number.isFinite(seconds)||seconds<=0)throw Error("Invalid round duration");return seconds;}const d=difficulty(level,game);return d.boss?Math.max(5,(game.bossSeconds??12)*Math.pow(.9,Math.floor(level/5)-1)):d.seconds*(game.timeScale??1);}
 export function validateGame(g){if(!g||!g.id||!g.name||typeof g.mount!=="function")throw new Error("Invalid game module");return g;}
 export function createEngine({games,ui,now=()=>performance.now(),frame=requestAnimationFrame,cancel=cancelAnimationFrame,rng=Math.random}){let s,seq=0,raf=0,disposer=null,active=false,deadline=0,explanation="",controller=null;const storageKey=id=>"manner-tiger-best-"+id;const best=id=>{try{return Number(localStorage.getItem(storageKey(id)))||0}catch{return 0}};function cleanup(){active=false;seq++;cancel(raf);controller?.abort();controller=null;const f=disposer;disposer=null;if(f)f();}
 function home(){cleanup();ui.menu(games,best,start);}
