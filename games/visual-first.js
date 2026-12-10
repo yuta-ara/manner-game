@@ -1,3 +1,4 @@
+import {applyScene,sceneIds} from "./scene-visuals.js";
 // Presentation-only transforms. Simulation / observe() continue to use original views.
 // Never remove a required clue unless the replacement carries the same information.
 const exact={
@@ -153,9 +154,10 @@ export function visualView(id,v){
  const need=matchNumber(v.hint)[0];const count=matchNumber(v.status)[0];visual();out.title="指定回数は遠慮しろ！";status("🙇",Math.min(Number(count)-1,Number(need))+" / "+need);convert(at("chair"),"🪑");convert(at("defer"),"🙇");break;}
 
  }
+ if(!out.visual)applyScene(id,v,out);
  // Unconverted scenes keep their original text: don't silently lose rules.
  // Still replace unambiguous command buttons with symbols and keep aria labels.
  if(!out.visual) for(const x of all())if(x.kind==="tap"&&actions[x.label])convert(x,actions[x.label]);
  return out;
 }
-export const visualGameIds=Object.freeze([...specific]);
+export const visualGameIds=Object.freeze([...new Set([...specific,...sceneIds])]);
