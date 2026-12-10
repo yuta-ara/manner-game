@@ -1,4 +1,4 @@
-# マナーの虎 🐯 — β0.9
+# マナーの虎 🐯 — β0.10
 スマホ縦画面向け、社会人マナーの瞬間判断ゲーム。HTML/CSS/JavaScript、外部依存なし。
 ## 起動
 `python -m http.server 8000` を実行し http://localhost:8000/ を開く。ES Modulesを使うためfile://で直接開かない。GitHub Pagesは main / (root) を指定。
@@ -18,6 +18,7 @@
 - 忖度拍手：スピーチ終了直後に拍手を開始し、指定時間内に目標回数ぴったり。
 - 部長のギャグ：オチで一度だけ笑う。判定は話が終わってから。
 - 上記4ゲームはボス戦なし。追加の数値検証は tests/jtc-four.test.js。
+- デジタルマナー6本追加：在席表示、CC順、全員返信、ミュート、Excel A1、最新版探し。合計18本。
 ## 設計
 engine.js は共通タイマー、ライフ、スコア、レベル、終了処理を担当。main.js はUIと登録。games/*.js は個別処理。games/template.js をコピーし、main.js で登録。docs/GAME_API.md に契約を記載。npm test でエンジンと操作判定の単体テスト。
 ## 注意
