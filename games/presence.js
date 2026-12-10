@@ -1,17 +1,11 @@
-export default {id:"presence",name:"緑ランプ死守",icon:"🟢",description:"離席せずにサボれ！",bossEnabled:false,roundSeconds:()=>31,mount(ctx){
-const {root,signal,finish,level}=ctx;
-root.innerHTML='<h2>緑ランプ死守</h2><p>5秒以内にマウスを動かせ。働きすぎも失格！</p><p data-status>🟢 在席</p><button data-pad style="width:100%;height:150px;touch-action:none">ここでマウスを動かす</button><p data-rate></p>';
-const pad=root.querySelector("[data-pad]"),status=root.querySelector("[data-status]"),rate=root.querySelector("[data-rate]");
-const start=performance.now(),duration=30000,threshold=Math.min(.9,.65+level*.025);
-let last=start,activeUntil=start,active=0,prev=start,point=null,done=false;
-function account(now){active+=Math.max(0,Math.min(now,activeUntil)-prev);prev=now;}
-function end(ok,msg){if(done)return;done=true;finish(ok,msg);}
-function move(e){if(done)return;if(e.pointerType!=="mouse"&&!e.buttons)return;const now=performance.now();if(now-last>=5000)return;if(!point){point=[e.clientX,e.clientY];return;}if(Math.hypot(e.clientX-point[0],e.clientY-point[1])<12)return;point=[e.clientX,e.clientY];account(now);last=now;activeUntil=now+300;}
-pad.addEventListener("pointerdown",e=>{point=[e.clientX,e.clientY];pad.setPointerCapture?.(e.pointerId);},{signal});
-pad.addEventListener("pointermove",move,{signal});
-pad.addEventListener("pointerleave",()=>{point=null;},{signal});
-const timer=setInterval(()=>{if(done||signal.aborted)return;const now=Math.min(performance.now(),start+duration);account(now);const idle=1-active/Math.max(1,now-start);rate.textContent="サボり率 "+Math.round(idle*100)+"% ／ 合格 "+Math.round(threshold*100)+"%";
-if(now-last>=5000){status.textContent="🟡 離席";end(false,"上司があなたの離席を確認しました。");}else if(now-start>=duration){end(idle>=threshold,idle>=threshold?"成果はありませんが、ずっと緑色でした。":"真面目に働きすぎです。");}},30);
-ctx.setExplanation("緑色を維持しながらサボり率を高めよう。");
-return ()=>clearInterval(timer);
+export function presenceState(level){return {limit:Math.max(1.8,3.3-.15*(level-1)),last:0,activeUntil:0,active:0,prev:0};}
+export function presenceStep(s,t,moved=false){s.active+=Math.max(0,Math.min(t,s.activeUntil)-s.prev);s.prev=t;if(t-s.last>=s.limit)return {ok:false,why:"上司があなたの離席を確認しました。"};if(s.active>3)return {ok:false,why:"真面目に働きすぎです。"};if(moved){s.last=t;s.activeUntil=t+.3;}return {ok:true,why:"成果はありませんが、ずっと緑色でした。"};}
+export default {id:"presence",name:"緑ランプ死守",icon:"🟢",description:"在席ランプを維持してサボれ",bossEnabled:false,roundSeconds:()=>10,mount(ctx){
+ const {root,signal,finish,level}=ctx,s=presenceState(level);let point=null,raf=0;
+ root.innerHTML='<section class="xt"><h2>緑ランプ死守！</h2><div class="xt-status" data-status>🟢 在席</div><div class="xt-tile" data-rate>サボり率 100%</div><button data-pad style="min-height:145px;touch-action:none">🖱️ ここを時々なぞる</button><p class="xt-hint">離席する前に少し動く。働きすぎても失敗！</p></section>';
+ const pad=root.querySelector("[data-pad]"),status=root.querySelector("[data-status]"),rate=root.querySelector("[data-rate]");
+ const clear=()=>point=null;pad.addEventListener("pointerdown",e=>{point=[e.clientX,e.clientY];pad.setPointerCapture?.(e.pointerId);},{signal});for(const type of ["pointerup","pointercancel","lostpointercapture"])pad.addEventListener(type,clear,{signal});
+ pad.addEventListener("pointermove",e=>{if(!point)return;if(Math.hypot(e.clientX-point[0],e.clientY-point[1])>=12){const outcome=presenceStep(s,ctx.elapsed(),true);if(!outcome.ok)finish(false,outcome.why);point=[e.clientX,e.clientY];}},{signal});
+ function frame(){if(signal.aborted)return;const t=ctx.elapsed(),outcome=presenceStep(s,t);status.textContent="🟢 在席／残り "+Math.max(0,s.limit-(t-s.last)).toFixed(1)+"秒";rate.textContent="サボり率 "+Math.round((1-Math.min(1,s.active/Math.max(.1,t)))*100)+"%";if(!outcome.ok){finish(false,outcome.why);return;}raf=requestAnimationFrame(frame);}
+ ctx.onTimeout(()=>presenceStep(s,ctx.roundSeconds()));ctx.setExplanation("時々なぞり、在席を維持する。");raf=requestAnimationFrame(frame);return()=>cancelAnimationFrame(raf);
 }};

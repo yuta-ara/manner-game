@@ -1,12 +1,16 @@
 name: Game quality checks
 on:
   push:
-    branches: [main, feature/microgames-v08]
+    branches: [main, 'feature/**']
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: game-quality-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
-  test:
+  unit:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -15,6 +19,40 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+  simulation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/simulate-all.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulation-results
+          path: test-artifacts/
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        width: [320, 360, 375, 390, 414, 430]
+    env:
+      WIDTHS: ${{ matrix.width }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: npm install --no-save --package-lock=false playwright@1.56.1
       - run: npx playwright install --with-deps chromium
       - run: node tests/browser-smoke.mjs
+      - run: node tests/expansion-browser.mjs
+      - run: node tests/legacy-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-quality-${{ matrix.width }}
+          path: test-artifacts/

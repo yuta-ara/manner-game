@@ -1,0 +1,7 @@
+import {makeGame,clamp,mix,pick,int,shuffle,ok,fail,tile,view,press,drag,direction,followInit,followStep,comments} from "./expansion-common.js?v=0.11";
+const names=["ホルモン","カルビ","特上ロース"],roles=["課長","部長","役員"];
+export default makeGame({id:"yakiniku",name:"焼肉接待地獄",icon:"🥩",description:"焼き加減と役職で配れ",comments:comments("なんで俺がホルモンなんだ？|お前、焼肉奉行に向いてないな。|まだ赤いじゃないか。|焦げてるよ。|部長よりいい肉を食うのか？|もう少し網を見ろ。|俺の皿は空なんだけど。|それは課長の分だろ。|焼肉くらい任せられないのか。|接待だぞ、接待。"),
+init(l,r){const width=mix(3.1,1.8,l);const meat=shuffle(r,names.map((name,i)=>({id:"m"+i,name,rank:i,ready:1.3+i*2+r()*.25,done:false})));return {seconds:10,width,meat,plates:shuffle(r,roles.map((role,i)=>({id:"p"+i,role,rank:i,done:false})))};},
+view(s,t){return view("食べ頃の肉を役職順に！","高級肉ほど偉い人へ",s.plates.map(p=>tile(p.id,p.role+"の皿 "+(p.done?"✓":"🍽️"),"target",{active:p.done})),s.meat.filter(m=>!m.done).map(m=>tile(m.id,"🥩 "+m.name+"\n価格 "+(m.rank+1)+"／3・"+(t<m.ready?"生・焼き途中":t<m.ready+s.width?"食べ頃！":"焦げ"),"drag",{active:t>=m.ready&&t<m.ready+s.width})),{hint:"肉を対応する皿へドラッグ"});},
+step(s,t,a){if(s.meat.some(m=>!m.done&&t>=m.ready+s.width))return fail(s,"肉を焦がした。");if(a?.type!=="drag")return;const m=s.meat.find(m=>m.id===a.id&&!m.done),p=s.plates.find(p=>p.id===a.to&&!p.done);if(!m||!p)return;if(t<m.ready)return fail(s,"まだ生焼け。");if(m.rank!==p.rank)return fail(s,"肉の価格と役職が合っていない。");m.done=p.done=true;if(s.meat.every(m=>m.done))ok(s,"全員が適切な肉を食べた。");},
+solve(s){return [...s.meat].sort((a,b)=>a.ready-b.ready).map(m=>({t:m.ready+.5,a:{type:"drag",id:m.id,to:"p"+m.rank,dx:0,dy:-70}}));}});

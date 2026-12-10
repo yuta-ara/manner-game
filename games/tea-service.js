@@ -1,0 +1,7 @@
+import {makeGame,clamp,mix,pick,int,shuffle,ok,fail,tile,view,press,drag,direction,followInit,followStep,comments} from "./expansion-common.js?v=0.11";
+const drinks=["🍵 お茶","☕ コーヒー"],ranks=["主任","課長","部長","役員"];
+export default makeGame({id:"tea-service",name:"お茶出しパニック",icon:"🍵",description:"来客優先で注文通りに",comments:comments("まずお客様に出すのが常識だろ。|コーヒーって言ったよな？|俺は後でいいから。|お客様を待たせるな。|順番くらい覚えろ。|課長が先なのか？|人の話聞いてる？|二杯もいらないよ。|気が利かないな。|お茶出しから教え直すか。"),
+init(l,r){const n=l<5?3:4;const people=shuffle(r,ranks).slice(0,n).map((role,i)=>({id:"p"+i,role,rank:ranks.indexOf(role),guest:i===0||r()<.35,drink:int(r,0,1),done:false}));const order=[...people].sort((a,b)=>Number(b.guest)-Number(a.guest)||b.rank-a.rank).map(x=>x.id);return {seconds:1.8+n*mix(2.1,1.25,l),people,order,index:0};},
+view(s){return view("来客から飲み物を出せ！",s.index+"/"+s.people.length+"人 提供済",s.people.map(p=>tile(p.id,(p.done?"✓ ":"")+(p.guest?"来客":"自社")+" "+p.role+"\n"+drinks[p.drink],"target",{active:p.done})),drinks.map((d,i)=>tile("d"+i,d,"drag")),{hint:"来客優先 → 同じ所属なら役職順"});},
+step(s,t,a){if(a?.type!=="drag"||!a.id.startsWith("d"))return;const p=s.people.find(x=>x.id===a.to);if(!p)return;if(p.id!==s.order[s.index])return fail(s,"提供順を間違えた。");if(a.id!=="d"+p.drink)return fail(s,"希望と違う飲み物。");p.done=true;s.index++;if(s.index===s.people.length)ok(s,"全員への提供完了！");},
+solve(s){return s.order.map((id,i)=>({t:1+i*1.1,a:{type:"drag",id:"d"+s.people.find(p=>p.id===id).drink,to:id,dx:0,dy:-80}}));}});
