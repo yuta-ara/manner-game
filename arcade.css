@@ -83,3 +83,18 @@ body[data-screen=play] main{padding-inline:10px}
 @media(prefers-reduced-motion:reduce){.arcade-hit,.arcade-spark,.feedback.rapid .verdict-panel:after{display:none}#stage .xt .xt-pulse{animation:none}}
 html.reduced .arcade-hit,html.reduced .arcade-spark,html.reduced .feedback.rapid .verdict-panel:after{display:none}
 html.reduced #stage .xt .xt-pulse{animation:none}
+
+/* Difficulty is now a compact touch control; retain select for compatibility only. */
+.level-select{display:flex;align-items:center;gap:6px;position:relative}
+.level-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;flex:1}
+.level-buttons button{min-height:44px;padding:3px;font-size:17px;border-radius:9px;font-weight:900}
+.level-buttons button[aria-pressed=true]{background:#24466d!important;color:#fff!important;box-shadow:inset 0 -3px #142c4b!important}
+.legacy-level{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
+#menu .home-primary span{font-size:clamp(23px,6.7vw,32px);font-weight:900}
+#menu .home-primary small{font-size:14px}
+#menu .home-grid button{min-height:78px;border-radius:15px;box-shadow:0 3px 0 #dce2e8}
+#menu .home-grid button strong{font-size:clamp(17px,5vw,21px)}
+#catalog .mode-grid .mode{min-height:70px;padding:8px}
+#catalog .mode-grid .mode strong{font-size:17px}
+#catalog .mode-grid .mode:active,#menu .home-grid button:active{transform:translateY(2px);box-shadow:none}
+#stage .arcade-hit,#stage .arcade-spark{pointer-events:none!important}
