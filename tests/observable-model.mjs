@@ -35,7 +35,7 @@ export function observe(g,v,m,t){
  case "exit-chicken":return v.ready?tap("exit"):null;
  case "cc-order":case "reply-all":{if(by("all"))return tap("all");const p=[...actions].sort((a,b)=>rank(b.label)-rank(a.label))[0];return p?tap(p.id):null;}
  case "mute-boss":return status.includes("テレビ")?tap("mute"):status.includes("くしゃみ")?tap("pass"):null;
- case "excel-a1":{const current=scene.find(x=>x.active),todo=scene.find(x=>!x.label.includes("✓"));if(current&&!current.label.includes("✓"))return tap("home");if(todo)return tap(todo.id);return current?.id==="tab0"?tap("save"):tap("tab0");}
+ case "excel-a1":{const todo=scene.find(x=>!x.label.includes("✓"));return todo?tap(todo.id):tap("save");}
  case "latest-file":{const p=scene.find(x=>x.label.includes("佐藤／承認済"));return p?(p.active?tap("send"):tap(p.id)):null;}
  default:return null;
  }
