@@ -1,0 +1,85 @@
+/* Arcade staging: game surfaces instead of identical application cards. */
+body[data-screen=play] main{padding-inline:10px}
+#stage .xt.visual-first{background:linear-gradient(155deg,#263b4d,#172833);padding:7px;border-radius:17px;border-color:#415c70}
+#stage .xt.visual-first h2{white-space:normal;line-height:1.15;text-wrap:balance;min-height:24px;color:#fff1ce;text-shadow:0 2px #10202a}
+#stage .xt.visual-first .xt-status{border:0;border-radius:24px;background:#101e2bc9;box-shadow:inset 0 -2px #ffffff12;min-height:38px}
+#stage .xt.visual-first .xt-scene{position:relative;isolation:isolate;background-color:#283e4d;background-image:linear-gradient(160deg,#ffffff14,transparent 55%),repeating-linear-gradient(0deg,transparent 0 37px,#0c192118 38px 40px);padding:8px;border:0;border-radius:13px;box-shadow:inset 0 3px 10px #0003}
+#stage .xt.visual-first .xt-actions{gap:6px}
+#stage .xt.visual-first .vf-tile{border-radius:12px;border-color:#c0d3d740;box-shadow:0 3px 0 #0c19264a;transition:box-shadow .1s,filter .1s;min-height:48px}
+#stage .xt.visual-first .xt-scene .vf-tile:not(.tap):not(.drag):not(.target):not(.meter){background:transparent;border-color:transparent;box-shadow:none}
+#stage .xt.visual-first .vf-tile.target{border:2px dashed #a8c9c7;background:#13282d66;box-shadow:inset 0 0 14px #0d1f2b36}
+#stage .xt.visual-first .vf-tile.drag{border:1px solid #e3bd64;background:linear-gradient(150deg,#596044,#384439);box-shadow:0 4px 0 #222f26}
+#stage .xt.visual-first .vf-tile.tap{background:linear-gradient(160deg,#42617b,#304456);box-shadow:0 4px 0 #172c3a}
+#stage .xt.visual-first .vf-tile.active{background:#386951;border-color:#b9e3ba}
+#stage .xt.visual-first .vf-tile.meter{background:#172b35}
+#stage .xt.visual-first .vf-tile:active,#stage .xt.visual-first .vf-tile.grab{filter:brightness(1.2);box-shadow:0 1px 0 #172c3a}
+#stage .xt.visual-first .vf-tile.hover{outline:3px solid #ffe08a;outline-offset:0}
+.vf-glyph.vf-vector{display:block;width:clamp(45px,15vw,72px);height:clamp(45px,15vw,72px);filter:drop-shadow(0 3px 2px #0003)}
+.vf-vector svg{display:block;width:100%;height:100%;pointer-events:none}
+#stage .xt[data-density=dense] .vf-vector{width:clamp(32px,9.5vw,46px);height:clamp(32px,9.5vw,46px)}
+#stage .xt[data-density=medium] .vf-vector{width:clamp(34px,11vw,52px);height:clamp(34px,11vw,52px)}
+.xt-ghost .vf-vector{width:74px;height:74px}
+#stage .xt[data-game=tea-service] .xt-scene,#stage .xt[data-game=yakiniku] .xt-scene,#stage .xt[data-game=last-chicken] .xt-scene,#stage .xt[data-game=lemon-politics] .xt-scene,#stage .xt[data-game=gift-share] .xt-scene{background:repeating-linear-gradient(5deg,#98694d 0 14px,#956548 15px 29px,#ab7955 30px 31px);border:3px solid #674a39}
+#stage .xt[data-game=tea-service] .xt-scene .target,#stage .xt[data-game=yakiniku] .xt-scene .target,#stage .xt[data-game=last-chicken] .xt-scene .target{background:radial-gradient(ellipse at 50% 72%,#f1ebd4 0 24%,#c1c7b9 25% 28%,transparent 29%);border-color:#ffe9b888;color:#fff}
+#stage .xt[data-game=yakiniku] .xt-actions{background:repeating-linear-gradient(90deg,#1e292c 0 13px,#869697 14px 16px);border:3px solid #9aa5a5;border-radius:12px;padding:6px}
+#stage .xt[data-game=resignation-route] .xt-scene,#stage .xt[data-game=black-escape] .xt-scene{background:repeating-linear-gradient(0deg,#747d79 0 30px,#8d9691 31px 33px);border:4px solid #465a5d;gap:4px}
+#stage .xt[data-game=resignation-route] .xt-scene .vf-tile{border-radius:5px;background:#e2dbc0;color:#263848}
+#stage .xt[data-game=resignation-route] .xt-scene .vf-tile.active{background:#3c9c9c}
+#stage .xt[data-game=quality-inspection] .xt-scene,#stage .xt[data-game=production-crash] .xt-scene,#stage .xt[data-game=line-stop] .xt-scene{background:repeating-linear-gradient(0deg,#59666a 0 13px,#aab6b8 14px 16px);border:3px solid #aeb8b9}
+#stage .xt[data-game=quality-inspection] .xt-scene .vf-tile{background:linear-gradient(160deg,#c4aa87,#9b805d);border:1px solid #544b40;color:#182a34}
+#stage .xt[data-game=quality-inspection] .xt-scene .vf-tile.active{background:#6d9a85;opacity:.75}
+#stage .xt[data-game=five-s] .xt-scene{background:radial-gradient(circle,#889b9d 1px,transparent 2px) 0 0/11px 11px,#42575c;border:3px solid #b1c3c5}
+#stage .xt[data-game=five-s] .xt-scene .target .xt-object{filter:grayscale(1) brightness(.65);opacity:.8}
+#stage .xt[data-game=five-s] .xt-actions{background:#3f5360;padding:6px;border-radius:10px}
+#stage .xt[data-game=mail-phone] .xt-scene,#stage .xt[data-game=share-window] .xt-scene,#stage .xt[data-game=excel-a1] .xt-scene,#stage .xt[data-game=latest-file] .xt-scene,#stage .xt[data-game=self-mute] .xt-scene,#stage .xt[data-game=camera-follow] .xt-scene{background:linear-gradient(145deg,#182b3e,#305b72);border:3px solid #7894a1}
+#stage .xt[data-game=powerpoint] .xt-scene,#stage .xt[data-game=excel-grid] .xt-scene{background:#f2f3e7;color:#263b47}
+#stage .xt[data-game=excel-grid] .xt-scene .vf-tile{background:#eff4e8;color:#244b35;border:1px solid #6e977c;border-radius:0}
+#stage .xt[data-game=excel-grid] .xt-scene .vf-tile.active{background:#91c9a0}
+#stage .xt[data-game=golf] .xt-scene{background:linear-gradient(#83bfcd 0 28%,#73a870 29% 55%,#4a8158 56% 100%);border-color:#a6bf9b}
+#stage .xt[data-game=coat-timing] .xt-scene{background:linear-gradient(#9eabbc 0 52%,#d2d5d9 53% 70%,#74808b 71%)}
+#stage .xt[data-game=bow-angle] .xt-scene,#stage .xt[data-game=farewell] .xt-scene,#stage .xt[data-game=radio-exercise] .xt-scene{background:linear-gradient(#9bb1b7 0 60%,#8a775d 61%);border:2px solid #c3c5b7}
+#stage .xt[data-game=bow-angle] .xt-bow-art{width:100%;height:clamp(82px,28vw,125px)}
+#stage .xt[data-game=group-photo] .xt-tile:before{display:none}
+#stage .xt[data-game=group-photo] .xt-scene{background:linear-gradient(#92aab6 0 60%,#c7bca7 61%);grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=group-photo] .xt-scene .vf-tile{min-height:83px;background:#34546a}
+#stage .xt[data-game=meeting-meeting] .xt-scene{background:#e5e9e5;padding:6px}
+#stage .xt[data-game=meeting-meeting] .xt-scene .vf-tile{background:#f4f7f1;color:#263a40;box-shadow:none}
+#stage .xt[data-game=meeting-meeting] .vf-vector{width:30px;height:30px}
+#stage .xt[data-game=staple] .xt-scene .xt-object{width:85px;height:75px}
+#stage .xt[data-game=staple] .xt-scene .xt-label{font-size:24px}
+#stage .xt[data-game=gift-direction] .xt-object{width:80px;height:70px}
+#stage .xt[data-game=gift-direction] [data-xid=box]:before{display:none}
+#stage .xt[data-game=staff-cut] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=staff-cut] .xt-scene .vf-caption{font-size:14px}
+#stage .xt[data-game=staff-cut] .xt-actions .vf-caption{font-size:15px}
+#stage .xt[data-game=ceo-project] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=ceo-project] .xt-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=powerpoint] [data-xid=guide]{padding:0;border:0;border-left:2px dashed #3676a0;box-shadow:none;background:transparent;min-height:0;border-radius:0}
+#stage .xt[data-game=powerpoint] [data-xid=shape]{background:#315b86}
+#stage .xt[data-game=powerpoint] .xt-actions{grid-template-columns:1fr}
+#stage .xt .xt-pulse{animation:arcade-pop .22s ease-out}
+@keyframes arcade-pop{0%{filter:brightness(1.4);scale:.96}45%{scale:1.035}100%{scale:1}}
+.arcade-hit{position:absolute;pointer-events:none;z-index:12;width:42px;height:42px;transform:translate(-50%,-50%);border:3px solid #ffe19e;border-radius:50%;animation:arcade-ring .28s ease-out forwards}
+@keyframes arcade-ring{0%{scale:.35;opacity:.9}100%{scale:1.7;opacity:0}}
+.arcade-spark{position:absolute;pointer-events:none;width:6px;height:6px;border-radius:2px;background:#fff1ba;z-index:12;animation:arcade-spark .3s ease-out forwards}
+@keyframes arcade-spark{to{transform:translate(var(--dx),var(--dy)) rotate(80deg);opacity:0}}
+.feedback.rapid .verdict-panel{position:relative}
+.feedback.rapid .verdict-panel:after{content:"";position:absolute;inset:-8px;border:3px solid #e4d58e;border-radius:20px;pointer-events:none;animation:arcade-verdict .35s ease-out forwards}
+.feedback.rapid.bad .verdict-panel:after{border-color:#ef8c80}
+@keyframes arcade-verdict{from{scale:.87;opacity:.85}to{scale:1.1;opacity:0}}
+#stage .vf-mail .vf-mail-option{border-radius:16px;background:linear-gradient(150deg,#385a70,#273e50);box-shadow:0 4px #102430}
+#stage .vf-mail .vf-mail-option:active{transform:translateY(3px);box-shadow:0 1px #102430}
+#stage .vf-mail .vf-mail-scene{background:linear-gradient(#f4f0df,#e2d9c2);border:3px solid #d5ba91}
+@media(max-height:650px){
+ #stage .xt.visual-first .xt-scene{padding:4px}
+ #stage .xt.visual-first .vf-tile{min-height:44px;padding:4px}
+ .vf-glyph.vf-vector{width:40px;height:40px}
+ #stage .xt[data-density=dense] .vf-vector{width:30px;height:30px}
+ #stage .xt[data-density=medium] .vf-vector{width:36px;height:36px}
+ #stage .xt[data-game=group-photo] .xt-scene .vf-tile{min-height:66px}
+ #stage .xt[data-game=powerpoint] .xt-scene{min-height:150px}
+ #stage .xt[data-game=powerpoint] [data-xid=guide]{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){.arcade-hit,.arcade-spark,.feedback.rapid .verdict-panel:after{display:none}#stage .xt .xt-pulse{animation:none}}
+html.reduced .arcade-hit,html.reduced .arcade-spark,html.reduced .feedback.rapid .verdict-panel:after{display:none}
+html.reduced #stage .xt .xt-pulse{animation:none}
