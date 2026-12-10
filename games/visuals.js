@@ -30,11 +30,17 @@ const assets={
  card:svg(rect(8,8,56,36,paper,3)+circle(22,24,7,blue)+p('M34 18H55M34 25H52M34 32H48','none','#627d92',2)),
  warning:svg(p('M36 5L66 46H6Z',gold)+p('M36 18V32','none',stroke,5)+circle(36,39,2,stroke))
 };
+const toolArt={
+ "レンチ":assets.tool,
+ "ドライバー":svg(p("M34 2H38V29H34Z",metal)+rect(28,25,16,24,"#bd6548",5)),
+ "ハンマー":svg(rect(32,18,8,32,"#bd8a53",2)+rect(13,5,45,16,metal,3)),
+ "ペンチ":svg(p("M29 6L35 19L17 46L24 50L37 29L48 50L55 46L39 20L45 6L40 3L36 15L32 3Z",metal)+circle(36,21,4,"#a8b9c1"))
+};
 const idArt={box:'box',coat:'person',cup:'cup',lemon:'food',chicken:'food',bento:'food',bottle:'bottle',fax:'printer',printer:'printer',pc:'monitor',share:'monitor',mic:'microphone',camera:'monitor',boss:'person',me:'person',hall:'person',paper:'paper',doc:'paper',card:'card',ledger:'paper',deadline:'clock',ticket:'paper',receipt:'paper',problem:'paper',gift:'box',door:'door',line:'factory',frame:'paper',menu:'paper',note:'microphone',fairway:'golf',shape:'grid',pass:'lock',roulette:'card'};
 const artByGame={
  "tea-service":"cup","yakiniku":"food","staff-cut":"person","production-crash":"factory","five-s":"tool","near-miss":"warning","audit":"warning","inventory":"box","quality-inspection":"factory","line-stop":"factory","kaizen-budget":"tool","safety-call":"warning","excel-grid":"grid","excel-a1":"grid","copier":"printer","latest-file":"folder","folder":"folder","excel-lock":"monitor","share-window":"monitor","notify-all":"person","inbox-priority":"paper","evidence":"paper","report-chain":"person","stamp-rally":"seal","leave-calendar":"grid","wage-gap":"clock","budget-burn":"coin","target-goal":"chart","infinite-kpi":"chart","promotion-balance":"chart","sake-pour":"bottle","gift-share":"box","drink-police":"bottle","group-photo":"person","founder-order":"person","circulation":"paper","staple":"paper","radio-exercise":"person","last-chicken":"food","karaoke":"microphone","golf":"golf","resignation-route":"person","black-escape":"door"
 };
-export function objectArt(game,item){if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;
+export function objectArt(game,item){if(item.tool&&toolArt[item.tool])return {type:"tool-"+item.tool,svg:toolArt[item.tool]};if(game==="bow-angle"||game==="powerpoint"||game==="excel-grid"||game==="resignation-route"||game==="group-photo")return null;const kind=item.kind||"",id=item.id;
  if(kind==="tap"&&!artByGame[game]&&!idArt[id])return null;
  if(game==="staple"&&id!=="paper")return null;
  if(kind==="meter"&&!["bento","line","printer","fairway","cup","paper","value"].includes(id))return null;

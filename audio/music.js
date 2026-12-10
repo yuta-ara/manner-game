@@ -1,5 +1,5 @@
 // Original eight-bar motifs, arranged for a small synthesized office band.
-// MIDI notes: 0 = rest. Each phrase is eight beats subdivided into eighth notes.
+// MIDI notes: 0 = rest. Four contrasting phrases form an eight-bar cycle.
 const song=(bpm,lead,roots,style,mode="major")=>({bpm,lead,roots,style,mode});
 export const tracks={
  title:song(124,[67,72,76,79,76,72,74,0,69,72,77,81,79,77,74,0],[48,53,55,48],"brass"),
@@ -29,5 +29,5 @@ export function arrange(track,step){const i=step%16,bar=Math.floor(step/16)%4,ro
  if(lead)out.push({hz:hz(lead+(bar===1&&i%4===2?12:bar===2&&i%4===0?-12:0)),len:beat*.83,gain:.055,wave:voice,cutoff:style==="brass"?1800:3200});
  if(i%2===0)out.push({hz:hz(root-12+(i%4===2?7:0)),len:beat*1.65,gain:.065,wave:"triangle",cutoff:900});
  if(i%4===0||i%4===2&&style!=="minimal"){for(const interval of [0,minor?3:4,7])out.push({hz:hz(root+12+interval),len:beat*(style==="waltz"?1.5:.8),gain:.025,wave:"sine",cutoff:1600});}
- if(i%4===0)out.push({hz:95,endHz:38,len:.12,gain:.08,wave:"sine"});if(i%4===2)out.push({noise:true,len:.07,gain:.035,cutoff:style==="machine"?1100:4200});if(i%2===1)out.push({noise:true,len:.025,gain:.012,cutoff:6500});
+ if(phrase===2&&i%4===3&&lead)out.push({hz:hz(root+19),len:beat*.5,gain:.018,wave:"sine",cutoff:1800});if(i%4===0)out.push({hz:95,endHz:38,len:.12,gain:.08,wave:"sine"});if(i%4===2)out.push({noise:true,len:.07,gain:.035,cutoff:style==="machine"?1100:4200});if(i%2===1)out.push({noise:true,len:.025,gain:.012,cutoff:6500});
  if(bar===3&&i===14)out.push({hz:hz(root+19),len:beat*1.5,gain:.035,wave:"triangle",cutoff:2400});return out;}
