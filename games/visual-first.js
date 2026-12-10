@@ -11,9 +11,10 @@ const exact={
 };
 const actions={"送信":"✉️➡️","電話確認":"📞","発注確定":"🛒✓","検査完了":"✓","資料確定":"💾","保存":"💾","添付して送信":"📎➡️","返信":"↩️","全員返信":"↩️👥","部長をミュート":"🎙️🔇","見送る":"➡️"};
 Object.assign(exact,{"営業":"💼","製造":"🏭","技術":"🛠️","総務":"🏢","人事":"👥","経理":"🧮","情報":"💻","IT":"💻","品質":"🔍","納期":"🚚","販売":"🛒","売上":"💰","費用":"💸","グラフ":"📊","写真":"🖼️","表":"▦","文章":"📄","受話器":"📞","受付":"👋","退勤":"🚪","平社員":"🧑","担当者":"🧑","自分":"🧑","営業派":"💼","製造派":"🏭"});
+Object.assign(exact,{"焼鳥":"🍢","圧縮":"🗜️","暗号化":"🔒","添付送信":"📎➡️","別メール":"🔑✉️","印刷":"🖨️","足元":"👢","保護具":"⛑️","設備":"⚙️","周囲":"👀","端末":"💻","アカウント":"👤🔑","ネットワーク":"📶","完了":"✓","再送":"↻","補給":"📄","電源確認":"⏻","接続確認":"🔌","再起動":"↻","大文字":"A","小文字":"b","数字":"7","記号":"!","空白":"␣"});
 const emoji=x=>exact[x]||null;
 const matchNumber=x=>String(x).match(/\d+(?:\.\d+)?/g)||[];
-const specific=new Set(["morning-orders","boss-story","jargon","mail-phone","quality-inspection","efficient-worker","knock","stamp-rally","meeting-meeting","resignation-route","infinite-kpi","budget-burn","staff-cut","powerpoint","cc-order","reply-all","mute-boss","excel-a1","golf","lunch","credit-theft","improvement-work","evidence","inbox-priority","executive-stand","report-chain","overtime-block","leave-calendar","wage-gap","one-person","commute","transcription","flattery","faction-support","rumor-source","promotion-balance","transfer-roulette","notify-all","monthly-report","pass-work"]);
+const specific=new Set(["morning-orders","boss-story","jargon","mail-phone","quality-inspection","efficient-worker","knock","stamp-rally","meeting-meeting","resignation-route","infinite-kpi","budget-burn","staff-cut","powerpoint","cc-order","reply-all","mute-boss","excel-a1","golf","lunch","credit-theft","improvement-work","evidence","inbox-priority","executive-stand","report-chain","overtime-block","leave-calendar","wage-gap","one-person","commute","transcription","flattery","faction-support","rumor-source","promotion-balance","transfer-roulette","notify-all","monthly-report","pass-work","karaoke","sake-pour","ippon","last-chicken","order-memory","ppap","fax","password","folder","it-help","reboot","excel-lock","five-s","safety-call","inventory","kaizen-budget","line-stop","tea-permit","sit-permit"]);
 export function visualView(id,v){
  const out={...v,tiles:v.tiles.map(x=>({...x})),actions:v.actions.map(x=>({...x})),visual:false};
  const convert=(x,glyph,caption="")=>{x.glyph=glyph;x.caption=caption;};
@@ -107,6 +108,49 @@ export function visualView(id,v){
  case "pass-work":{
  const names=out.tiles.map(x=>x.label.split(" ")[0]);if(names.some(n=>!emoji(n))||out.actions.some(x=>!emoji(x.label.split(" ")[0])))break;
  visual();out.title="空いている担当へ！";status("📄　➜　👤");out.tiles.forEach((x,i)=>convert(x,emoji(names[i]),x.active?"✓":"○"));out.actions.forEach(x=>convert(x,emoji(x.label.split(" ")[0])+"📄"));break;}
+
+ case "karaoke":{
+ visual();out.title="目標点で止めろ！";status("🎤",matchNumber(v.hint)[0]+"点");const note=at("note");const symbols={"低音 ↓":"↓","中音 ─":"─","高音 ↑":"↑","間奏":"♪"};convert(note,symbols[note.label]||"♪",matchNumber(v.status).join(" / "));out.actions.forEach(x=>convert(x,symbols[x.label]||"♪"));break;}
+ case "sake-pour":{
+ visual();out.title="徳利を傾けて注げ！";status(v.status.includes("左")?"↶":"↷",matchNumber(v.status)[0]+"°"); // Keep actual SVG rotation, not a static replacement.
+ const b=at("bottle");b.caption=matchNumber(b.label)[0]+"°";convert(at("cup"),"🍶");convert(at("pour"),"💧");break;}
+ case "ippon":{
+ visual();out.title="合図で1回拍手！";status(v.ready?"🟢👏":v.status==="まもなく拍手"?"🟡":"🔴✋");convert(at("beat"),"👏",matchNumber(at("beat").label).join("/"));convert(at("clap"),"👏");break;}
+ case "last-chicken":{
+ visual();out.title="欲しがる最上位へ！";status("👑　➜　🧑");out.tiles.forEach(x=>{if(x.label==="自分"){convert(x,"🧑","自分");return;}const role=x.label.split("：")[0];convert(x,emoji(role)||"👔",(x.label.includes("食べたい")?"😋":"✋")+" "+role);});convert(at("chicken"),"🍗");break;}
+ case "order-memory":{
+ const ordered=v.ready?[]:v.status.replace("注文：","").split(" → ");if(ordered.some(n=>!emoji(n))||out.actions.some(x=>!emoji(x.label)))break;
+ visual();out.title=v.ready?"覚えた順に料理を選べ！":"料理の順を覚えろ！";status(v.ready?"🍽️":ordered.map(emoji).join(" → "),v.ready?matchNumber(v.status).join("/"):"");out.tiles.forEach(x=>convert(x,"🧠"));out.actions.forEach(x=>convert(x,emoji(x.label)));break;}
+ case "ppap":{
+ visual();out.title="絵の順番通りに押せ！";status(v.status.replace("架空の旧運用： ","").split(" → ").map(n=>emoji(n)||n).join(" → "));out.tiles.forEach(x=>convert(x,emoji(x.label)||"📄"));convert(at("log"),"📋",matchNumber(at("log").label).join("/"));break;}
+ case "fax":{
+ visual();out.title="FAXを復旧せよ！";status({"表示：正常終了":"🖨️✓","表示：通信エラー":"🖨️⚠️📶","表示：紙切れ":"🖨️❌📄"}[v.status]||"🖨️");convert(at("fax"),"🖨️",matchNumber(at("fax").label).join("/"));out.actions.forEach(x=>convert(x,emoji(x.label)||"🖨️"));break;}
+ case "password":{
+ visual();out.title="必要な文字を選べ！";status(v.status.replace("必要：","").split("・").map(n=>emoji(n)||n).join("　"));convert(at("pass"),"🔒",at("pass").label.replace("選択：",""));out.actions.forEach(x=>convert(x,x.id==="done"?"✓":"",x.id==="done"?"":x.label==="空白"?"␣":x.label.split(" ")[0]));break;}
+ case "folder":{
+ visual();out.title="順にフォルダを開け！";status("📁",v.status.replace("パス：",""));convert(at("breadcrumb"),"📂",at("breadcrumb").label);out.actions.forEach(x=>convert(x,"📁",x.label.replace("▣ ","")));break;}
+ case "it-help":{
+ visual();out.title="障害を担当へ回せ！";status({"画面が映らない":"🖥️❌","認証エラー":"🔑❌","Wi-Fi切断":"📶❌","キーボード故障":"⌨️❌","アカウントロック":"👤🔒","通信遅延":"📶⏳"}[v.status]||"⚠️");out.tiles.forEach(x=>convert(x,emoji(x.label)||"💻"));convert(at("ticket"),"🎫");break;}
+ case "reboot":{
+ visual();out.title="障害に合う操作を選べ！";status({"画面消灯・電源OFF":"🖥️⚫","通信ケーブル抜け":"🔌❌","保存済み・応答停止":"💾✓　🖥️🧊","未保存・正常動作":"💾❌　🖥️✓"}[v.status]||"⚠️");convert(at("pc"),"💻",matchNumber(at("pc").label).join("/"));out.actions.forEach(x=>convert(x,emoji(x.label)||"💻"));break;}
+ case "excel-lock":{
+ visual();out.title="同じファイルの人を選べ！";status("🔒",v.status.replace("開きたい：",""));out.tiles.forEach(x=>{const [name,file]=x.label.split("\n");convert(x,"👤",name+"\n"+file.replace("編集中：",""));});break;}
+ case "five-s":{
+ // Existing unique vector tool silhouettes are drawn by objectArt.
+ visual();out.title="工具を同じ形の棚へ！";status("🧰");out.tiles.forEach(x=>{x.artOnly=true;if(x.active)convert(x,"✓");});out.actions.forEach(x=>{x.artOnly=true;});break;}
+ case "safety-call":{
+ visual();out.title="同じ絵を指差せ！";status(v.ready?emoji(v.status.replace(" よし！",""))||"👆":"✋");out.tiles.forEach(x=>convert(x,emoji(x.label)||"👆"));break;}
+ case "inventory":{
+ visual();out.title="数が違う棚を選べ！";status("📦 ≠ 📋");out.tiles.forEach(x=>{const l=x.label.split("\n");convert(x,"",l[0].replace("棚","")+"　"+l[1]+"\n📋 "+l[2].replace("帳簿 ",""));});break;}
+ case "kaizen-budget":{
+ visual();out.title="予算内で最大の時間削減！";status("💴",matchNumber(v.status)[0]+"万");out.tiles.forEach(x=>{const n=matchNumber(x.label);convert(x,"🛠️","💴"+n.at(-2)+"万　⏱️−"+n.at(-1)+"h");});break;}
+ case "line-stop":{
+ visual();out.title="異常時だけ停止！";status(v.status.includes("異常")?"⚠️🔴":v.status==="正常運転"?"🟢":"➡️");convert(at("line"),v.status.includes("異常")?"🏭⚠️":"🏭");convert(at("stop"),"🛑");break;}
+ case "tea-permit":{
+ visual();out.title="勧められたら飲め！";status(v.status.includes("お飲み")?"👔🫴🍵":v.status.includes("熱い")?"👔♨️":v.status.includes("資料")?"👔📄":"👔💬");convert(at("cup"),"🍵");break;}
+ case "sit-permit":{
+ // Required count must remain explicit; do not silently make it a guess.
+ const need=matchNumber(v.hint)[0];const count=matchNumber(v.status)[0];visual();out.title="指定回数は遠慮しろ！";status("🙇",Math.min(Number(count)-1,Number(need))+" / "+need);convert(at("chair"),"🪑");convert(at("defer"),"🙇");break;}
 
  }
  // Unconverted scenes keep their original text: don't silently lose rules.
