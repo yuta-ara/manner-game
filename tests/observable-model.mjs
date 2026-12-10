@@ -6,7 +6,10 @@ const hold=(id,on)=>({type:"hold",id,on});
 const roleNames=["一般社員","主任","課長","部長","役員","社長"];
 const rank=label=>roleNames.reduce((n,r,i)=>label.includes(r)?Math.max(n,i):n,-1);
 const amount=x=>Number((x.match(/[\d,]+(?=円)/)||["0"])[0].replaceAll(",",""));
-export function observe(g,v){
+import {priorityObserve} from "./priority-model.mjs";
+export function observe(g,v,m,t){
+ if(g.observe)return g.observe(v,m,t);
+ if(g.category)return priorityObserve(g.id,v,m,t);
  const all=[...v.tiles,...v.actions],by=id=>all.find(x=>x.id===id),txt=id=>by(id)?.label||"",actions=v.actions,scene=v.tiles;
  const find=(list,p)=>list.find(p),status=v.status;
  switch(g.id){
@@ -38,13 +41,13 @@ export function observe(g,v){
 export function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 export const profiles={beginner:{recognition:.45,decision:.20,movement:.18,drag:.42,noise:15,slip:.035},general:{recognition:.28,decision:.12,movement:.125,drag:.30,noise:9,slip:.015},expert:{recognition:.18,decision:.075,movement:.08,drag:.21,noise:4.5,slip:.005}};
 export function runHuman(g,level,seed,width,profile){
- const r=seeded(seed),noise=seeded(seed^0x61f8a3),s=g.init(level,r),p=profiles[profile];let pending=null,actions=0,t=0;
+ const r=seeded(seed),noise=seeded(seed^0x61f8a3),s=g.init(level,r),p=profiles[profile];let pending=null,actions=0,t=0;const memory={};
  const jitter=()=>.70+noise()*.60;
  while(t<s.seconds&&!s.result){
   g.step(s,t);if(s.result)break;
   if(pending&&t>=pending.at){g.step(s,t,pending.a);actions++;pending=null;}
-  if(!pending&&!s.result){const v=g.view(s,t),a=observe(g,v);if(a){
-   const n=v.actions.length+v.tiles.filter(x=>x.kind==="target").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
+  if(!pending&&!s.result){const v=g.view(s,t),a=observe(g,v,memory,t);if(a){
+   const n=v.actions.length+v.tiles.filter(x=>x.kind==="target"||x.kind==="tap").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
    const hick=p.decision*Math.log2(n+1),fitts=p.movement*Math.log2(1+dist/W),movement=a.type==="hold"?p.movement:fitts,action=a.type==="drag"?p.drag:.12;
    let read=0;if(g.id==="split-bill")read=.7+level*.08;if(g.id==="order-under-boss"||g.id==="share-window")read=.28+level*.035;if(g.id==="tea-service"||g.id==="newyear-sort")read=.13;let delay=(p.recognition+hick+movement+action+read+.04)*jitter();
    if(a.type==="hold")delay=(p.recognition+.11)*jitter();

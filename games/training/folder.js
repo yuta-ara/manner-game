@@ -5,5 +5,5 @@ init(l,r){const a=["営業","製造","技術"],b=["2025","2026","2027"],c=["見�
 view(s){return view("資料を探せ！","パス："+s.path.join(" / "),[tile("breadcrumb","共有 / "+s.path.slice(0,s.index).join(" / "))],s.choices[s.index]?.map((x,i)=>tile("p"+i,"▣ "+x,"tap"))||[],{hint:"パスの左から順にフォルダを開く"});},
 step(s,t,a){if(a?.type==="tap"){if(s.choices[s.index]?.[number(a.id)]!==s.path[s.index])return fail(s,"別の階層を開いた。");if(++s.index===s.path.length)ok(s,"目的のファイルを発見。");}},
 solve(s){return plan(s.path.map((x,i)=>tap("p"+s.choices[i].indexOf(x))),.7,1);},
-observe(v){const path=v.status.split("：")[1].split(" / "),i=(label(v,"breadcrumb").match(/\//g)||[]).length-1,p=v.actions.find(x=>x.label==="▣ "+path[Math.max(0,i)]);return p?tap(p.id):null;}
+observe(v){const path=v.status.split("：")[1].split(" / "),i=label(v,"breadcrumb").split(" / ").filter(Boolean).length-1,p=v.actions.find(x=>x.label==="▣ "+path[Math.max(0,i)]);return p?tap(p.id):null;}
 });
