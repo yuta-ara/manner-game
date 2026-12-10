@@ -1,0 +1,6 @@
+import {makeGame,clamp,mix,pick,int,shuffle,ok,fail,tile,view,press,drag,direction,followInit,followStep,comments} from "./expansion-common.js?v=0.11";
+export default makeGame({id:"lemon-politics",name:"唐揚げレモン問題",icon:"🍋",description:"一番偉い人の意見を聞け",comments:comments("部長がいらないって言ってただろ。|誰の意見を聞いてるんだ？|勝手にかけるなよ。|全員の意見は聞かなくていい。|俺の話、聞いてた？|お前が決めることじゃない。|レモン一つで揉めさせるな。|もうかけちゃったのか。|部長の好みくらい覚えろ。|こういうところだぞ。"),
+init(l,r){const people=shuffle(r,["課長","部長","役員"]).slice(0,3).map(role=>({role,want:r()<.5}));const boss=people.find(p=>p.role==="役員");return {seconds:mix(7.5,5.2,l),people,boss,change:r()<.65,changed:false,at:1.8+r()*.6,ready:false};},
+view(s,t){return view("唐揚げ、どうする？",s.ready?"役員の最終意見で決めろ！":"注文を聞いている…",s.people.map(p=>tile(p.role,p.role+"： "+(p.want?"かけよう":"そのまま"))).concat([tile("plate","🍗 かける","target"),tile("out","皿の外・かけない","target")]),[tile("lemon","🍋 レモン","drag")],{hint:"レモンを皿か皿の外へ",ready:s.ready});},
+step(s,t,a){if(t>=s.at&&!s.ready){if(s.change)s.boss.want=!s.boss.want;s.ready=true;}if(drag(a,"lemon")&&["plate","out"].includes(a.to)){if(!s.ready)return fail(s,"役員の話が終わっていない。");if((a.to==="plate")===s.boss.want)ok(s,"役員の好みが最優先。");else fail(s,"役員の希望と違う。");}},
+solve(s){return [{t:s.at+.6,a:{type:"drag",id:"lemon",to:(s.change?!s.boss.want:s.boss.want)?"plate":"out",dx:0,dy:-70}}];}});
