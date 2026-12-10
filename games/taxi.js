@@ -4,9 +4,9 @@ const seats=["運転席の後ろ","助手席の後ろ","後部中央","助手席
 const sedanSpots=[{x:200,y:207,w:38,h:58},{x:120,y:207,w:38,h:58},{x:160,y:207,w:38,h:58},{x:126,y:112,w:51,h:66}];
 const vanSpots=[{x:189,y:169,w:47,h:46},{x:128,y:169,w:47,h:46},{x:189,y:224,w:47,h:46},{x:128,y:224,w:47,h:46},{x:126,y:112,w:51,h:66}];
 const vanSeats=["2列目・運転席側","2列目・助手席側","3列目・運転席側","3列目・助手席側","助手席"];
-export const passengerCount=level=>Math.min(5,2+Math.floor((Math.max(1,level)-1)/2));
+export const passengerCount=level=>Math.min(4,2+Math.floor((Math.max(1,level)-1)/2));
 export const swipeCount=level=>passengerCount(level)-1;
-export const taxiSeconds=level=>Math.round((1+swipeCount(level)*Math.max(1.8,3.8*Math.pow(.94,level-1)))*10)/10;
+export const taxiSeconds=level=>Math.round((1+swipeCount(level)*Math.max(1.65,3.4*Math.pow(.94,level-1)))*10)/10;
 export function makeRound(level,shuffle,rng){const count=passengerCount(level),people=shuffle(ranks.slice(0,4)).slice(0,count-1),ordered=[...people].sort((a,b)=>ranks.indexOf(a)-ranks.indexOf(b)),van=count===5,spots=van?vanSpots:sedanSpots,labels=van?vanSeats:seats,selfSeat=van?4:3,priority=ordered.map((_,i)=>i),expected=Array(spots.length).fill(null);ordered.forEach((p,i)=>expected[i]=p);expected[selfSeat]=ranks[4];return {count,people:shuffle(people),ordered,van,spots,labels,priority,expected,selfSeat,angle:90*Math.floor(rng()*4)};}
 export function rotatePoint(x,y,angle){const a=angle*Math.PI/180;return {x:160+(x-160)*Math.cos(a)-(y-160)*Math.sin(a),y:160+(x-160)*Math.sin(a)+(y-160)*Math.cos(a)};}
 export const directionLabel=angle=>({0:"↑",90:"→",180:"↓",270:"←"})[((angle%360)+360)%360];
