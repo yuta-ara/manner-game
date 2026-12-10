@@ -91,3 +91,12 @@ body[data-screen=play]{background:#14212d}body[data-screen=play] header{backgrou
 @media(min-height:700px){#stage .xt[data-density="sparse"] .xt-tile{min-height:78px;}#stage .xt[data-density="medium"] .xt-tile{min-height:58px;}#stage .xt[data-density="sparse"] .xt-status{font-size:20px;}#stage .xt[data-density="sparse"] .xt-hint{font-size:16px;}}
 @media(max-height:670px){#stage .xt-hint{padding:3px 5px;font-size:14px;line-height:1.25;}}
 .reduced #stage .xt-tile.xt-pulse{animation:none;}
+
+/* Distinct, readable portraits; never decorate over the rank label or the shoot button. */
+#stage .xt[data-game="group-photo"] .xt-scene .xt-tile:before{top:5px;width:25px;height:25px;left:calc(50% - 12.5px);box-shadow:0 21px 0 5px #263b51;z-index:-1;}
+#stage .xt[data-game="group-photo"] .xt-actions .xt-tile:before{content:none;}
+#stage .xt[data-game="group-photo"] .xt-scene .xt-label{z-index:1;position:relative;color:white;background:#172732;padding:3px 5px;border-radius:4px;}
+#stage .xt[data-game="golf"] [data-xid="fairway"]{background:linear-gradient(90deg,#466f42,#8cba75);color:white;}
+#stage .xt[data-game="golf"] [data-xid="power"]{background:#173f35;}
+#stage .xt[data-game="five-s"] .xt-scene .xt-object{opacity:.55;filter:grayscale(1);}
+#stage .xt[data-game="five-s"] .xt-actions .xt-object{opacity:1;filter:none;}
