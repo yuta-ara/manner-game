@@ -3,7 +3,7 @@ export function priorityObserve(id,v,m,t){const a=v.actions,z=v.tiles,find=x=>a.
 switch(id){
 case "morning-orders":return swipe("doc",v.status.includes("左")?-80:80);
 case "efficient-worker":return txt("work").includes("作業中")?null:parseFloat(txt("deadline").match(/[\d.]+/)?.[0])<100/parseFloat(v.hint.match(/[\d.]+/)?.[0])+.8?hold("work",true):null;
-case "golf":{if(m.hit)return null;const [boss,lo,hi]=ints(v.status),wind=number(txt("power"));m.hit=true;return swipe("swing",Math.round((lo+hi)/2-wind));}
+case "golf":{if(by(v,"power").active)return null;const [boss,lo,hi]=ints(v.status),wind=number(txt("power"));return swipe("swing",Math.round((lo+hi)/2-wind));}
 case "excel-grid":{const cells=v.status.match(/[A-C][1-3]/g)||[],p=z.find(x=>x.label===cells[0]),q=z.find(x=>x.label===cells[1]);return p?.active&&q?.active?tap("merge"):p&&q?move(p.id,q.id):null;}
 case "stamp-rally":{const names=v.status.split("：")[1].split(" → "),i=number(txt("doc")),p=z.find(x=>x.label===names[i]);return p?tap(p.id):null;}
 case "meeting-meeting":{const rows=z.map(x=>x.label.match(/[○×]/g));const p=a.find((x,i)=>rows.every(r=>r[i]==="○"));return p?tap(p.id):null;}

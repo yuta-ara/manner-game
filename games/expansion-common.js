@@ -18,11 +18,11 @@ export function makeGame(input){
  const spec=challengeSeries(input);
  const safeStep=(s,t,a)=>{if(!s.result)spec.step(s,t,a);return s;};
  return {...spec,step:safeStep,bossEnabled:false,roundSeconds:()=>10,mount(ctx){
-  const s=spec.init(ctx.level,ctx.rng);ctx.setRoundSeconds(s.seconds);let raf=0,dead=false,p=null,ghost=null,last="",preview=null;
+  const s=spec.init(ctx.level,ctx.rng);ctx.setRoundSeconds(s.seconds);let raf=0,dead=false,p=null,ghost=null,last="",preview=null,density=0;
   const root=ctx.root,signal=ctx.signal;
   root.innerHTML='<section class="xt" data-game="'+spec.id+'"><h2></h2><div class="xt-status" aria-live="polite"></div><div class="xt-series" hidden aria-label="処理件数"></div><div class="xt-scene"></div><div class="xt-actions"></div><p class="xt-hint"></p></section>';
   const shell=root.querySelector(".xt"),scene=shell.querySelector(".xt-scene"),actions=shell.querySelector(".xt-actions"),status=shell.querySelector(".xt-status");
-  function render(t){const v=spec.view(s,t);const key=JSON.stringify(v);if(key===last)return;last=key;
+  function render(t){const v=spec.view(s,t);const key=JSON.stringify(v);if(key===last)return;last=key;density=Math.max(density,v.tiles.length+v.actions.length);shell.dataset.density=density<=4?"sparse":density<=7?"medium":"dense";
    shell.querySelector("h2").textContent=v.title;const series=shell.querySelector(".xt-series");series.hidden=!v.series;if(v.series){series.textContent="完了 "+v.series.done+" / "+v.series.total;series.style.setProperty("--series-progress",100*v.series.done/v.series.total+"%");}status.textContent=v.status;status.classList.toggle("ready",!!v.ready);shell.querySelector(".xt-hint").textContent=v.hint||"架空の社内ルール";
    for(const [parent,items] of [[scene,v.tiles],[actions,v.actions]]){
     const ids=new Set(items.map(x=>x.id));for(const el of [...parent.children])if(!ids.has(el.dataset.xid))el.remove();

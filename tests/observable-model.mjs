@@ -48,7 +48,7 @@ export function runHuman(g,level,seed,width,profile){
  while(t<s.seconds&&!s.result){
   g.step(s,t);if(s.result)break;
   if(pending&&t>=pending.at){g.step(s,t,pending.a);actions++;pending=null;}
-  if(!pending&&!s.result){const v=g.view(s,t),a=observe(g,v,memory,t);if(a&&t>=initial){
+  if(!pending&&!s.result){const v=g.view(s,t),a=t>=initial?observe(g,v,memory,t):g.operation==="memory"?(observe(g,v,memory,t),null):null;if(a){
    const n=v.actions.length+v.tiles.filter(x=>x.kind==="target"||x.kind==="tap").length,dist=a.type==="drag"?Math.max(Math.hypot(a.dx||0,a.dy||0),a.to?width*.4:0):width*.18,W=48;
    const hick=p.decision*Math.log2(n+1),fitts=p.movement*Math.log2(1+dist/W),movement=a.type==="hold"?p.movement:fitts,action=a.type==="drag"?p.drag:.12;
    let read=0;if(g.id==="split-bill")read=.7+level*.08;if(g.id==="order-under-boss"||g.id==="share-window")read=.28+level*.035;if(g.id==="tea-service"||g.id==="newyear-sort")read=.13;let delay=(p.recognition+hick+movement+action+read+decisionCost(g,v,a,profile,perception)+.04)*jitter();

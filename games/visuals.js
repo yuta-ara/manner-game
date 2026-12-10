@@ -1,3 +1,4 @@
+import {characterArt,moodFor} from "../effects/characters.js";
 // Original vector props. All graphics are state-driven and decorative;
 // the readable labels remain the source of truth. No external assets.
 const svg=body=>'<svg viewBox="0 0 72 52" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'+body+'</svg>';
@@ -38,5 +39,5 @@ export function objectArt(game,item){if(game==="bow-angle"||game==="powerpoint"|
  if(game==="staple"&&id!=="paper")return null;
  if(kind==="meter"&&!["bento","line","printer","fairway","cup","paper","value"].includes(id))return null;
  const type=idArt[id]||artByGame[game]||(kind.includes("drag")?"paper":null);
- if(!type||!assets[type])return null;return {type,svg:assets[type]};}
+ if(!type||!assets[type])return null;if(type==="person"){const mood=moodFor(item.label||"",item.active),senior=/上司|部長|役員|社長/.test(item.label);return {type:"person-"+mood+(senior?"-senior":""),svg:characterArt(mood,senior)};}return {type,svg:assets[type]};}
 export function applyObjectState(el,item){el.classList.toggle("has-art",!!el.dataset.art);el.dataset.selected=String(!!item.active);const label=item.label||"";el.dataset.mood=/異常|警報|詰まり|破損|不足|監視|不機嫌|焦げ/.test(label)?"alert":/完了|正常|合意|収納済|✓/.test(label)||item.active?"good":"neutral";el.style.setProperty("--object-angle",(item.angle||0)+"deg");}
