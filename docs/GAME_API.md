@@ -1,0 +1,7 @@
+# ミニゲーム登録仕様 v1
+ゲームは games/<id>.js の default export。id は一意、name、icon、description、mount(ctx) を定義する。timeScale は操作量に応じた係数（既定1）、bossSeconds は初回ボス戦の秒数（既定12）。
+main.js の import と games 配列への追加だけでホームへ自動登録。games/template.js をコピーする。
+ctx.root: 問題を表示するDOM。ctx.level: 現レベル。ctx.boss: 5レベルごとにtrue。ctx.seconds: 制限時間。ctx.rng(): 乱数。ctx.shuffle(array): シャッフル。ctx.signal: ラウンド終了でabort。ctx.finish(ok, explanation): 正誤通知（一度だけ有効）。ctx.setExplanation(text): 時間切れ時の解説。
+mountNormal(ctx) と mountBoss(ctx) を個別に作成。アニメーションや独自タイマーを使うなら停止関数をreturnする。ゲーム側はスコア・ライフ・共通時間・画面遷移を管理しない。
+通常戦は10×0.89^(level-1)秒を基本に下限2.5秒。正解でレベル+1、失敗でライフ-1・同レベル再挑戦。ボスは個別アクション可。難易度が上がっても問題の正解は曖昧にしない。役職・押印は架空会社のルールとして明示。
+将来のランダムモードは同じゲーム登録リストから選ぶ。オンラインランキングはサーバー側での検証が必要。
