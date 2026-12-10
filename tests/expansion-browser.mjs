@@ -14,7 +14,7 @@ async function start(page,g,seed){await page.evaluate(seed=>{window.testSeed=see
 try{for(let i=0;i<30;i++){try{if((await fetch(url)).ok)break;}catch{}await wait(100);}
 for(const width of (process.env.WIDTHS||"320,360,375,390,414,430").split(",").map(Number)){const height=Math.round(width*1.85),context=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true});const page=await context.newPage();const errors=[];page.on("pageerror",e=>errors.push(String(e)));const cdp=await context.newCDPSession(page);const base=new Date("2026-01-01T00:00:00Z");await page.clock.install({time:base});await page.clock.pauseAt(new Date(+base+1000));
 await page.addInitScript(()=>{window.testSeed=1;Math.random=()=>{window.testSeed=(window.testSeed+0x6D2B79F5)>>>0;let t=Math.imul(window.testSeed^(window.testSeed>>>15),window.testSeed|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};});
-await page.goto(url);assert.equal(await page.locator("#modes button").count(),36);
+await page.goto(url);await page.getByRole("button",{name:/個別研修/}).click();assert.equal(await page.locator("#modes button").count(),36);
 for(const g of games){const seed=32,level=1;console.log(width,g.id);await start(page,g,seed);const s=g.init(level,seeded(seed)),plan=g.solve(s);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),g.id+" horizontal overflow");
 if(width===390||width===320)await page.screenshot({path:dir+"/"+g.id+"-initial.png",animations:"disabled"});
 let t=0;for(const {t:at,a} of plan){if(await page.locator("#feedback").isVisible())break;await page.clock.runFor(Math.max(0,Math.round((at-t)*1000)));t=at;await act(page,cdp,a,width,height);}
