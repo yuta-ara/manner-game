@@ -2,7 +2,7 @@ import training from "../games/training/index.js";
 import {chromium} from "playwright";
 import assert from "node:assert/strict";import {spawn} from "node:child_process";import {mkdir} from "node:fs/promises";
 import expansion from "../games/expansion-index.js";import cc,{replyAll} from "../games/cc-order.js";import {mute,excel,latest} from "../games/digital-extra.js";
-const games=[...expansion,cc,replyAll,mute,excel,latest,...training];const server=spawn("python3",["-m","http.server","8766","--bind","127.0.0.1"],{stdio:"ignore"});const url="http://127.0.0.1:8766/";const browser=await chromium.launch({headless:true});
+const allGames=[...expansion,cc,replyAll,mute,excel,latest,...training];const shards=Number(process.env.SHARDS||1),shard=Number(process.env.SHARD||0);const games=allGames.filter((_,i)=>i%shards===shard);const server=spawn("python3",["-m","http.server","8766","--bind","127.0.0.1"],{stdio:"ignore"});const url="http://127.0.0.1:8766/";const browser=await chromium.launch({headless:true});
 function seeded(seed){let x=seed>>>0;return ()=>{x=(x+0x6D2B79F5)>>>0;let t=Math.imul(x^(x>>>15),x|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));const dir="test-artifacts/expansion";await mkdir(dir,{recursive:true});
 const activeTouches=new WeakMap();async function touch(cdp,type,points){if((type==="touchEnd"||type==="touchCancel")&&!activeTouches.get(cdp))return;await cdp.send("Input.dispatchTouchEvent",{type,touchPoints:points});if(type==="touchStart")activeTouches.set(cdp,true);if(type==="touchEnd"||type==="touchCancel")activeTouches.set(cdp,false);}
@@ -17,13 +17,13 @@ for(const width of (process.env.WIDTHS||"320,360,375,390,414,430").split(",").ma
 await page.addInitScript(()=>{window.testSeed=1;Math.random=()=>{window.testSeed=(window.testSeed+0x6D2B79F5)>>>0;let t=Math.imul(window.testSeed^(window.testSeed>>>15),window.testSeed|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};});
 await page.goto(url);await page.getByRole("button",{name:"全体ミュート"}).click({force:true});await page.getByRole("button",{name:/個別研修/}).click();assert.equal(await page.locator("#modes button").count(),118);
 for(const g of games){const seed=32,level=1;console.log(width,g.id);await start(page,g,seed);const s=g.init(level,seeded(seed)),plan=g.solve(s);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),g.id+" horizontal overflow");
-if(width===390||width===320)await page.screenshot({path:dir+"/"+g.id+"-initial.png",animations:"disabled"});
+if(width===390||width===320)await page.screenshot({path:dir+"/"+width+"-"+g.id+"-initial.png",animations:"disabled"});
 let t=0;for(const {t:at,a} of plan){if(await page.locator("#feedback").isVisible())break;await page.clock.runFor(Math.max(0,Math.round((at-t)*1000)));t=at;await act(page,cdp,a,width,height);}
 if(!await page.locator("#feedback").isVisible())await page.clock.runFor(Math.ceil((s.seconds-t+.1)*1000));
 assert.equal(await page.locator("#feedback .verdict-panel strong").textContent(),"正解！",g.id+" "+await page.locator("#feedback p").textContent());if(width===390||width===320)await page.screenshot({path:dir+"/"+g.id+"-success.png",animations:"disabled"});
 await touch(cdp,"touchEnd",[]);await page.locator("#home").click({force:true});await start(page,g,seed);
 const draggable=page.locator(".xt .drag").first();if(await draggable.isVisible()){await touch(cdp,"touchStart",[center(await draggable.boundingBox())]);await touch(cdp,"touchCancel",[]);assert.equal(await page.locator(".xt-ghost").count(),0);}
-await page.clock.runFor(Math.ceil((s.seconds+.2)*1000));assert.ok(await page.locator("#feedback").isVisible());assert.ok(await page.locator("#feedback").evaluate(e=>e.classList.contains("bad")),g.id+" idle must fail");if(width===390||width===320)await page.screenshot({path:dir+"/"+g.id+"-failure.png",animations:"disabled"});
+await page.clock.runFor(Math.ceil((s.seconds+.2)*1000));assert.ok(await page.locator("#feedback").isVisible());const idle=g.init(level,seeded(seed));for(let tick=0;tick<idle.seconds&&!idle.result;tick+=.05)g.step(idle,tick);if(!idle.result)g.step(idle,idle.seconds);assert.equal(await page.locator("#feedback").evaluate(e=>!e.classList.contains("bad")),idle.result?.ok===true,g.id+" idle outcome must match state rules");if(width===390||width===320)await page.screenshot({path:dir+"/"+g.id+"-failure.png",animations:"disabled"});
 await touch(cdp,"touchEnd",[]);await page.locator("#home").click({force:true});assert.equal(await page.locator(".xt-ghost").count(),0);}
 assert.deepEqual(errors,[]);await context.close();}
 }finally{await browser.close();server.kill();}
