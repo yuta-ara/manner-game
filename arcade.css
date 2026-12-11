@@ -115,3 +115,40 @@ html.reduced #stage .xt .xt-pulse{animation:none}
 #stage .taxi-scene{background:radial-gradient(ellipse at 50% 40%,#708086,#42545c);border-radius:15px}
 html.reduced #stage .mg .mg-restock,html.reduced #stage .mg .arcade-bow-cue{animation:none}
 @media(prefers-reduced-motion:reduce){#stage .mg .mg-restock,#stage .mg .arcade-bow-cue{animation:none}}
+
+/* Screenshot audit: legibility on every dark control and a larger thumb-friendly
+   playfield on taller phones. Keep the compact 320px layout unchanged. */
+#stage .xt.visual-first .vf-tile{color:#fff8e9}
+#stage .xt.visual-first .vf-caption{color:inherit;font-weight:900;text-shadow:0 1px 2px #0006}
+#stage .xt.visual-first .vf-glyph{color:inherit}
+#stage .xt.visual-first[data-game=quality-inspection] .xt-scene .vf-tile,
+#stage .xt.visual-first[data-game=resignation-route] .xt-scene .vf-tile,
+#stage .xt.visual-first[data-game=excel-grid] .xt-scene .vf-tile,
+#stage .xt.visual-first[data-game=meeting-meeting] .xt-scene .vf-tile{color:#182a34}
+#stage .xt.visual-first[data-game=quality-inspection] .xt-scene .vf-caption,
+#stage .xt.visual-first[data-game=resignation-route] .xt-scene .vf-caption,
+#stage .xt.visual-first[data-game=excel-grid] .xt-scene .vf-caption,
+#stage .xt.visual-first[data-game=meeting-meeting] .xt-scene .vf-caption{text-shadow:none}
+#stage .xt.visual-first[data-game=quality-inspection] .xt-scene .vf-tile.active{opacity:1;background:#b4d9bf}
+#stage .xt.visual-first[data-game=tea-service] .xt-scene .vf-caption,
+#stage .xt.visual-first[data-game=yakiniku] .xt-scene .vf-caption,
+#stage .xt.visual-first[data-game=last-chicken] .xt-scene .vf-caption{background:#253442;color:white;border-radius:5px;padding:2px 3px;text-shadow:none}
+#stage .xt.visual-first .xt-status.ready{background:#24543f;color:#e8ffda}
+#stage .xt.visual-first .xt-status.ready .vf-status-caption{color:#e8ffda}
+#stage .xt.visual-first .vf-tile[data-input-cue="◉"]::after{content:none}
+#stage .xt.visual-first .vf-tile.tap.active::after{content:"✓";display:block}
+#stage .xt.visual-first .vf-tile.hold::after{content:"長押し";font-size:11px;bottom:3px;right:4px}
+#stage .xt.visual-first .vf-tile.drag::after{content:"↔";font-size:15px;right:4px;top:3px;bottom:auto}
+#stage .xt.visual-first .vf-tile.target::after{content:none}
+@media(min-height:700px){
+ #stage .xt.visual-first[data-density=sparse]{gap:12px;padding:12px}
+ #stage .xt.visual-first[data-density=sparse] .xt-scene .vf-tile{min-height:108px}
+ #stage .xt.visual-first[data-density=sparse] .xt-actions .vf-tile{min-height:82px}
+ #stage .xt.visual-first[data-density=sparse] .vf-glyph:not(.vf-vector){font-size:clamp(32px,10vw,46px)}
+ #stage .xt.visual-first[data-density=sparse] .xt-status{min-height:52px}
+ #stage .xt.visual-first[data-density=medium] .xt-scene .vf-tile{min-height:72px}
+ #stage .xt.visual-first[data-density=medium] .xt-actions .vf-tile{min-height:64px}
+ #stage .xt.visual-first[data-game=powerpoint] [data-xid=guide]{min-height:0}
+ #stage .xt.visual-first[data-game=meeting-meeting] .xt-scene .vf-tile{min-height:44px}
+ #stage .xt.visual-first[data-game=meeting-meeting] .xt-actions .vf-tile{min-height:44px}
+}
