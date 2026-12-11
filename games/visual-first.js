@@ -41,7 +41,7 @@ export function visualView(id,v){
  case "efficient-worker":{
  visual();out.title="緑で100%に調整！";status(v.ready?"🟢　📦":"🟡　⏳");convert(at("progress"),"💻",matchNumber(at("progress").label)[0]+"%");convert(at("deadline"),"⏱️",matchNumber(at("deadline").label)[0]+"s");convert(at("work"),"👆",at("work").label.includes("作業中")?"▶":"");break;}
  case "knock":{
- visual();out.title=at("enter").label.includes("どうぞ")?"今だ、入室！":at("door").active?"返事を待て！":"指定回数ノック！";status("✊",matchNumber(v.status)[0]+"×");convert(at("door"),"🚪",matchNumber(at("door").label)[0]+"×");convert(at("enter"),at("enter").label.includes("どうぞ")?"🚪➡️":"✋");break;}
+ visual();const n=Number(matchNumber(v.status)[0]),done=Number(matchNumber(at("door").label)[0]);out.title=v.ready?"今だ、入室！":done===n?"返事を待て！":"扉をノック！";status(v.ready?"host-invite":"knocking-hand",done+" / "+n+" 回");convert(at("door"),v.ready?"door-open":"door-closed",done+" / "+n);at("door").cue=done<n;convert(at("enter"),v.ready?"door-open":"wait-hand",v.ready?"どうぞ！":"返事待ち");at("enter").cue=v.ready;break;}
  case "stamp-rally":{
  visual();out.title="順番に承認印を集めろ！";status("🔴",v.status.replace("経路：",""));out.tiles.forEach(x=>{const role=x.label.replace("済印 ","");convert(x,emoji(role)||"👔",x.label);});convert(at("doc"),"📄",matchNumber(at("doc").label).join("/"));break;}
  case "meeting-meeting":{
@@ -100,7 +100,7 @@ export function visualView(id,v){
  visual();out.title="2つの目標を満たせ！";status("💼 "+matchNumber(v.status)[0]+"　👏 "+matchNumber(v.status)[1]);convert(at("work"),"💼",matchNumber(at("work").label)[0]);convert(at("flatter"),"👏",matchNumber(at("flatter").label)[0]);convert(at("w"),"💼＋");convert(at("f"),"👏＋");break;}
  case "transfer-roulette":{
  const want=v.status.replace("希望：",""),cur=at("roulette").label;if(!emoji(want)||!emoji(cur))break;
- visual();out.title="同じ部署で止めろ！";status(emoji(want),"希望："+want);const next=v.hint.split("次：").at(-1);convert(at("roulette"),emoji(cur),cur+"\n次："+next);at("roulette").slot=true;convert(at("stop"),"✋","辞令確定");break;}
+ visual();out.title="同じ部署で止めろ！";status(emoji(want),"希望："+want);const next=v.hint.split("次：").at(-1);convert(at("roulette"),emoji(cur),cur+"\n次："+next);at("roulette").slot=true;convert(at("stop"),"roulette-lever","辞令確定");break;}
  case "notify-all":{
  const names=v.status.replace("対象：","").split("・");if(names.some(n=>!emoji(n)))break;
  visual();out.title="指定部署にだけ報告！";status(names.map(emoji).join(" "));out.tiles.forEach(x=>{const n=x.label.split(" ")[0];convert(x,emoji(n)||"👥",n+(x.active?" ✓":""));});convert(at("send"),"📤✓");break;}
@@ -149,10 +149,10 @@ export function visualView(id,v){
  case "line-stop":{
  visual();out.title=v.ready?"今だ！緊急停止！":v.status.includes("停止済")?"停止確認！":"異常時だけ停止！";status(v.ready?"⚠️🔴":v.status.includes("停止済")?"✓":v.status==="正常運転"?"🟢":"➡️");convert(at("line"),v.ready?"line-fault":v.status.includes("停止済")?"line-stopped":"line-running");convert(at("stop"),"emergency-button","緊急停止");at("stop").cue=v.ready;break;}
  case "tea-permit":{
- visual();out.title="勧められたら飲め！";status(v.status.includes("お飲み")?"👔🫴🍵":v.status.includes("熱い")?"👔♨️":v.status.includes("資料")?"👔📄":"👔💬");convert(at("cup"),"🍵");break;}
+ visual();out.title=v.ready?"今だ、お茶を飲め！":"まだ飲むな！";status(v.ready?"host-invite":"manager-neutral",v.ready?"どうぞお飲みください":v.status.replace(/^先方：「|」$/g,""));convert(at("cup"),"tea-tray",v.ready?"飲む":"");at("cup").cue=v.ready;break;}
  case "sit-permit":{
  // Required count must remain explicit; do not silently make it a guess.
- const need=matchNumber(v.hint)[0];const count=matchNumber(v.status)[0];visual();out.title=Number(count)>Number(need)?"今だ、椅子に座れ！":"指定回数まで遠慮！";status(Number(count)>Number(need)?"🪑 ✓":"🙇",Math.min(Number(count)-1,Number(need))+" / "+need);convert(at("chair"),"🪑");convert(at("defer"),"🙇");break;}
+ const need=matchNumber(v.hint)[0];const count=matchNumber(v.status)[0];visual();out.title=Number(count)>Number(need)?"今だ、椅子に座れ！":"指定回数まで遠慮！";status(v.ready?"host-invite":"manager-neutral",Math.min(Number(count)-1,Number(need))+" / "+need+" 回");convert(at("chair"),"guest-chair","着席");convert(at("defer"),"bow-guest","いえいえ");at("chair").cue=v.ready;at("defer").cue=!v.ready;break;}
 
  }
  if(!out.visual)applyScene(id,v,out);
