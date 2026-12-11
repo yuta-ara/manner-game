@@ -1,7 +1,7 @@
 import {normalizeProgress,updateProgress,progressSummary,recordClearTime} from "./progress.js";
 import {characterArt} from "./effects/characters.js";
-import {games,categoryLabels} from "./registry.js?v=0.17";
-import {createEngine} from "./engine.js?v=0.17";import {verdictArt} from "./effects.js?v=0.17";import {audio} from "./audio/mixer.js?v=0.17";
+import {games,categoryLabels} from "./registry.js?v=0.18";
+import {createEngine} from "./engine.js?v=0.18";import {verdictArt} from "./effects.js?v=0.18";import {audio} from "./audio/mixer.js?v=0.18";
 const $=id=>document.getElementById(id),root=$("stage"),pages=["menu","catalog","training","play","result","records","settings"];let origin="menu",current="menu",filter="all",warn=0,gameNow=null,roundSerial=0;
 const read=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))??def}catch{return def}};const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 function show(id){current=id;for(const k of pages)$(k).hidden=k!==id;$("home").hidden=id==="menu";$("feedback").hidden=true;document.body.dataset.screen=id;window.scrollTo(0,0);if(id!=="play"){gameNow=null;audio.leave();audio.music(id==="result"?"pass":id==="catalog"?"select":"home");}}
