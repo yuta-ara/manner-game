@@ -47,7 +47,7 @@ export function visualView(id,v){
  case "meeting-meeting":{
  visual();out.title="全員○の時刻を選べ！";status("○　×");out.tiles.forEach(x=>{const parts=x.label.split("\n");convert(x,emoji(parts[0])||"🧑",parts[1]);});out.actions.forEach(x=>convert(x,"🕘",x.label));break;}
  case "resignation-route":{
- visual();out.title="上司を避けて人事へ！";status("🧑　➜　🏢");out.tiles.forEach(x=>convert(x,x.label==="人事"?"🏢":emoji(x.label)||"·"));break;}
+ visual();out.title="上司を避けて人事へ！";status("office-exit","退職届を届けろ");out.tiles.forEach(x=>{convert(x,x.active?"employee-walk":x.label==="人事"?"office-exit":x.label==="上司"?"manager-angry":"floor-path");x.mazeCell=true;});break;}
  case "infinite-kpi":{
  visual();out.title="2つの目標に人員配分！";status("👥",matchNumber(v.status).at(-1));for(const [k,g] of [["q","🔍"],["d","🚚"],["left","👥"]])convert(at(k),g,matchNumber(at(k).label).join("/"));convert(at("plusq"),"🔍＋");convert(at("plusd"),"🚚＋");break;}
  case "budget-burn":{
@@ -73,7 +73,7 @@ export function visualView(id,v){
  case "evidence":{
  visual();out.title="同じ日時の証拠を出せ！";status("👔❓",matchNumber(v.status).map((n,i)=>n+(i===0?"日":"時")).join(" "));out.tiles.forEach(x=>convert(x,"📄",x.label.split("\n")[0]));convert(at("desk"),"📥");break;}
  case "inbox-priority":{
- visual();out.title="偉い順に依頼を処理！";status("👑 ➜ 🧑",matchNumber(v.status).join("/"));out.tiles.forEach(x=>{const role=x.label.split(" ")[0];convert(x,emoji(role)||"👔",role+(x.active?" ✓":""));});break;}
+ visual();out.title="偉い順に依頼を処理！";status("👑 ➜ 🧑",matchNumber(v.status).join("/"));out.tiles.forEach(x=>{const role=x.label.split(" ")[0];convert(x,x.active?"manager-happy":"manager-neutral",role+(x.active?" ✓":""));x.inbox=true;});break;}
  case "executive-stand":{
  visual();out.title="役員が来たら立て！";const h=at("hall");const role=h.label.split("　")[0];status(role==="廊下"?"🚪":emoji(role)||"👔",role==="廊下"?"":role);convert(h,role==="廊下"?"🚪":emoji(role)||"👔",role==="廊下"?"":role);convert(at("me"),at("me").label.includes("起立")?"🧍":"🪑");convert(at("stand"),at("stand").label==="座る"?"🪑":"🧍");break;}
  case "report-chain":{
@@ -93,7 +93,7 @@ export function visualView(id,v){
  case "flattery":{
  visual();out.title="全員の機嫌を満タンに！";status("👏　→　😊","褒めすぎ厳禁");out.tiles.forEach(x=>{const [done,need]=matchNumber(x.label).map(Number);convert(x,done===need?"manager-happy":done?"manager-neutral":"manager-angry",x.label.split("\n")[0]+"　"+done+"/"+need);x.mood=true;});break;}
  case "faction-support":{
- visual();out.title="上昇中の派閥を選べ！";status(v.status.includes("発表！")?"📢":"📈");out.tiles.forEach((x,i)=>convert(x,i===0?"💼":"🏭",matchNumber(x.label)[0]+"%"));out.actions.forEach((x,i)=>convert(x,i===0?"💼":"🏭"));break;}
+ visual();out.title="伸びる派閥へ寝返れ！";status(v.status.includes("発表！")?"📢":"📈",v.ready?"発表前に決断":"様子を見ろ");out.tiles.forEach((x,i)=>{convert(x,i===0?"💼":"🏭",matchNumber(x.label)[0]+"%");x.chart=true;});out.actions.forEach((x,i)=>convert(x,i===0?"💼":"🏭",i===0?"営業派へ":"製造派へ"));break;}
  case "rumor-source":{
  visual();out.title="最初の発信者を選べ！";status("🕘　✉️");out.tiles.forEach(x=>convert(x,"",x.label));out.actions.forEach(x=>convert(x,"👤",x.label));break;}
  case "promotion-balance":{
