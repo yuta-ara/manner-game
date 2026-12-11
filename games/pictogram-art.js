@@ -5,7 +5,23 @@ const path=(d,fill,stroke="#172b3b",width=3)=>'<path d="'+d+'" fill="'+fill+'" s
 const rect=(x,y,w,h,fill,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
 const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
 const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
-const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const art={
+const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const road=(cost)=>path("M7 94L32 6H68L93 94Z","#4b5e65")+path("M16 94L36 6M84 94L64 6","none","#dce6cc",3)+path("M50 10V26M50 40V56M50 70V88","none","#f9e2a3",3)+(cost===1?"":cost===2?rect(34,32,32,30,"#d6a260")+rect(35,66,30,25,"#bc7773"):path("M20 43L29 18L38 43Z","#f4ab50")+path("M60 67L70 40L80 67Z","#f4ab50")+rect(23,45,54,9,"#f0d8a2"));
+const art={
+ "road-clear":road(1),"road-traffic":road(2),"road-work":road(3),
+ "commuter":manager("neutral"),
+ "report-chart":rect(9,11,82,77,"#fcf2dc")+path("M19 73H82M19 73V21","none","#607582",3)+rect(27,47,12,26,"#76a8c1",1)+rect(47,36,12,37,"#82bb92",1)+rect(67,25,12,48,"#dfab58",1),
+ "report-numbers":rect(9,11,82,77,"#fcf2dc")+path("M20 30H80M20 50H80M20 70H80M48 19V79","none","#7b969c",3)+path("M28 24H38M58 44H70M28 64H38","none","#375261",4),
+ "report-comment":rect(9,11,82,77,"#fcf2dc")+path("M20 27H80M20 41H75M20 55H80M20 69H60","none","#718b93",4),
+ "report-heading":rect(9,11,82,77,"#fcf2dc")+rect(19,20,62,17,"#45708d",2)+path("M20 54H80M20 69H70","none","#718b93",4),
+ "steel-part":path("M12 32L45 12L88 32V68L55 88L12 68Z","#aebdc7")+path("M12 32L55 51L88 32M55 51V88","none","#657987",4)+circle(48,34,10,"#263d50"),
+ "caliper":path("M12 14H24V47H42V34H54V47H88V59H24V87H12Z","#c8d6db")+path("M32 47V54M45 47V54M58 47V54M71 47V54","none","#304657",3),
+ "reject-bin":rect(17,32,66,52,"#bd6863")+path("M12 30H88M39 15H61V30M39 45L61 68M61 45L39 68","none","#f9e6cf",5),
+ "shipping-truck":rect(8,29,53,45,"#d4ddd5")+path("M61 44H76L91 60V74H61Z","#81ae92")+circle(27,77,11,"#233745")+circle(75,77,11,"#233745"),
+ "stapler":path("M12 60L76 46Q90 44 88 56L24 73Z","#7e929f")+path("M9 78H92V89H9Z","#d2dce0")+path("M15 52L76 36Q88 34 87 46L24 63Z","#d6ab5e"),
+ "line-running":rect(5,56,90,24,"#9daeb1")+rect(13,31,22,24,"#d2a56d")+rect(47,31,22,24,"#d2a56d")+circle(21,69,6,"#3d5360")+circle(50,69,6,"#3d5360")+circle(79,69,6,"#3d5360")+circle(82,20,9,"#7dcf9a"),
+ "line-fault":rect(5,56,90,24,"#9daeb1")+path("M10 55L30 24L47 55Z","#e78a5e")+path("M55 26L79 48M79 26L55 48","none","#f2bd57",6)+circle(82,20,9,"#e56a60"),
+ "line-stopped":rect(5,56,90,24,"#9daeb1")+rect(17,28,64,27,"#527d72")+path("M34 42L45 49L66 33","none","#d2efd7",6),
+ "emergency-button":circle(50,57,41,"#d6ba67")+circle(50,49,30,"#a13f3e")+circle(50,42,25,"#e36d5c")+path("M33 42H67","none","#fff2d9",6),
  "manager-angry":manager("angry"),"manager-neutral":manager("neutral"),"manager-happy":manager("happy"),
  "✉️":rect(7,22,86,57,"#eee5ca")+path("M9 24L50 57L91 24M9 77L36 53M91 77L64 53","none","#7a939f",4),
  "📬":rect(12,30,76,55,"#a7d0b3")+path("M12 34Q12 14 35 14H65Q88 14 88 34V43H12Z","#5b9f83")+path("M34 46L46 60L68 35","none","#fff6d9",7),

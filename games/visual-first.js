@@ -37,7 +37,7 @@ export function visualView(id,v){
  case "mail-phone":{
  visual();const p=at("mail").progress||0,unsent=v.status==="未送信",delivered=v.ready;out.title=unsent?"まずメール送信！":delivered?"今だ！電話で確認！":"到着を待て！";status(delivered?"✓":unsent?"✉️":"➜",v.series.done+"/"+v.series.total+" 件");convert(at("mail"),delivered?"📬":"✉️",delivered?"着信！":Math.round(p)+"%");convert(at("send"),"✉️","送信");convert(at("phone"),"📞","電話");at("send").cue=unsent;at("phone").cue=delivered;break;}
  case "quality-inspection":{
- visual();out.title="規格外を選んで✓！";status("📏",matchNumber(v.status).join("–")+" mm");out.tiles.forEach(x=>convert(x,"📦",x.label.split("\n").at(-1)));convert(at("ship"),"✓");break;}
+ visual();out.title="不良品をはじけ！";status("caliper",matchNumber(v.status).join("–")+" mm");out.tiles.forEach(x=>{convert(x,x.active?"reject-bin":"steel-part",x.label.split("\n").at(-1));});convert(at("ship"),"shipping-truck","出荷");break;}
  case "efficient-worker":{
  visual();out.title="緑で100%に調整！";status(v.ready?"🟢　📦":"🟡　⏳");convert(at("progress"),"💻",matchNumber(at("progress").label)[0]+"%");convert(at("deadline"),"⏱️",matchNumber(at("deadline").label)[0]+"s");convert(at("work"),"👆",at("work").label.includes("作業中")?"▶":"");break;}
  case "knock":{
@@ -87,7 +87,7 @@ export function visualView(id,v){
  case "one-person":{
  visual();out.title="合図と同じ絵を押せ！";status({"着信中":"📞","来客到着":"👋","メール受信":"✉️","待機中":"⏳"}[v.status]||"⏳");convert(at("desk"),"📋",matchNumber(at("desk").label).join("/"));out.actions.forEach(x=>convert(x,x.label==="返信"?"✉️":emoji(x.label)||"👋"));break;}
  case "commute":{
- visual();out.title="短い道で会社へ！";status("⏱️",matchNumber(v.status)[0]+"分");out.tiles.forEach((x,i)=>convert(x,["↖️","⬆️","↗️"][i],matchNumber(x.label)[0]+"分"));convert(at("route"),"🏢",matchNumber(at("route").label)[0]);break;}
+ visual();out.title="近道を走って出社！";status("⏱️",matchNumber(v.status)[0]+"分");out.tiles.forEach((x,i)=>{const cost=Number(matchNumber(x.label)[0]);convert(x,["road-clear","road-traffic","road-work"][cost-1],cost+"分");x.road=true;});convert(at("route"),"commuter","あと"+matchNumber(at("route").label)[0]+"区間");break;}
  case "transcription":{
  visual();out.title="同じ番号を選べ！";status("📄",matchNumber(v.status).join(""));convert(at("ledger"),"📄",at("ledger").label.replace("伝票番号 ",""));out.actions.forEach(x=>convert(x,"",x.label));break;}
  case "flattery":{
@@ -106,7 +106,7 @@ export function visualView(id,v){
  visual();out.title="指定部署にだけ報告！";status(names.map(emoji).join(" "));out.tiles.forEach(x=>{const n=x.label.split(" ")[0];convert(x,emoji(n)||"👥",n+(x.active?" ✓":""));});convert(at("send"),"📤✓");break;}
  case "monthly-report":{
  const names=out.tiles.map(x=>x.label.replace(/^(✓ |空欄 )/,""));if(names.some(n=>!emoji(n))||out.actions.some(x=>!emoji(x.label)))break;
- visual();out.title="同じ絵を枠にはめろ！";status("🧩");out.tiles.forEach((x,i)=>convert(x,emoji(names[i]),x.active?"✓":""));out.actions.forEach(x=>convert(x,emoji(x.label)));break;}
+ visual();out.title="月報の空欄を埋めろ！";status("📄",out.tiles.filter(x=>x.active).length+"/"+out.tiles.length+" 枠");const part={"図表":"report-chart","数値":"report-numbers","コメント":"report-comment","見出し":"report-heading"};out.tiles.forEach((x,i)=>{convert(x,part[names[i]],x.active?"✓":names[i]);x.reportSlot=true;});out.actions.forEach(x=>convert(x,part[x.label],x.label));break;}
  case "pass-work":{
  const names=out.tiles.map(x=>x.label.split(" ")[0]);if(names.some(n=>!emoji(n))||out.actions.some(x=>!emoji(x.label.split(" ")[0])))break;
  visual();out.title="空いている担当へ！";status("📄　➜　👤");out.tiles.forEach((x,i)=>convert(x,emoji(names[i]),x.active?"✓":"○"));out.actions.forEach(x=>convert(x,emoji(x.label.split(" ")[0])+"📄"));break;}
@@ -147,7 +147,7 @@ export function visualView(id,v){
  case "kaizen-budget":{
  visual();out.title="予算内で最大の時間削減！";status("💴",matchNumber(v.status)[0]+"万");out.tiles.forEach(x=>{const n=matchNumber(x.label);convert(x,"🛠️","💴"+n.at(-2)+"万　⏱️−"+n.at(-1)+"h");});break;}
  case "line-stop":{
- visual();out.title="異常時だけ停止！";status(v.status.includes("異常")?"⚠️🔴":v.status==="正常運転"?"🟢":"➡️");convert(at("line"),v.status.includes("異常")?"🏭⚠️":"🏭");convert(at("stop"),"🛑");break;}
+ visual();out.title=v.ready?"今だ！緊急停止！":v.status.includes("停止済")?"停止確認！":"異常時だけ停止！";status(v.ready?"⚠️🔴":v.status.includes("停止済")?"✓":v.status==="正常運転"?"🟢":"➡️");convert(at("line"),v.ready?"line-fault":v.status.includes("停止済")?"line-stopped":"line-running");convert(at("stop"),"emergency-button","緊急停止");at("stop").cue=v.ready;break;}
  case "tea-permit":{
  visual();out.title="勧められたら飲め！";status(v.status.includes("お飲み")?"👔🫴🍵":v.status.includes("熱い")?"👔♨️":v.status.includes("資料")?"👔📄":"👔💬");convert(at("cup"),"🍵");break;}
  case "sit-permit":{

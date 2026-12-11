@@ -170,3 +170,40 @@ html.reduced #stage .mg .mg-restock,html.reduced #stage .mg .arcade-bow-cue{anim
 
 #stage .xt .arcade-mood:before{top:auto;width:auto;z-index:1}
 #stage .xt .arcade-slot:before{inset:auto 5px 4px 5px;height:4px;width:auto;z-index:1;border-radius:4px;background:linear-gradient(to right,#f8d88d var(--progress),#233445 var(--progress))}
+
+/* Physical playfields, not separate answer cards. */
+#stage .xt[data-game=staple] {position:relative}
+#stage .xt[data-game=staple] .xt-scene{height:196px;position:relative;background:#4d5e66;border:1px solid #afbec0;border-radius:12px}
+#stage .xt[data-game=staple] .xt-scene [data-xid=paper]{height:100%;border:0;background:transparent;box-shadow:none}
+#stage .xt[data-game=staple] .xt-scene .xt-object{width:145px;height:140px}
+#stage .xt[data-game=staple] .xt-scene .xt-label{font-size:20px;color:#f7e6b7}
+#stage .xt[data-game=staple] .xt-actions{position:absolute;left:27px;right:27px;bottom:16px;height:164px;display:grid;grid-template-columns:repeat(2,52px);grid-template-rows:repeat(2,52px);justify-content:space-between;align-content:space-between;pointer-events:none}
+#stage .xt[data-game=staple] .xt-actions .vf-tile{pointer-events:auto;min-height:52px;width:52px;background:#243e51e8;border:2px dashed #f4d58b;padding:2px}
+#stage .xt[data-game=staple] .xt-actions [data-xid=c2]{grid-column:2;grid-row:2}
+#stage .xt[data-game=staple] .xt-actions [data-xid=c3]{grid-column:1;grid-row:2}
+#stage .xt[data-game=staple] .xt-actions .vf-glyph{width:37px;height:37px}
+#stage .xt[data-game=commute] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr));background:#405b46;padding:5px;gap:4px;border-radius:10px}
+#stage .xt[data-game=commute] .xt-scene .road-tile{grid-column:auto;min-height:116px;background:#253c43;padding:3px}
+#stage .xt[data-game=commute] .road-tile .vf-glyph{width:100%;height:76px}
+#stage .xt[data-game=commute] .xt-actions [data-xid=route]{background:#50614b;min-height:78px}
+#stage .xt[data-game=monthly-report] .xt-scene{grid-template-columns:repeat(2,minmax(0,1fr));background:#fff2d7;border:6px solid #bdc0b1;padding:7px;border-radius:4px;box-shadow:4px 5px 0 #091c2866}
+#stage .xt[data-game=monthly-report] .report-slot:first-child{grid-column:1/-1}
+#stage .xt[data-game=monthly-report] .report-slot{color:#263b45!important;min-height:64px;background:#e8e3cb!important;border:2px dashed #87999a!important;box-shadow:none!important}
+#stage .xt[data-game=monthly-report] .report-slot:not(.active) .vf-glyph{opacity:.35}
+#stage .xt[data-game=monthly-report] .report-slot.active{background:#d2e5cc!important;border-style:solid!important}
+#stage .xt[data-game=monthly-report] .xt-actions .vf-tile{min-height:60px}
+#stage .xt[data-game=monthly-report] .xt-actions .vf-caption,#stage .xt[data-game=monthly-report] .report-slot .vf-caption{font-size:13px}
+#stage .xt[data-game=line-stop] .xt-scene .vf-glyph{width:min(100%,180px);height:110px}
+#stage .xt[data-game=line-stop] .xt-actions .vf-glyph{width:76px;height:76px}
+#stage .xt[data-game=line-stop] .xt-actions .vf-tile{background:#65433f;border:2px solid #f0cb76}
+#stage .xt[data-game=quality-inspection] .xt-scene .vf-tile.active{background:#e0b2a3}
+#stage .xt[data-game=target-goal] [data-xid=value]{min-height:112px;padding-bottom:27px}
+@media(max-height:650px){
+ #stage .xt[data-game=staple] .xt-scene{height:168px}
+ #stage .xt[data-game=staple] .xt-actions{height:140px;bottom:14px}
+ #stage .xt[data-game=staple] .xt-scene .xt-object{width:120px;height:108px}
+ #stage .xt[data-game=commute] .xt-scene .road-tile{min-height:92px}
+ #stage .xt[data-game=commute] .road-tile .vf-glyph{height:54px}
+ #stage .xt[data-game=monthly-report] .xt-actions .vf-tile{min-height:48px}
+ #stage .xt[data-game=monthly-report] .report-slot{min-height:52px}
+}
