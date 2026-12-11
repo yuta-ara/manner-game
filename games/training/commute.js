@@ -1,9 +1,10 @@
 import {makeGame,mix,int,pick,shuffle,clamp,ok,fail,tile,view,press,drag,direction,comments} from "../expansion-common.js?v=0.12";
 import {tap,move,swipe,hold,plan,all,by,label,number,ints,choose,cellName,subset} from "./helpers.js";
-export default makeGame({id:"commute",name:"始業1分前",category:"labor",operation:"route",icon:"→",description:"障害物の少ない通勤経路を走る",sounds:["foot","tick","door"],comments:comments("あと1分で始業です。|道路工事は予想できなかったね。|安全運転で来てください。|信号無視は駄目だよ。|余裕を持って出よう。|時間ギリギリだね。|駐車場が満車です。|近道にも障害がある。|急いでも安全第一。|遅刻の連絡は早めに。"),
-init(l,r){const n=l<5?3:4,segments=Array.from({length:n},()=>shuffle(r,[1,2,3]));return {seconds:mix(9.4,6.8,l),segments,index:0,cost:0,budget:n+1,lane:1};},
-view(s){return view("遅刻するな！","残り時間 "+(s.budget-s.cost)+"分",s.segments[s.index]?.map((x,i)=>tile("p"+i,["左道","中央","右道"][i]+"\n"+x+"分","tap"))||[],[tile("route","会社まで "+(s.segments.length-s.index)+"区間","drag",{progress:100*s.index/s.segments.length,pos:s.lane*50})],{hint:"道をタップ、または自分を道へ動かす"});},
-step(s,t,a){const i=drag(a,"route")?(/^p[0-2]$/.test(a.to||"")?number(a.to):a.dx<-20?0:a.dx>20?2:1):a?.type==="tap"?number(a.id):-1;const v=s.segments[s.index]?.[i];if(!v)return;s.lane=i;s.cost+=v;if(s.cost>s.budget)return fail(s,"始業時間に間に合わない。");if(++s.index===s.segments.length)ok(s,"始業前に到着。");},
-solve(s){return plan(s.segments.map(row=>tap("p"+row.indexOf(1))),.6,.9);},
-observe(v){const p=[...v.tiles].sort((a,b)=>number(a.label)-number(b.label))[0];return p?tap(p.id):null;}
+export default makeGame({id:"commute",name:"始業1分前",category:"labor",operation:"route",icon:"→",description:"車線変更の時間と先の渋滞を考え、始業に間に合わせる",sounds:["foot","tick","door"],comments:comments("あと1分で始業です。|道路工事は予想できなかったね。|安全運転で来てください。|信号無視は駄目だよ。|余裕を持って出よう。|時間ギリギリだね。|駐車場が満車です。|近道にも障害がある。|急いでも安全第一。|遅刻の連絡は早めに。"),
+init(l,r){const n=l<5?3:4,segments=Array.from({length:n},()=>shuffle(r,[1,2,3]));const minimum=bestRoute(segments,1).cost;return {seconds:mix(9.8,9.2,l),segments,index:0,cost:0,budget:minimum+(l<5?1:0),lane:1};},
+view(s){const remaining=s.segments.slice(s.index);return view("先を読んで出社せよ！","残り "+(s.budget-s.cost)+"分／現在 "+["左","中央","右"][s.lane],remaining[0]?.map((x,i)=>tile("p"+i,["左道","中央","右道"][i]+"\n"+x+"分＋移動"+Math.abs(i-s.lane),"tap",{roadCost:x,switchCost:Math.abs(i-s.lane),active:i===s.lane}))||[],[tile("route","会社まで "+remaining.length+"区間","drag",{progress:100*s.index/s.segments.length,pos:s.lane*50})],{hint:"先の道路も見て経路を選ぶ。車線移動は1分ずつ",forecast:remaining.slice(1),lane:s.lane,budget:s.budget-s.cost,roadRow:remaining[0]||[]});},
+step(s,t,a){const i=drag(a,"route")?(/^p[0-2]$/.test(a.to||"")?number(a.to):a.dx<-20?0:a.dx>20?2:1):a?.type==="tap"?number(a.id):-1;const v=s.segments[s.index]?.[i];if(!v)return;s.cost+=v+Math.abs(i-s.lane);s.lane=i;if(s.cost>s.budget)return fail(s,"車線移動の時間も含めると遅刻。");if(++s.index===s.segments.length)ok(s,"始業まで"+(s.budget-s.cost)+"分。ギリギリセーフ。");},
+solve(s){return plan(bestRoute(s.segments.slice(s.index),s.lane).lanes.map(i=>tap("p"+i)),.9,1.15);},
+observe(v){if(!v.roadRow.length)return null;const route=bestRoute([v.roadRow,...v.forecast],v.lane);return tap("p"+route.lanes[0]);}
 });
+function bestRoute(rows,lane){if(!rows.length)return {cost:0,lanes:[]};let best={cost:Infinity,lanes:[]};for(let i=0;i<3;i++){const rest=bestRoute(rows.slice(1),i),cost=rows[0][i]+Math.abs(i-lane)+rest.cost;if(cost<best.cost)best={cost,lanes:[i,...rest.lanes]};}return best;}

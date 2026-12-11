@@ -85,9 +85,9 @@ export function visualView(id,v){
  case "wage-gap":{
  visual();out.title="記録が短い日を選べ！";status("⏱️　→　📄");out.tiles.forEach(x=>convert(x,"📅",x.label));break;}
  case "one-person":{
- visual();out.title="一人で全部さばけ！";status({"着信中":"phone-ring","来客到着":"visitor-door","メール受信":"mail-in","待機中":"⏳"}[v.status],v.status);convert(at("desk"),v.ready?"manager-angry":"manager-neutral",matchNumber(at("desk").label).join("/"));out.actions.forEach((x,i)=>{convert(x,["phone-ring","visitor-door","mail-in"][i],x.label);x.deskProp=true;x.cue=v.ready&&["着信中","来客到着","メール受信"][i]===v.status;});break;}
+ visual();out.title="締切前に全部さばけ！";status(v.actions.some(x=>x.busy)?"⏳":"📋",v.status);convert(at("desk"),v.actions.some(x=>x.pending)?"manager-angry":"manager-neutral",matchNumber(at("desk").label).join("/")+" 件");out.actions.forEach((x,i)=>{convert(x,["phone-ring","visitor-door","mail-in"][i],x.label);x.deskProp=true;x.cue=false;x.queueJob=true;});break;}
  case "commute":{
- visual();out.title="近道を走って出社！";status("⏱️",matchNumber(v.status)[0]+"分");out.tiles.forEach((x,i)=>{const cost=Number(matchNumber(x.label)[0]);convert(x,["road-clear","road-traffic","road-work"][cost-1],cost+"分");x.road=true;});convert(at("route"),"commuter","あと"+matchNumber(at("route").label)[0]+"区間");break;}
+ visual();out.title="先を読んで出社せよ！";status("⏱️",v.budget+"分　現在"+["左","中央","右"][v.lane]);out.tiles.forEach((x,i)=>{const cost=x.roadCost;convert(x,["road-clear","road-traffic","road-work"][cost-1],cost+"分"+(x.switchCost?"＋移動"+x.switchCost:""));x.road=true;});convert(at("route"),"commuter","あと"+matchNumber(at("route").label)[0]+"区間");break;}
  case "transcription":{
  visual();out.title="同じ番号を選べ！";status("📄",matchNumber(v.status).join(""));convert(at("ledger"),"📄",at("ledger").label.replace("伝票番号 ",""));out.actions.forEach(x=>convert(x,"",x.label));break;}
  case "flattery":{
@@ -145,7 +145,7 @@ export function visualView(id,v){
  case "inventory":{
  visual();out.title="帳簿と違う棚を探せ！";status("paper-stack","現物 ≠ 帳簿");out.tiles.forEach(x=>{const l=x.label.split("\n");convert(x,"stock-shelf-"+(l[1].match(/●/g)||[]).length,l[0]+"　帳簿 "+l[2].replace("帳簿 ",""));});break;}
  case "kaizen-budget":{
- visual();out.title="予算内で最大の時間削減！";status("💴",matchNumber(v.status)[0]+"万");out.tiles.forEach(x=>{const n=matchNumber(x.label);convert(x,"🛠️","💴"+n.at(-2)+"万　⏱️−"+n.at(-1)+"h");});break;}
+ visual();out.title="予算内で改善を組め！";const [budget,used,benefit,goal]=matchNumber(v.status);status("💴",used+"/"+budget+"万　"+benefit+"/"+goal+"h");out.tiles.forEach((x,i)=>{const n=matchNumber(x.label);convert(x,["line-running","caliper","jam-tool","pc-frozen"][i],x.label.split("\n")[0]+"\n"+n.at(-2)+"万 → "+n.at(-1)+"h");x.kaizen=true;});convert(at("submit"),"file-done","実行");break;}
  case "line-stop":{
  visual();out.title=v.ready?"今だ！緊急停止！":v.status.includes("停止済")?"停止確認！":"異常時だけ停止！";status(v.ready?"⚠️🔴":v.status.includes("停止済")?"✓":v.status==="正常運転"?"🟢":"➡️");convert(at("line"),v.ready?"line-fault":v.status.includes("停止済")?"line-stopped":"line-running");convert(at("stop"),"emergency-button","緊急停止");at("stop").cue=v.ready;break;}
  case "tea-permit":{
