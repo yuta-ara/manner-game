@@ -35,7 +35,7 @@ export function visualView(id,v){
  case "jargon":{
  visual();out.title="用語に絵を重ねろ！";status("🧩");out.tiles.forEach(x=>convert(x,"",x.label));out.actions.forEach(x=>convert(x,emoji(x.label)||"🧩"));break;}
  case "mail-phone":{
- visual();out.title="メール→電話！";const p=at("mail").progress||0;status(p>=100?"📬　✓":p>0?"✉️　➜　📬":"✉️");convert(at("mail"),p>=100?"📬":"✉️",Math.round(p)+"%");convert(at("send"),"✉️➡️");convert(at("phone"),"📞");break;}
+ visual();const p=at("mail").progress||0,unsent=v.status==="未送信",delivered=v.ready;out.title=unsent?"まずメール送信！":delivered?"今だ！電話で確認！":"到着を待て！";status(delivered?"✓":unsent?"✉️":"➜",v.series.done+"/"+v.series.total+" 件");convert(at("mail"),delivered?"📬":"✉️",delivered?"着信！":Math.round(p)+"%");convert(at("send"),"✉️","送信");convert(at("phone"),"📞","電話");at("send").cue=unsent;at("phone").cue=delivered;break;}
  case "quality-inspection":{
  visual();out.title="規格外を選んで✓！";status("📏",matchNumber(v.status).join("–")+" mm");out.tiles.forEach(x=>convert(x,"📦",x.label.split("\n").at(-1)));convert(at("ship"),"✓");break;}
  case "efficient-worker":{
@@ -91,7 +91,7 @@ export function visualView(id,v){
  case "transcription":{
  visual();out.title="同じ番号を選べ！";status("📄",matchNumber(v.status).join(""));convert(at("ledger"),"📄",at("ledger").label.replace("伝票番号 ",""));out.actions.forEach(x=>convert(x,"",x.label));break;}
  case "flattery":{
- visual();out.title="全員の機嫌を満タンに！";status("👏　→　😊");out.tiles.forEach(x=>convert(x,x.active?"😊":"😠",matchNumber(x.label).join("/")));break;}
+ visual();out.title="全員の機嫌を満タンに！";status("👏　→　😊","褒めすぎ厳禁");out.tiles.forEach(x=>{const [done,need]=matchNumber(x.label).map(Number);convert(x,done===need?"manager-happy":done?"manager-neutral":"manager-angry",x.label.split("\n")[0]+"　"+done+"/"+need);x.mood=true;});break;}
  case "faction-support":{
  visual();out.title="上昇中の派閥を選べ！";status(v.status.includes("発表！")?"📢":"📈");out.tiles.forEach((x,i)=>convert(x,i===0?"💼":"🏭",matchNumber(x.label)[0]+"%"));out.actions.forEach((x,i)=>convert(x,i===0?"💼":"🏭"));break;}
  case "rumor-source":{
@@ -100,7 +100,7 @@ export function visualView(id,v){
  visual();out.title="2つの目標を満たせ！";status("💼 "+matchNumber(v.status)[0]+"　👏 "+matchNumber(v.status)[1]);convert(at("work"),"💼",matchNumber(at("work").label)[0]);convert(at("flatter"),"👏",matchNumber(at("flatter").label)[0]);convert(at("w"),"💼＋");convert(at("f"),"👏＋");break;}
  case "transfer-roulette":{
  const want=v.status.replace("希望：",""),cur=at("roulette").label;if(!emoji(want)||!emoji(cur))break;
- visual();out.title="同じ部署で止めろ！";status(emoji(want),want);convert(at("roulette"),emoji(cur),cur);convert(at("stop"),"✋");break;}
+ visual();out.title="同じ部署で止めろ！";status(emoji(want),"希望："+want);const next=v.hint.split("次：").at(-1);convert(at("roulette"),emoji(cur),cur+"\n次："+next);at("roulette").slot=true;convert(at("stop"),"✋","辞令確定");break;}
  case "notify-all":{
  const names=v.status.replace("対象：","").split("・");if(names.some(n=>!emoji(n)))break;
  visual();out.title="指定部署にだけ報告！";status(names.map(emoji).join(" "));out.tiles.forEach(x=>{const n=x.label.split(" ")[0];convert(x,emoji(n)||"👥",n+(x.active?" ✓":""));});convert(at("send"),"📤✓");break;}

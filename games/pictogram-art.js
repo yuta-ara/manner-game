@@ -5,7 +5,10 @@ const path=(d,fill,stroke="#172b3b",width=3)=>'<path d="'+d+'" fill="'+fill+'" s
 const rect=(x,y,w,h,fill,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
 const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
 const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
-const art={
+const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const art={
+ "manager-angry":manager("angry"),"manager-neutral":manager("neutral"),"manager-happy":manager("happy"),
+ "✉️":rect(7,22,86,57,"#eee5ca")+path("M9 24L50 57L91 24M9 77L36 53M91 77L64 53","none","#7a939f",4),
+ "📬":rect(12,30,76,55,"#a7d0b3")+path("M12 34Q12 14 35 14H65Q88 14 88 34V43H12Z","#5b9f83")+path("M34 46L46 60L68 35","none","#fff6d9",7),
  "📄":path("M22 8H63L79 24V87H22Z","#fff4db")+path("M63 8V24H79M32 39H68M32 50H68M32 61H61M32 72H55","none","#607f8a",3),
  "📁":path("M9 24H40L48 35H91V81H9Z","#df9b38")+path("M9 39H93L84 85H9Z","#ffd87c"),
  "📥":path("M12 48H31L38 66H62L69 48H88V85H12Z","#c4d9de")+path("M50 11V48M35 34L50 49 65 34","none","#e4b347",9),
