@@ -25,3 +25,15 @@ test("visual mappings preserve ids, gestures, selection and source views",()=>{
  }
  assert.ok(mapped>0&&views>0);assert.equal(fallback,0,"every sampled modular view must have an explicit visual mapping");console.log("Visual view samples",JSON.stringify({declared:visualGameIds.length,mapped,fallback,views}));
 });
+
+test("decision cues keep signed budgets, karaoke intent and seating transition",()=>{
+ const get=id=>games.find(g=>g.id===id);
+ const budget=get("budget-burn"),b=budget.init(1,seeded(1));
+ b.chosen=b.costs.map((_,i)=>i);const bv=visualView(budget.id,budget.view(b,0));assert.match(bv.statusCaption,/^-/);
+ const karaoke=get("karaoke"),k=karaoke.init(1,seeded(1));
+ assert.match(visualView(karaoke.id,karaoke.view(k,1)).title,/同じ音/);k.hits=k.target;
+ assert.match(visualView(karaoke.id,karaoke.view(k,1)).title,/外せ/);
+ const seat=get("sit-permit"),q=seat.init(1,seeded(1));assert.match(visualView(seat.id,seat.view(q,0)).title,/遠慮/);q.refusals=q.needed;
+ assert.match(visualView(seat.id,seat.view(q,1)).title,/座れ/);
+ const founder=get("founder-order"),f=founder.init(10,seeded(2));const fv=visualView(founder.id,founder.view(f,0));assert.equal(new Set(fv.tiles.map(x=>x.glyph)).size,4);
+});
