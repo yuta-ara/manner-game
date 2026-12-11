@@ -59,6 +59,8 @@ jobs:
       - run: node tests/legacy-browser.mjs
       - run: node tests/training-browser.mjs
         if: matrix.width == 390
+      - run: node tests/tutorial-browser.mjs
+        if: matrix.width == 390
       - run: node tests/audio-browser.mjs
         if: matrix.width == 390
       - uses: actions/upload-artifact@v4
