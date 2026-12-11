@@ -317,3 +317,8 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 #stage .xt[data-game=one-person] .xt-actions{padding:6px;background:#896f53;border:3px solid #b6a17c;border-radius:8px}
 #stage .xt[data-game=one-person] .desk-prop{min-height:80px;background:#344d5c}
 @media(max-height:650px){#stage .xt[data-game=inventory] .xt-scene .vf-tile{min-height:64px}#stage .xt[data-game=inventory] .xt-scene .vf-glyph{width:76px;height:50px}#stage .xt[data-game=reboot] .xt-scene .vf-glyph,#stage .xt[data-game=fax] .xt-scene .vf-glyph{height:82px}#stage .xt[data-game=one-person] .desk-prop{min-height:64px}}
+
+/* Schedule controls align precisely with availability columns, even on 320px. */
+#stage .xt.visual-first[data-game=meeting-meeting] .xt-actions{margin-left:53px;margin-right:11px;gap:0}
+#stage .xt.visual-first[data-game=meeting-meeting] .xt-actions .vf-tile{min-width:44px;min-height:44px;border-radius:6px;padding:3px 1px}
+@media(max-height:650px){#stage .xt.visual-first[data-game=meeting-meeting] .xt-actions{margin-left:51px;margin-right:9px}}
