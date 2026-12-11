@@ -1,0 +1,33 @@
+// Original vector game props, rendered at any phone density. Compound symbols
+// not mapped here retain their full Unicode meaning rather than losing clues.
+const wrap=body=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">'+body+'</svg>';
+const path=(d,fill,stroke="#172b3b",width=3)=>'<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>';
+const rect=(x,y,w,h,fill,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
+const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
+const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
+const art={
+ "📄":path("M22 8H63L79 24V87H22Z","#fff4db")+path("M63 8V24H79M32 39H68M32 50H68M32 61H61M32 72H55","none","#607f8a",3),
+ "📁":path("M9 24H40L48 35H91V81H9Z","#df9b38")+path("M9 39H93L84 85H9Z","#ffd87c"),
+ "📥":path("M12 48H31L38 66H62L69 48H88V85H12Z","#c4d9de")+path("M50 11V48M35 34L50 49 65 34","none","#e4b347",9),
+ "🗑️":rect(26,29,48,56,"#9aaeb7")+path("M19 26H81M39 20V13H61V20M40 38V72M60 38V72","none","#435b67",5),
+ "☕":path("M20 30H72L65 76H29Z","#fff2da")+path("M72 34H80Q97 50 69 62","none","#fff2da",7)+path("M24 34Q45 42 69 34L67 45H26Z","#603922")+path("M12 83H87","none","#b4ccd0",5)+path("M38 23Q25 14 39 5M56 23Q43 14 57 5","none","#dae9e9",3),
+ "🍵":path("M16 31H84L72 75H28Z","#e4e8db")+path("M20 34Q50 49 80 34L76 45H24Z","#78a457")+path("M34 78H66","none","#e4e8db",7)+path("M46 25Q34 17 48 7","none","#d5e5e4",3),
+ "📞":path("M19 15Q30 8 37 20L44 32L33 44Q44 65 59 67L70 56L86 64Q96 73 84 85Q67 97 38 74Q7 48 12 28Z","#83beaf"),
+ "🚪":rect(20,8,61,82,"#a4bec3")+path("M27 14L68 7V86L27 90Z","#c29762")+circle(58,51,4,"#ffe0a0"),
+ "📦":path("M10 32L50 10L90 32V75L50 95L10 75Z","#c99758")+path("M10 32L50 54L90 32M50 54V95M33 19L73 40V58","none","#76513d",4),
+ "💻":rect(15,12,70,57,"#a9bec8")+rect(22,19,56,43,"#243e54",2)+path("M9 72H91L98 86H2Z","#dbe5e6")+path("M32 79H68","none","#8ea5ad",3),
+ "🖨️":rect(24,5,52,38,"#f7ebd4")+rect(10,32,80,43,"#9fb8c3")+rect(24,58,52,32,"#f7ebd4",2)+circle(78,45,4,"#8bd49b"),
+ "🧑":path("M17 88V68Q21 52 50 52Q79 52 83 68V88Z","#507e97")+circle(50,33,23,"#e9bd98")+path("M27 28Q26 5 50 7Q76 7 74 30L63 22L36 28Z","#253846")+path("M40 35H43M57 35H60M43 45Q50 49 57 45","none","#263442",3),
+ "👔":path("M18 15L40 8L50 22L60 8L82 15L91 48L75 55V91H25V55L9 48Z","#466783")+path("M40 8L50 22L60 8L65 29L50 39L35 29Z","#f5f1e7")+path("M50 28L44 40L50 80L56 40Z","#e6ad45"),
+ "💴":rect(7,23,86,55,"#e9e3b8")+circle(50,50,20,"#b6bb88")+path("M40 35L50 48L60 35M39 49H61M39 57H61M50 49V65","none","#51684b",4),
+ "🎯":circle(50,49,40,"#ede6d3")+circle(50,49,30,"#df7867")+circle(50,49,19,"#ede6d3")+circle(50,49,8,"#df7867")+path("M50 49L87 13M72 13H87V28","none","#18344b",5),
+ "🍋":path("M20 60Q11 45 33 25Q54 4 75 20Q93 41 67 68Q43 94 22 77L13 82Z","#ffde53")+path("M65 17Q75 5 91 9Q89 21 74 24Z","#5aaf77")+path("M31 50Q43 30 62 27","none","#fff1a2",5),
+ "🍗":path("M42 53Q13 51 15 28Q18 5 43 13Q68 6 80 29Q87 49 62 59L73 75Q87 69 92 81Q95 92 81 93Q72 98 67 87L51 66Z","#c78343")+path("M26 28L41 22M38 43L56 30M52 45L65 40","none","#81512c",3),
+ "🍬":path("M13 28L32 37L69 37L88 28L80 50L88 73L69 64H32L13 73L21 50Z","#ec8b8b")+rect(31,32,38,36,"#ffd6b7",12)+path("M41 35L59 65M57 35L65 50","none","#e99172",4),
+ "🎁":rect(17,35,66,54,"#c85760")+rect(12,22,76,21,"#e98579")+path("M50 22Q21 24 22 10Q27 0 50 22Q72 0 78 10Q80 24 50 22Z","#f9d271")+path("M43 23H57V89H43Z","#f9d271"),
+ "🛑":path("M32 7H68L93 32V68L68 93H32L7 68V32Z","#d75d5f")+path("M26 50H74","none","#fff1df",10),
+ "🪑":rect(26,8,46,38,"#ca9a66")+path("M23 48H76V63H23Z","#ddb17c")+path("M30 63V90M69 63V90M29 46V63M69 46V63","none","#705039",5),
+ "🍺":rect(23,24,46,64,"#e2a645",4)+path("M69 31H81Q93 31 90 52Q87 68 69 67","none","#e5ece3",6)+path("M23 29Q14 15 27 12Q35 3 47 11Q65 4 72 20L69 31Z","#fff5dd")+path("M35 40V75M48 40V75","none","#ffd680",4),
+ "📸":rect(8,28,84,53,"#a9bfc7")+rect(24,18,25,13,"#829eac")+circle(52,55,22,"#263f54")+circle(52,55,12,"#76afc6")+circle(82,38,4,"#f6df99")
+};
+export function pictogram(glyph){return art[glyph]?wrap(shadow+art[glyph]):null;}
