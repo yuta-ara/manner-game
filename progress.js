@@ -19,3 +19,6 @@ export function updateProgress(raw,id,level,success,combo){
  return {next,best,first,streak};
 }
 export function progressSummary(raw,ids){const s=normalizeProgress(raw),all=ids.map(id=>s.games[id]||{});return {cleared:all.filter(x=>x.bestLevel>0).length,mastered:all.filter(x=>x.bestLevel===10).length,attempts:all.reduce((n,x)=>n+num(x.attempts),0),bestCombo:s.bestCombo};}
+
+// Local per-game/per-level speed records; no fabricated times for older saves.
+export function recordClearTime(raw,id,level,ms){const next=raw&&typeof raw==="object"&&!Array.isArray(raw)?{...raw}:{};if(!/^[a-z0-9-]+$/.test(id)||!Number.isInteger(level)||level<1||level>10||!Number.isFinite(ms)||ms<0||ms>10000)return {next,best:false,previous:null};const key=id+":"+level,previous=Number.isFinite(next[key])&&next[key]>=0?next[key]:null;const best=previous===null||ms<previous;if(best)next[key]=Math.round(ms);return {next,best,previous};}
