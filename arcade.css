@@ -281,3 +281,6 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 }
 @media(prefers-reduced-motion:reduce){#stage .xt[data-game=knock] .xt-pulse .vf-glyph{animation:none}}
 .reduced #stage .xt[data-game=knock] .xt-pulse .vf-glyph{animation:none}
+
+#stage .xt[data-game=gift-direction] [data-xid=box] .xt-object{transform:rotate(var(--gift-turn,var(--object-angle,0deg)));transition:none}
+#stage .xt[data-game=gift-direction] [data-xid=box].grab{opacity:1}
