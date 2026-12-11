@@ -322,3 +322,22 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 #stage .xt.visual-first[data-game=meeting-meeting] .xt-actions{margin-left:53px;margin-right:11px;gap:0}
 #stage .xt.visual-first[data-game=meeting-meeting] .xt-actions .vf-tile{min-width:44px;min-height:44px;border-radius:6px;padding:3px 1px}
 @media(max-height:650px){#stage .xt.visual-first[data-game=meeting-meeting] .xt-actions{margin-left:51px;margin-right:9px}}
+
+/* Gameplay depth: urgent queues, real route preview, budget selection. */
+#stage .xt[data-game=one-person] .xt-actions .queue-job{position:relative;padding-bottom:13px;min-height:84px;opacity:.55}
+#stage .xt[data-game=one-person] .queue-job.job-pending,#stage .xt[data-game=one-person] .queue-job.job-busy{opacity:1}
+#stage .xt[data-game=one-person] .queue-job.job-pending{border-color:#eac36c;background:#435b60}
+#stage .xt[data-game=one-person] .queue-job.job-urgent{border:2px solid #eea08a;background:#68413c}
+#stage .xt[data-game=one-person] .queue-job.job-pending::before,#stage .xt[data-game=one-person] .queue-job.job-busy::before{content:"";position:absolute;left:4px;bottom:4px;height:5px;width:calc((100% - 8px)*var(--job-ratio,1));max-width:calc(100% - 8px);background:#edca80;border-radius:3px}
+#stage .xt[data-game=one-person] .queue-job.job-busy{background:#416b59;border-color:#a8dcb9}
+#stage .xt[data-game=commute] .xt-status{display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+#stage .xt[data-game=commute] .road-forecast{flex:0 0 100%;display:grid;gap:3px;max-width:260px}
+#stage .xt[data-game=commute] .road-forecast-row{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+#stage .xt[data-game=commute] .road-forecast-row span{font-size:13px;color:#203a42;padding:2px;border-radius:4px;background:#d5e7cb}
+#stage .xt[data-game=commute] .road-forecast-row span[data-cost="2"]{background:#efd49a}
+#stage .xt[data-game=commute] .road-forecast-row span[data-cost="3"]{background:#eab1a0}
+#stage .xt[data-game=commute] .road-tile.active{outline:3px solid #f8db7b;outline-offset:-4px}
+#stage .xt[data-game=kaizen-budget] .xt-scene{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage .xt[data-game=kaizen-budget] .kaizen-choice{min-height:76px}
+#stage .xt[data-game=kaizen-budget] .kaizen-choice.active{background:#386951;border-color:#b9e3ba}
+@media(max-height:650px){#stage .xt[data-game=one-person] .xt-actions .queue-job{min-height:65px}#stage .xt[data-game=commute] .road-forecast-row span{font-size:12px;padding:1px}#stage .xt[data-game=kaizen-budget] .kaizen-choice{min-height:61px}}
