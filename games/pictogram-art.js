@@ -6,7 +6,15 @@ const rect=(x,y,w,h,fill,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="
 const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="#172b3b" stroke-width="3"/>';
 const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
 const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const road=(cost)=>path("M7 94L32 6H68L93 94Z","#4b5e65")+path("M16 94L36 6M84 94L64 6","none","#dce6cc",3)+path("M50 10V26M50 40V56M50 70V88","none","#f9e2a3",3)+(cost===1?"":cost===2?rect(34,32,32,30,"#d6a260")+rect(35,66,30,25,"#bc7773"):path("M20 43L29 18L38 43Z","#f4ab50")+path("M60 67L70 40L80 67Z","#f4ab50")+rect(23,45,54,9,"#f0d8a2"));
+const copier=(fault)=>rect(11,29,78,58,"#acbcc6",6)+rect(23,7,53,27,"#e0e6df",3)+rect(18,37,63,18,"#456371",3)+rect(23,60,54,20,"#263b46",3)+circle(77,45,4,"#e8ad5d")+(fault===0?path("M26 65H73","none","#aebcc0",3):fault===1?path("M28 62L47 68L38 75L65 82L73 60Z","#f5db9f","#9e6b46"):rect(28,63,43,14,"#b96f64",2));
 const art={
+"copier-empty":copier(0),"copier-jam":copier(1),"copier-toner":copier(2),
+"paper-stack":rect(18,25,64,61,"#c4d0cf")+rect(13,18,65,61,"#e7e8d6")+rect(9,11,65,61,"#fff4d9")+path("M21 27H61M21 39H61M21 51H51","none","#7f9a9e",3),
+"jam-tool":path("M18 12L44 46L35 63L16 87L28 94L51 66L65 63L90 84L96 71L66 45L59 15L49 12L49 39L42 39L29 12Z","#a5b9c5"),
+"toner-cartridge":rect(11,33,78,35,"#435563")+rect(20,23,60,12,"#758792")+rect(20,65,59,12,"#b8c4c2")+rect(28,39,40,15,"#e2c98a",2),
+"employee-walk":path("M42 57L24 88M55 58L76 88","none","#263f50",10)+path("M32 39L68 39L60 67H40Z","#7194ac")+circle(50,24,15,"#ecc29b")+rect(68,46,23,25,"#e6ca8c",2),
+"office-exit":rect(17,6,66,83,"#b1d1b5",3)+rect(24,12,52,73,"#5d9479",3)+circle(65,50,4,"#f4da9b")+path("M40 48H59M50 39L59 48L50 57","none","#e8f3d7",5),
+"floor-path":path("M9 86H91M9 68H91M9 50H91M28 50V68M70 68V86","none","#a3a89c",2),
  "knocking-hand":path("M21 59L29 38Q36 29 43 36Q50 24 57 33Q65 26 71 37L78 48L72 73L51 90L27 79Z","#e9bd96")+path("M43 36L49 51M57 33L61 49M70 38L70 52","none","#986b57",3)+path("M17 20L27 29M38 10L42 23M65 13L62 25","none","#e7c46e",5),
  "door-closed":rect(13,5,74,88,"#4b626e")+rect(21,11,58,79,"#a77751",1)+rect(27,18,46,26,"#d0a77a",2)+rect(27,53,46,30,"#b98b5e",2)+circle(68,49,4,"#f4cd72"),
  "door-open":rect(14,5,72,88,"#425b67")+rect(22,12,56,75,"#233b48",1)+path("M24 12L67 23V78L24 88Z","#c69969")+circle(57,51,4,"#f9d77f")+path("M73 62L84 52L73 42","none","#a5e4bd",5),

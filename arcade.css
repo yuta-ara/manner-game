@@ -284,3 +284,19 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 
 #stage .xt[data-game=gift-direction] [data-xid=box] .xt-object{transform:rotate(var(--gift-turn,var(--object-angle,0deg)));transition:none}
 #stage .xt[data-game=gift-direction] [data-xid=box].grab{opacity:1}
+
+#stage .xt[data-game=resignation-route] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr));background:#67766e;border:4px solid #40564e}
+#stage .xt[data-game=resignation-route] .maze-cell{min-height:64px!important;aspect-ratio:1.25;border:1px solid #b8c1aa!important;background:#d7d5bc!important;box-shadow:none!important}
+#stage .xt[data-game=resignation-route] .maze-cell.active{background:#86b7aa!important;border:2px solid #f7d67f!important}
+#stage .xt[data-game=resignation-route] .maze-cell .vf-glyph{width:100%;height:52px}
+#stage .xt[data-game=resignation-route] .maze-cell:after{display:none}
+#stage .xt[data-game=resignation-route] .maze-cell.hover{outline:3px solid #fbe299;outline-offset:-3px}
+#stage .xt[data-game=copier] .xt-scene .vf-tile{background:#344c55;border:2px solid #d6dfce;min-height:152px}
+#stage .xt[data-game=copier] .xt-scene .vf-glyph{width:140px;height:110px}
+#stage .xt[data-game=copier] .xt-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#4a5856;padding:5px;border-radius:9px}
+#stage .xt[data-game=copier] .xt-actions .vf-tile{min-height:74px}
+#stage .xt[data-game=faction-support] .trend-chart{min-height:128px}
+#stage .xt[data-game=faction-support] .trend-spark{width:100%;height:40px;max-width:120px;background:#1a303b;border-radius:4px}
+#stage .xt[data-game=faction-support] .trend-chart:before{display:none}
+#stage .xt[data-game=inbox-priority] .inbox-person{min-height:88px}
+@media(max-height:650px){#stage .xt[data-game=resignation-route] .maze-cell{aspect-ratio:auto;min-height:52px!important}#stage .xt[data-game=resignation-route] .maze-cell .vf-glyph{height:44px}#stage .xt[data-game=copier] .xt-scene .vf-tile{min-height:110px}#stage .xt[data-game=copier] .xt-scene .vf-glyph{height:76px}#stage .xt[data-game=faction-support] .trend-chart{min-height:100px}}
