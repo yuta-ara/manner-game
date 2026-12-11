@@ -37,7 +37,7 @@ export function visualView(id,v){
  case "mail-phone":{
  visual();const p=at("mail").progress||0,unsent=v.status==="未送信",delivered=v.ready;out.title=unsent?"まずメール送信！":delivered?"今だ！電話で確認！":"到着を待て！";status(delivered?"✓":unsent?"✉️":"➜",v.series.done+"/"+v.series.total+" 件");convert(at("mail"),delivered?"📬":"✉️",delivered?"着信！":Math.round(p)+"%");convert(at("send"),"✉️","送信");convert(at("phone"),"📞","電話");at("send").cue=unsent;at("phone").cue=delivered;break;}
  case "quality-inspection":{
- visual();out.title="不良品をはじけ！";status("caliper",matchNumber(v.status).join("–")+" mm");out.tiles.forEach(x=>{convert(x,x.active?"reject-bin":"steel-part",x.label.split("\n").at(-1));});convert(at("ship"),"shipping-truck","出荷");break;}
+ visual();out.title="規格外を隔離箱へ！";status("caliper",matchNumber(v.status).join("–")+" mm");out.tiles.forEach(x=>{convert(x,x.active?"reject-bin":"steel-part",x.label.split("\n").at(-1)+(x.active?"　隔離済":""));});convert(at("reject"),"reject-bin","隔離箱 "+out.tiles.filter(x=>x.active).length);convert(at("ship"),"shipping-truck","出荷");break;}
  case "efficient-worker":{
  visual();out.title="緑で100%に調整！";status(v.ready?"🟢　📦":"🟡　⏳");convert(at("progress"),"💻",matchNumber(at("progress").label)[0]+"%");convert(at("deadline"),"⏱️",matchNumber(at("deadline").label)[0]+"s");convert(at("work"),"👆",at("work").label.includes("作業中")?"▶":"");break;}
  case "knock":{
@@ -85,7 +85,7 @@ export function visualView(id,v){
  case "wage-gap":{
  visual();out.title="記録が短い日を選べ！";status("⏱️　→　📄");out.tiles.forEach(x=>convert(x,"📅",x.label));break;}
  case "one-person":{
- visual();out.title="合図と同じ絵を押せ！";status({"着信中":"📞","来客到着":"👋","メール受信":"✉️","待機中":"⏳"}[v.status]||"⏳");convert(at("desk"),"📋",matchNumber(at("desk").label).join("/"));out.actions.forEach(x=>convert(x,x.label==="返信"?"✉️":emoji(x.label)||"👋"));break;}
+ visual();out.title="一人で全部さばけ！";status({"着信中":"phone-ring","来客到着":"visitor-door","メール受信":"mail-in","待機中":"⏳"}[v.status],v.status);convert(at("desk"),v.ready?"manager-angry":"manager-neutral",matchNumber(at("desk").label).join("/"));out.actions.forEach((x,i)=>{convert(x,["phone-ring","visitor-door","mail-in"][i],x.label);x.deskProp=true;x.cue=v.ready&&["着信中","来客到着","メール受信"][i]===v.status;});break;}
  case "commute":{
  visual();out.title="近道を走って出社！";status("⏱️",matchNumber(v.status)[0]+"分");out.tiles.forEach((x,i)=>{const cost=Number(matchNumber(x.label)[0]);convert(x,["road-clear","road-traffic","road-work"][cost-1],cost+"分");x.road=true;});convert(at("route"),"commuter","あと"+matchNumber(at("route").label)[0]+"区間");break;}
  case "transcription":{
@@ -126,7 +126,7 @@ export function visualView(id,v){
  case "ppap":{
  visual();out.title="絵の順番通りに押せ！";status(v.status.replace("架空の旧運用： ","").split(" → ").map(n=>emoji(n)||n).join(" → "));out.tiles.forEach(x=>convert(x,emoji(x.label)||"📄"));convert(at("log"),"📋",matchNumber(at("log").label).join("/"));break;}
  case "fax":{
- visual();out.title="FAXを復旧せよ！";status({"表示：正常終了":"🖨️✓","表示：通信エラー":"🖨️⚠️📶","表示：紙切れ":"🖨️❌📄"}[v.status]||"🖨️");convert(at("fax"),"🖨️",matchNumber(at("fax").label).join("/"));out.actions.forEach(x=>convert(x,emoji(x.label)||"🖨️"));break;}
+ visual();out.title="FAXの状態を確認！";status("📠",v.status.replace("表示：",""));convert(at("fax"),{"表示：正常終了":"fax-ok","表示：通信エラー":"fax-error","表示：紙切れ":"fax-empty"}[v.status],matchNumber(at("fax").label).join("/"));out.actions.forEach(x=>convert(x,{"完了":"file-done","再送":"restart-switch","補給":"paper-stack"}[x.label],x.label));break;}
  case "password":{
  visual();out.title="必要な文字を選べ！";status(v.status.replace("必要：","").split("・").map(n=>emoji(n)||n).join("　"));convert(at("pass"),"🔒",at("pass").label.replace("選択：",""));out.actions.forEach(x=>convert(x,x.id==="done"?"✓":"",x.id==="done"?"":x.label==="空白"?"␣":x.label.split(" ")[0]));break;}
  case "folder":{
@@ -134,7 +134,7 @@ export function visualView(id,v){
  case "it-help":{
  visual();out.title="障害を担当へ回せ！";status({"画面が映らない":"🖥️❌","認証エラー":"🔑❌","Wi-Fi切断":"📶❌","キーボード故障":"⌨️❌","アカウントロック":"👤🔒","通信遅延":"📶⏳"}[v.status]||"⚠️");out.tiles.forEach(x=>convert(x,emoji(x.label)||"💻"));convert(at("ticket"),"🎫");break;}
  case "reboot":{
- visual();out.title="障害に合う操作を選べ！";status({"画面消灯・電源OFF":"🖥️⚫","通信ケーブル抜け":"🔌❌","保存済み・応答停止":"💾✓　🖥️🧊","未保存・正常動作":"💾❌　🖥️✓"}[v.status]||"⚠️");convert(at("pc"),"💻",matchNumber(at("pc").label).join("/"));out.actions.forEach(x=>convert(x,emoji(x.label)||"💻"));break;}
+ visual();out.title="PCを復旧せよ！";status("⚠️",v.status);convert(at("pc"),{"画面消灯・電源OFF":"pc-off","通信ケーブル抜け":"pc-disconnect","保存済み・応答停止":"pc-frozen","未保存・正常動作":"pc-unsaved"}[v.status],matchNumber(at("pc").label).join("/"));out.actions.forEach(x=>convert(x,{"電源確認":"power-switch","接続確認":"network-plug","再起動":"restart-switch","保存":"save-disk"}[x.label],x.label));break;}
  case "excel-lock":{
  visual();out.title="同じファイルの人を選べ！";status("🔒",v.status.replace("開きたい：",""));out.tiles.forEach(x=>{const [name,file]=x.label.split("\n");convert(x,"👤",name+"\n"+file.replace("編集中：",""));});break;}
  case "five-s":{
@@ -143,7 +143,7 @@ export function visualView(id,v){
  case "safety-call":{
  visual();out.title="同じ絵を指差せ！";status(v.ready?emoji(v.status.replace(" よし！",""))||"👆":"✋");out.tiles.forEach(x=>convert(x,emoji(x.label)||"👆"));break;}
  case "inventory":{
- visual();out.title="数が違う棚を選べ！";status("📦 ≠ 📋");out.tiles.forEach(x=>{const l=x.label.split("\n");convert(x,"",l[0].replace("棚","")+"　"+l[1]+"\n📋 "+l[2].replace("帳簿 ",""));});break;}
+ visual();out.title="帳簿と違う棚を探せ！";status("paper-stack","現物 ≠ 帳簿");out.tiles.forEach(x=>{const l=x.label.split("\n");convert(x,"stock-shelf-"+(l[1].match(/●/g)||[]).length,l[0]+"　帳簿 "+l[2].replace("帳簿 ",""));});break;}
  case "kaizen-budget":{
  visual();out.title="予算内で最大の時間削減！";status("💴",matchNumber(v.status)[0]+"万");out.tiles.forEach(x=>{const n=matchNumber(x.label);convert(x,"🛠️","💴"+n.at(-2)+"万　⏱️−"+n.at(-1)+"h");});break;}
  case "line-stop":{
