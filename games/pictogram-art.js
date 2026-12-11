@@ -7,6 +7,15 @@ const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill
 const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
 const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const road=(cost)=>path("M7 94L32 6H68L93 94Z","#4b5e65")+path("M16 94L36 6M84 94L64 6","none","#dce6cc",3)+path("M50 10V26M50 40V56M50 70V88","none","#f9e2a3",3)+(cost===1?"":cost===2?rect(34,32,32,30,"#d6a260")+rect(35,66,30,25,"#bc7773"):path("M20 43L29 18L38 43Z","#f4ab50")+path("M60 67L70 40L80 67Z","#f4ab50")+rect(23,45,54,9,"#f0d8a2"));
 const art={
+ "knocking-hand":path("M21 59L29 38Q36 29 43 36Q50 24 57 33Q65 26 71 37L78 48L72 73L51 90L27 79Z","#e9bd96")+path("M43 36L49 51M57 33L61 49M70 38L70 52","none","#986b57",3)+path("M17 20L27 29M38 10L42 23M65 13L62 25","none","#e7c46e",5),
+ "door-closed":rect(13,5,74,88,"#4b626e")+rect(21,11,58,79,"#a77751",1)+rect(27,18,46,26,"#d0a77a",2)+rect(27,53,46,30,"#b98b5e",2)+circle(68,49,4,"#f4cd72"),
+ "door-open":rect(14,5,72,88,"#425b67")+rect(22,12,56,75,"#233b48",1)+path("M24 12L67 23V78L24 88Z","#c69969")+circle(57,51,4,"#f9d77f")+path("M73 62L84 52L73 42","none","#a5e4bd",5),
+ "wait-hand":path("M29 82V45Q22 39 26 31Q31 24 37 32L43 47V15Q43 8 50 10L55 47V11Q63 4 66 15V47Q76 20 82 31L79 64Q76 85 60 89Z","#edbf98"),
+ "host-invite":manager("happy")+path("M68 70L87 53L94 57L85 75L67 85Z","#e9bd96"),
+ "tea-tray":path("M9 79Q50 67 91 79L84 89H16Z","#745747")+path("M20 30H80L69 69H31Z","#e2e7d1")+path("M24 33Q50 43 76 33L73 42H27Z","#78a55b")+path("M40 22Q28 12 41 3M58 24Q46 15 60 5","none","#d8ebd9",4),
+ "guest-chair":rect(23,8,54,44,"#bc8552")+path("M20 52H80V67H20Z","#e0ad6c")+path("M25 67V92M75 67V92M25 47V61M75 47V61","none","#77523c",7),
+ "bow-guest":path("M29 63L23 91M48 63L54 91","none","#3f5668",11)+path("M29 65L34 37L57 33L64 57L48 69Z","#526f84")+circle(65,30,16,"#efbc94")+path("M49 25Q52 10 66 13Q83 17 80 31L66 23Z","#263b48")+path("M35 44L55 65","none","#efbc94",8),
+ "roulette-lever":rect(15,72,70,16,"#566d78")+path("M50 75L72 26","none","#b9c9d1",9)+circle(74,22,14,"#d66a58"),
  "road-clear":road(1),"road-traffic":road(2),"road-work":road(3),
  "commuter":manager("neutral"),
  "report-chart":rect(9,11,82,77,"#fcf2dc")+path("M19 73H82M19 73V21","none","#607582",3)+rect(27,47,12,26,"#76a8c1",1)+rect(47,36,12,37,"#82bb92",1)+rect(67,25,12,48,"#dfab58",1),

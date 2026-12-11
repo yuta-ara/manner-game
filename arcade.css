@@ -253,3 +253,34 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 #tutorial .tutorial-step strong{color:#263e49}
 #catalog-mode button{min-width:0;white-space:nowrap}
 @media(max-width:340px){#catalog-mode button{font-size:12px}}
+
+/* Physical visitor scenes and distinct feedback. */
+#stage .xt[data-game=knock] .xt-scene{background:linear-gradient(90deg,#3d5360 0 8%,#c6bba3 8% 92%,#3d5360 92%);border:1px solid #80949a;border-radius:10px;padding:6px}
+#stage .xt[data-game=knock] .xt-scene [data-xid=door]{background:#52636a;border:none;min-height:160px;box-shadow:none}
+#stage .xt[data-game=knock] .xt-scene .vf-glyph{height:126px;width:126px}
+#stage .xt[data-game=knock] .xt-actions .vf-glyph{height:57px;width:57px}
+#stage .xt[data-game=tea-permit] .xt-scene{background:linear-gradient(#66818b 0 36%,#9a7757 36% 100%);border-radius:12px;padding:10px;border:3px solid #c7aa83}
+#stage .xt[data-game=tea-permit] [data-xid=cup]{background:transparent;border:0;box-shadow:none;min-height:154px}
+#stage .xt[data-game=tea-permit] [data-xid=cup] .vf-glyph{width:140px;height:140px}
+#stage .xt[data-game=tea-permit] .vf-status-caption{font-size:16px;line-height:1.3}
+#stage .xt[data-game=sit-permit] .xt-scene{background:repeating-linear-gradient(90deg,#7a6756 0 28px,#917b64 29px 31px);border-radius:12px;padding:7px}
+#stage .xt[data-game=sit-permit] [data-xid=chair]{background:#314d5b88;min-height:138px}
+#stage .xt[data-game=sit-permit] [data-xid=chair] .vf-glyph{width:108px;height:108px}
+#stage .xt[data-game=sit-permit] [data-xid=defer] .vf-glyph{width:80px;height:80px}
+#stage .xt[data-game=transfer-roulette] [data-xid=stop] .vf-glyph{width:70px;height:70px}
+#stage .xt[data-game=knock] .xt-pulse .vf-glyph{animation:doorKnock .15s ease-in-out}
+@keyframes doorKnock{0%,100%{transform:translateX(0)}40%{transform:translateX(4px) rotate(1deg)}75%{transform:translateX(-3px)}}
+@media(max-height:650px){
+#stage .xt[data-game=knock] .xt-scene [data-xid=door]{min-height:136px}
+#stage .xt[data-game=knock] .xt-scene .vf-glyph{width:103px;height:103px}
+#stage .xt[data-game=tea-permit] [data-xid=cup]{min-height:130px}
+#stage .xt[data-game=tea-permit] [data-xid=cup] .vf-glyph{width:112px;height:112px}
+#stage .xt[data-game=sit-permit] [data-xid=chair]{min-height:110px}
+#stage .xt[data-game=sit-permit] [data-xid=chair] .vf-glyph{width:88px;height:88px}
+#stage .xt[data-game=sit-permit] [data-xid=defer] .vf-glyph{width:60px;height:60px}
+}
+@media(prefers-reduced-motion:reduce){#stage .xt[data-game=knock] .xt-pulse .vf-glyph{animation:none}}
+.reduced #stage .xt[data-game=knock] .xt-pulse .vf-glyph{animation:none}
+
+#stage .xt[data-game=gift-direction] [data-xid=box] .xt-object{transform:rotate(var(--gift-turn,var(--object-angle,0deg)));transition:none}
+#stage .xt[data-game=gift-direction] [data-xid=box].grab{opacity:1}
