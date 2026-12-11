@@ -245,3 +245,11 @@ html.reduced #stage .mg .mg-restock,html.reduced #stage .mg .arcade-bow-cue{anim
 @media(prefers-reduced-motion:reduce){.tut-finger,.tut-drag,.tut-hold-ring{animation:none}}
 .reduced .tut-finger,.reduced .tut-drag,.reduced .tut-hold-ring{animation:none}
 @media(max-height:650px){.tutorial-step{min-height:72px;grid-template-columns:62px 1fr;padding:6px 9px}.tutorial-gesture{width:62px;height:60px}.tutorial-head{padding:9px 11px;margin-bottom:9px}.tutorial-cta{margin-top:10px}}
+
+/* Keep tutorial-specific contrast above the general light menu palette. */
+body[data-screen=tutorial] #tutorial-name{color:#fff3d8}
+body[data-screen=tutorial] #tutorial-practice{background:#365b61;color:#fff8e9;border:1px solid #365b61;box-shadow:0 3px 0 #233c49}
+body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:1px solid #a6b9ad}
+#tutorial .tutorial-step strong{color:#263e49}
+#catalog-mode button{min-width:0;white-space:nowrap}
+@media(max-width:340px){#catalog-mode button{font-size:12px}}
