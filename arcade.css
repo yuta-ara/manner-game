@@ -300,3 +300,20 @@ body[data-screen=tutorial] #tutorial-start{background:#fff;color:#274454;border:
 #stage .xt[data-game=faction-support] .trend-chart:before{display:none}
 #stage .xt[data-game=inbox-priority] .inbox-person{min-height:88px}
 @media(max-height:650px){#stage .xt[data-game=resignation-route] .maze-cell{aspect-ratio:auto;min-height:52px!important}#stage .xt[data-game=resignation-route] .maze-cell .vf-glyph{height:44px}#stage .xt[data-game=copier] .xt-scene .vf-tile{min-height:110px}#stage .xt[data-game=copier] .xt-scene .vf-glyph{height:76px}#stage .xt[data-game=faction-support] .trend-chart{min-height:100px}}
+
+/* Physical inspection, warehouse racks and desk equipment. */
+#stage .xt[data-game=quality-inspection] .xt-scene{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=quality-inspection] .xt-scene .vf-tile{min-height:64px;color:#182a34!important}
+#stage .xt[data-game=quality-inspection] .xt-actions{grid-template-columns:1fr 1fr}
+#stage .xt[data-game=quality-inspection] [data-xid=reject]{background:#673e3d;border-color:#f3c1a2}
+#stage .xt[data-game=quality-inspection] [data-xid=ship]{background:#375e50}
+#stage .xt[data-game=inventory] .xt-scene{grid-template-columns:repeat(2,minmax(0,1fr));background:#645e4e;border:3px solid #92866d;padding:4px;gap:4px}
+#stage .xt[data-game=inventory] .xt-scene .vf-tile{min-height:80px;background:#354c51}
+#stage .xt[data-game=inventory] .xt-scene .vf-glyph{width:94px;height:70px;max-width:100%}
+#stage .xt[data-game=inventory] .vf-caption{font-size:14px}
+#stage .xt[data-game=reboot] .xt-scene .vf-glyph,#stage .xt[data-game=fax] .xt-scene .vf-glyph{width:145px;height:118px}
+#stage .xt[data-game=reboot] .xt-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#stage .xt[data-game=fax] .xt-actions,#stage .xt[data-game=one-person] .xt-actions{grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage .xt[data-game=one-person] .xt-actions{padding:6px;background:#896f53;border:3px solid #b6a17c;border-radius:8px}
+#stage .xt[data-game=one-person] .desk-prop{min-height:80px;background:#344d5c}
+@media(max-height:650px){#stage .xt[data-game=inventory] .xt-scene .vf-tile{min-height:64px}#stage .xt[data-game=inventory] .xt-scene .vf-glyph{width:76px;height:50px}#stage .xt[data-game=reboot] .xt-scene .vf-glyph,#stage .xt[data-game=fax] .xt-scene .vf-glyph{height:82px}#stage .xt[data-game=one-person] .desk-prop{min-height:64px}}

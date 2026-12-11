@@ -7,7 +7,21 @@ const circle=(x,y,r,fill)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill
 const shadow='<ellipse cx="50" cy="89" rx="37" ry="7" fill="#091722" opacity=".25"/>';
 const manager=(face)=>path("M9 92V69Q12 52 50 52Q88 52 91 69V92Z","#435b78")+path("M37 54L50 73L63 54L56 88H44Z","#f8f0d8")+path("M50 66L45 75L50 88L55 75Z","#d9a950")+circle(50,34,24,"#efbc94")+path("M26 28Q23 5 50 6Q77 5 75 28L60 17L37 24Z","#243542")+path(face==="angry"?"M35 29L43 33M65 29L57 33M41 47Q50 40 59 47":face==="happy"?"M35 33Q39 27 43 33M57 33Q61 27 65 33M39 43Q50 60 61 43Z":"M35 32H42M58 32H65M42 45H58",face==="happy"?"#9a4a3d":"none","#51352a",3);const road=(cost)=>path("M7 94L32 6H68L93 94Z","#4b5e65")+path("M16 94L36 6M84 94L64 6","none","#dce6cc",3)+path("M50 10V26M50 40V56M50 70V88","none","#f9e2a3",3)+(cost===1?"":cost===2?rect(34,32,32,30,"#d6a260")+rect(35,66,30,25,"#bc7773"):path("M20 43L29 18L38 43Z","#f4ab50")+path("M60 67L70 40L80 67Z","#f4ab50")+rect(23,45,54,9,"#f0d8a2"));
 const copier=(fault)=>rect(11,29,78,58,"#acbcc6",6)+rect(23,7,53,27,"#e0e6df",3)+rect(18,37,63,18,"#456371",3)+rect(23,60,54,20,"#263b46",3)+circle(77,45,4,"#e8ad5d")+(fault===0?path("M26 65H73","none","#aebcc0",3):fault===1?path("M28 62L47 68L38 75L65 82L73 60Z","#f5db9f","#9e6b46"):rect(28,63,43,14,"#b96f64",2));
+const pc=(state)=>rect(6,9,88,61,"#879eae",5)+rect(12,15,76,49,state===0?"#1b2731":state===2?"#7194b7":"#dce7d2",2)+path("M44 70V81H27V90H73V81H56V70Z","#a1b4ba")+(state===0?circle(79,60,3,"#c26961"):state===1?path("M22 31L38 47M38 31L22 47M59 32H79V48H59Z","none","#bd584d",4):state===2?path("M50 22V56M35 30L65 48M65 30L35 48","none","#e8f5ee",4):rect(23,24,54,29,"#fff7dc")+path("M29 31H69M29 39H69M29 46H57","none","#809e9e",2)+circle(73,22,5,"#cf6c55"));
+const fax=(state)=>rect(8,32,84,57,"#9cabb3")+rect(20,12,59,27,state===2?"#4d6270":"#f3e9ce",3)+rect(18,42,43,23,"#334d54")+circle(73,52,6,state===0?"#8cc88f":"#df856b")+path(state===0?"M27 53L34 60L48 46":state===1?"M29 48L46 60M46 48L29 60":"M25 55H50","none","#f5e4ad",4)+rect(22,73,57,10,"#344d58");
+const shelf=(count)=>rect(6,7,88,82,"#716550",2)+rect(11,12,78,72,"#364c54",1)+path("M11 48H89M11 84H89","none","#a98f70",4)+Array.from({length:count},(_,i)=>{const x=15+(i%4)*18,y=17+Math.floor(i/4)*36;return rect(x,y,16,28,"#e3b776",1)+path("M"+(x+8)+" "+y+"V"+(y+9),"none","#9b744b",2);}).join("");
 const art={
+"pc-off":pc(0),"pc-disconnect":pc(1),"pc-frozen":pc(2),"pc-unsaved":pc(3),
+"power-switch":circle(50,51,34,"#678d89")+path("M50 20V49M31 30A29 29 0 1 0 69 30","none","#f7edcb",7),
+"network-plug":path("M14 71H42V58H58V41H83V22H57V29H46V44H29V58H14Z","#93b2bc")+path("M63 23V37M71 23V37","none","#e4cd83",4),
+"restart-switch":circle(50,50,38,"#83a6a1")+path("M72 36A24 24 0 1 0 73 66M72 36L56 33M72 36L76 20","none","#f8efcc",6),
+"save-disk":rect(14,10,72,80,"#578397",3)+rect(26,14,47,25,"#c7d4d2",1)+rect(26,56,47,26,"#f3e2bd",1)+path("M55 16V35","none","#344d5d",6),
+"fax-ok":fax(0),"fax-error":fax(1),"fax-empty":fax(2),
+"file-done":rect(18,8,64,83,"#f3e6c9")+path("M28 51L43 65L74 32","none","#649b79",7),
+"phone-ring":path("M12 43Q8 20 50 17Q92 20 88 43L72 51L62 37H38L28 51Z","#c5aa78")+rect(22,52,56,32,"#456575")+circle(50,67,10,"#e6d1a1")+path("M8 12L17 22M83 22L92 12","none","#f2cd83",4),
+"visitor-door":rect(8,7,65,86,"#8f775b")+rect(15,12,50,79,"#526e78")+circle(52,49,4,"#f0cf7f")+circle(77,35,12,"#e8bd96")+path("M63 89V65Q64 50 77 50Q90 50 95 65V89Z","#66889c"),
+"mail-in":rect(9,24,82,55,"#f0e4c8",4)+path("M10 28L50 55L90 28M10 78L34 53M90 78L66 53","none","#8b765a",3)+circle(84,20,12,"#cf7666"),
+...Object.fromEntries(Array.from({length:6},(_,i)=>["stock-shelf-"+(i+3),shelf(i+3)])),
 "copier-empty":copier(0),"copier-jam":copier(1),"copier-toner":copier(2),
 "paper-stack":rect(18,25,64,61,"#c4d0cf")+rect(13,18,65,61,"#e7e8d6")+rect(9,11,65,61,"#fff4d9")+path("M21 27H61M21 39H61M21 51H51","none","#7f9a9e",3),
 "jam-tool":path("M18 12L44 46L35 63L16 87L28 94L51 66L65 63L90 84L96 71L66 45L59 15L49 12L49 39L42 39L29 12Z","#a5b9c5"),
